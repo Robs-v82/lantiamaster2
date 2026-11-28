@@ -1,0 +1,121 @@
+<div class="b-container">
+  <h5>Alta masiva de usuarios</h5>
+  <p class="grey-text">
+    Sube un CSV con las columnas <code>firstname, lastname1, lastname2, correo, password</code>.
+    Los usuarios se crean con su correo ya validado y reciben un correo con su usuario y contraseña.
+    Si la contraseña viene vacía se genera una automáticamente.
+  </p>
+
+  <%= form_with url: users_bulk_create_path, scope: :import, local: true, multipart: true, html: { class: "z-depth-1" } do |f| %>
+    <div class="row" style="padding:16px;">
+      <div class="input-field col s12 m6">
+        <%= select_tag :organization_id,
+              options_from_collection_for_select(@organizations, :id, :name, params[:organization_id]),
+              prompt: "Selecciona organización",
+              class: "browser-default" %>
+      </div>
+
+      <div class="input-field col s12 m6">
+        <%= date_field_tag :expires_on, params[:expires_on], required: true %>
+        <label for="expires_on" class="active">Fecha de vigencia</label>
+        <small class="grey-text">Fecha de expiración de la membresía de todos los usuarios del archivo.</small>
+      </div>
+
+      <div class="col s12" style="margin-top:8px;">
+        <div class="file-field input-field">
+          <div class="btn blue">
+            <span>CSV</span>
+            <%= file_field_tag :csv, accept: ".csv,text/csv", required: true %>
+          </div>
+          <div class="file-path-wrapper">
+            <input class="file-path validate" type="text" placeholder="Ningún archivo seleccionado">
+          </div>
+        </div>
+      </div>
+
+      <div class="col s12" style="margin-top:8px;">
+        <%= f.submit "Dar de alta usuarios", class: "btn waves-effect waves-light" %>
+        <%= link_to "Cancelar", users_admin_path, class: "btn-flat" %>
+      </div>
+    </div>
+  <% end %>
+
+  <% if @results %>
+    <div class="card" style="margin-top:24px;">
+      <div class="card-content">
+        <span class="card-title">Resultado</span>
+        <% if @batch_id %>
+          <div id="correos-progreso" data-batch-id="<%= @batch_id %>" data-url="<%= users_bulk_progress_path(batch_id: @batch_id) %>" style="margin-bottom:12px;">
+            <p class="blue-text">
+              Correos de activación: <strong id="correos-progreso-texto">0 de <%= @queued_emails %> enviados</strong>
+              (fallidos: <span id="correos-progreso-fallidos">0</span>).
+            </p>
+            <div style="background:#eee;height:8px;border-radius:4px;">
+              <div id="correos-progreso-barra" style="background:#EF4E50;height:8px;width:0%;border-radius:4px;"></div>
+            </div>
+            <small class="grey-text">Se envían uno por uno, con 10 segundos de pausa entre cada uno. Esta página se actualiza sola.</small>
+          </div>
+
+          <script nonce="<%= csp_nonce %>">
+            (function () {
+              var box = document.getElementById('correos-progreso');
+              if (!box) return;
+              var url = box.getAttribute('data-url');
+              var timer = null;
+
+              function render(d) {
+                var pct = d.total > 0 ? Math.round((d.sent + d.failed) * 100 / d.total) : 100;
+                document.getElementById('correos-progreso-texto').textContent =
+                  d.sent + ' de ' + d.total + ' enviados';
+                document.getElementById('correos-progreso-fallidos').textContent = d.failed;
+                document.getElementById('correos-progreso-barra').style.width = pct + '%';
+                if (d.done) {
+                  clearInterval(timer);
+                  box.querySelector('small').textContent = 'Envío terminado.';
+                }
+              }
+
+              function poll() {
+                fetch(url, { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' })
+                  .then(function (r) { return r.json(); })
+                  .then(function (d) { if (!d.error) render(d); })
+                  .catch(function () {});
+              }
+
+              poll();
+              timer = setInterval(poll, 5000);
+            })();
+          </script>
+        <% end %>
+        <p>
+          Creados: <strong><%= @summary.fetch(:ok, 0) %></strong> ·
+          Con advertencia: <strong><%= @summary.fetch(:warning, 0) %></strong> ·
+          Omitidos: <strong><%= @summary.fetch(:skipped, 0) %></strong> ·
+          Con error: <strong><%= @summary.fetch(:error, 0) %></strong>
+        </p>
+
+        <table class="striped">
+          <thead>
+            <tr>
+              <th>Línea</th>
+              <th>Correo</th>
+              <th>Estatus</th>
+              <th>Detalle</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @results.each do |r| %>
+              <tr>
+                <td><%= r.line %></td>
+                <td><%= r.mail %></td>
+                <% estatus = { ok: ['green-text', 'Creado'], warning: ['orange-text', 'Advertencia'], skipped: ['grey-text', 'Omitido'] }.fetch(r.status, ['red-text', 'Error']) %>
+                <td><span class="<%= estatus[0] %>"><%= estatus[1] %></span></td>
+                <td><%= r.message %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% end %>
+</div>

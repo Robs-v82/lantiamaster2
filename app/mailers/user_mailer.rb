@@ -54,6 +54,16 @@ class UserMailer < ApplicationMailer
 	  mail to: user.mail, subject: "Activa tu cuenta – Lantia Intelligence"
 	end
 
+	# Alta masiva: la cuenta ya está activa; se entrega la contraseña asignada.
+	def account_activated(user, plain_password, expires_on)
+	  @user           = user
+	  @plain_password = plain_password
+	  @expires_on     = expires_on
+	  @login_url      = password_url
+
+	  mail to: user.mail, subject: "Tu cuenta está activa – Lantia Intelligence"
+	end
+
 	def subscription_updated(user, old_end, new_end)
 	  @user = user
 	  @old_end = old_end

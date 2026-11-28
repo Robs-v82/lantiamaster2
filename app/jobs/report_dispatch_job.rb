@@ -5,11 +5,7 @@ class ReportDispatchJob < ApplicationJob
     briefing = Briefing.find(briefing_id)
     return if briefing.sent_at.present? # Ya fue enviado
 
-    if briefing.test_mode
-      users = fetch_test_users
-    else
-      users = fetch_active_users
-    end
+    users = self.class.recipients_for(briefing)
 
     already_delivered = briefing.delivered_emails_array
     successful_count = already_delivered.length
@@ -26,8 +22,8 @@ class ReportDispatchJob < ApplicationJob
         )
       end
 
-      # Agregar delay entre emails para evitar rate limiting de SMTP
-      sleep(2)
+      # Espera entre correos para evitar el bloqueo "Too many login attempts" de Gmail SMTP
+      sleep(10)
     end
 
     # Decrementar el contador de jobs pendientes
@@ -65,9 +61,12 @@ class ReportDispatchJob < ApplicationJob
     end
   end
 
-  private
+  # Destinatarios de un briefing (mismo criterio que usa el envío y el contador en pantalla).
+  def self.recipients_for(briefing)
+    briefing.test_mode ? fetch_test_users : fetch_active_users
+  end
 
-  def fetch_active_users
+  def self.fetch_active_users
     User.where(membership_type: 4)
       .joins(:subscriptions)
       .where(subscriptions: { status: "active" })
@@ -75,7 +74,7 @@ class ReportDispatchJob < ApplicationJob
       .distinct
   end
 
-  def fetch_test_users
+  def self.fetch_test_users
     User.where(membership_type: 4)
       .joins(:subscriptions)
       .where(subscriptions: { status: "active" })

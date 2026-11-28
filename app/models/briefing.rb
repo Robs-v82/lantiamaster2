@@ -50,6 +50,19 @@ class Briefing < ApplicationRecord
     update_column(:delivered_emails, (current << email).to_json)
   end
 
+  # Avance del envío para mostrar en pantalla.
+  # delivered = correos ya entregados; total = destinatarios del envío.
+  def dispatch_progress
+    {
+      id: id,
+      label: report_type == 'briefing_semanal' ? "Briefing ##{number.to_s.rjust(3, '0')}" : report_type.to_s.humanize,
+      delivered: delivered_emails_array.size,
+      total: ReportDispatchJob.recipients_for(self).count,
+      in_progress: pending_dispatch_jobs.to_i > 0,
+      test_mode: test_mode
+    }
+  end
+
   def month_name
     return nil if month_number.blank?
     I18n.t("date.month_names")[month_number]

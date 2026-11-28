@@ -195,6 +195,56 @@
       </div>
     </div>
 
+    <!-- Envíos en curso (se actualiza solo) -->
+    <div class="col s12" id="envios-en-curso-wrap" style="display:none;">
+      <div class="card">
+        <div class="card-content">
+          <span class="card-title">Envíos en curso</span>
+          <div id="envios-en-curso" style="margin-top:12px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <script nonce="<%= csp_nonce %>">
+      (function () {
+        var wrap = document.getElementById('envios-en-curso-wrap');
+        var box = document.getElementById('envios-en-curso');
+        if (!wrap || !box) return;
+
+        function esc(s) {
+          return String(s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+          });
+        }
+
+        function render(items) {
+          if (!items.length) {
+            wrap.style.display = 'none';
+            box.innerHTML = '';
+            return;
+          }
+          wrap.style.display = '';
+          box.innerHTML = items.map(function (b) {
+            var pct = b.total > 0 ? Math.round(b.delivered * 100 / b.total) : 0;
+            return '<p><strong>' + esc(b.label) + '</strong>' + (b.test_mode ? ' (prueba)' : '') +
+              ': ' + b.delivered + ' de ' + b.total + ' correos enviados</p>' +
+              '<div style="background:#eee;height:8px;border-radius:4px;">' +
+              '<div style="background:#EF4E50;height:8px;width:' + pct + '%;border-radius:4px;"></div></div>';
+          }).join('');
+        }
+
+        function poll() {
+          fetch('<%= admin_reports_progress_path %>', { headers: { 'Accept': 'application/json' }, credentials: 'same-origin' })
+            .then(function (r) { return r.json(); })
+            .then(render)
+            .catch(function () {});
+        }
+
+        poll();
+        setInterval(poll, 5000);
+      })();
+    </script>
+
     <!-- Historial de envíos -->
     <div class="col l6 m12 s12">
       <div class="card">

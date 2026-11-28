@@ -69,6 +69,12 @@ class AdminReportsController < ApplicationController
     render json: { error: "Error procesando PDF: #{e.message}" }, status: :unprocessable_entity
   end
 
+  # Envíos en curso (para el contador en pantalla)
+  def progress
+    briefings = Briefing.where("pending_dispatch_jobs > 0").order(:id)
+    render json: briefings.map(&:dispatch_progress)
+  end
+
   def review
     render json: {
       id: @briefing.id,

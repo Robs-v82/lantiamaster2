@@ -172,6 +172,9 @@ Rails.application.routes.draw do
     get 'users/new'
     get 'users/edit'
     post 'users/create'
+    get  'users/bulk_new',    to: 'user_imports#new',    as: :users_bulk_new
+    post 'users/bulk_create', to: 'user_imports#create', as: :users_bulk_create
+    get  'users/bulk_progress/:batch_id', to: 'user_imports#progress', as: :users_bulk_progress
     post "users/:id/subscription", to: "users#update_subscription", as: :update_user_subscription
 
     namespace :api, defaults: { format: :json } do
@@ -247,6 +250,7 @@ Rails.application.routes.draw do
     post '/admin/reportes/upload', to: 'admin_reports#upload', as: :admin_reports_upload
     get '/admin/reportes/calculate_recipients', to: 'admin_reports#calculate_recipients', as: :admin_reports_calculate_recipients
     post '/admin/reportes/approve', to: 'admin_reports#approve', as: :admin_reports_approve
+    get '/admin/reportes/progreso', to: 'admin_reports#progress', as: :admin_reports_progress
     get '/admin/reportes/:id/review', to: 'admin_reports#review', as: :admin_reports_review
 
     # Duplicates Dashboard (Development Only)
