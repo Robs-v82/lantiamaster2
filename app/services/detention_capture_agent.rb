@@ -55,7 +55,6 @@ class DetentionCaptureAgent
 
     selected.each do |article|
       res = ctl.send(:process_single_article, article, organizations, claude_key)
-      run.processed_count = nil # sin efecto; mantiene el contador explícito abajo
       counts[res[:status]] += 1
       run.claude_calls += 1 if res[:content_length].to_i > 0
 
