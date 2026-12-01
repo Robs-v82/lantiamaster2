@@ -185,6 +185,9 @@ Rails.application.routes.draw do
     end
 
     get  "agent/detentions",                  to: "agent#detentions",       as: :agent_detentions
+    get  "agent/detentions/agente",           to: "agent_review#index",     as: :agent_review
+    post "agent/detentions/agente/feedback",  to: "agent_review#create_feedback",  as: :agent_review_feedback
+    post "agent/detentions/agente/feedback/:id/archive", to: "agent_review#archive_feedback", as: :agent_review_archive_feedback
     get  "agent/detentions/search",           to: "agent#search",           as: :search_agent_detentions
     get  "agent/detentions/diagnose",         to: "agent#diagnose",         as: :diagnose_agent_detentions
     post "agent/detentions/deduplicate",      to: "agent#deduplicate",      as: :deduplicate_agent_detentions

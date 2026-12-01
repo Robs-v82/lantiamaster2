@@ -1117,6 +1117,16 @@ class AgentController < ApplicationController
     text.gsub(/[ \t]+/, " ").gsub(/\n{3,}/, "\n\n").strip.presence
   end
 
+  # Prompt de extracción + retroalimentación activa (reglas y observaciones del equipo de revisión).
+  def extraction_system_prompt
+    feedback = AgentFeedback.active.pluck(:body)
+    return EXTRACTION_SYSTEM_PROMPT if feedback.empty?
+
+    EXTRACTION_SYSTEM_PROMPT +
+      "\n\nRETROALIMENTACIÓN VIGENTE (aplícala siempre, además de lo anterior):\n" +
+      feedback.map { |b| "- #{b}" }.join("\n")
+  end
+
   def call_claude_api(content, url, organizations, claude_key)
     org_catalog   = organizations.join(", ")
     user_message  = "CATÁLOGO DE ORGANIZACIONES VÁLIDAS:\n#{org_catalog}\n\nURL: #{url}\n\nTEXTO:\n#{content.first(8000)}"
@@ -1136,7 +1146,7 @@ class AgentController < ApplicationController
       max_tokens:       2048,
       temperature:      0.0,
       cache_control:    { type: "ephemeral" },
-      system:           EXTRACTION_SYSTEM_PROMPT,
+      system:           extraction_system_prompt,
       messages:         [{ role: "user", content: user_message }]
     }.to_json
 

@@ -1,0 +1,73 @@
+<div class="b-container">
+  <h5>Agente de captura — Reporte y retroalimentación</h5>
+  <p class="grey-text">
+    Corrida diaria a las 7:00 (Ciudad de México). Los registros nuevos van a la tabla provisional;
+    el agente solo marca observaciones, no crea Members ni Hits.
+    <%= link_to "Volver al agente de detenciones", agent_detentions_path %>
+  </p>
+
+  <% if flash[:notice] %><div class="card-panel green lighten-4"><%= flash[:notice] %></div><% end %>
+  <% if flash[:alert] %><div class="card-panel red lighten-4"><%= flash[:alert] %></div><% end %>
+
+  <div class="card z-depth-1">
+    <div class="card-content">
+      <span class="card-title">Última corrida</span>
+      <% if @last_run %>
+        <p>
+          <strong><%= @last_run.started_at.in_time_zone('America/Mexico_City').strftime('%d/%m/%Y %H:%M') %></strong>
+          · estatus: <strong><%= @last_run.status %></strong>
+          <%= '· prueba (no guardó)' if @last_run.dry_run %>
+        </p>
+        <pre style="white-space:pre-wrap; font-size:13px; background:#f5f5f5; padding:12px;"><%= @last_run.report %></pre>
+      <% else %>
+        <p class="grey-text">Todavía no hay corridas.</p>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="card z-depth-1" style="margin-top:20px;">
+    <div class="card-content">
+      <span class="card-title">Retroalimentación para el agente</span>
+      <p class="grey-text">Escribe la falla o la regla. Se incorpora a la extracción en la siguiente corrida.</p>
+
+      <%= form_with model: @feedback, url: agent_review_feedback_path, local: true do |f| %>
+        <div class="row">
+          <div class="input-field col s12 m3">
+            <%= f.select :category, [['Observación', 'observacion'], ['Error', 'error'], ['Regla', 'regla']], {}, class: 'browser-default' %>
+          </div>
+          <div class="input-field col s12 m3">
+            <%= f.number_field :detention_capture_id, placeholder: 'ID de registro (opcional)' %>
+          </div>
+          <div class="input-field col s12 m6">
+            <%= f.text_area :body, class: 'materialize-textarea', placeholder: 'Ej.: En operativos con 8 personas, el líder con nombre va en fila propia...' %>
+          </div>
+          <div class="col s12">
+            <%= f.submit 'Guardar retroalimentación', class: 'btn waves-effect waves-light' %>
+          </div>
+        </div>
+      <% end %>
+
+      <table class="striped" style="margin-top:12px;">
+        <thead>
+          <tr><th>Estado</th><th>Tipo</th><th>Registro</th><th>Retroalimentación</th><th>Aplicada</th><th></th></tr>
+        </thead>
+        <tbody>
+          <% @feedbacks.each do |fb| %>
+            <tr>
+              <td><%= fb.status == 'activa' ? 'Activa' : 'Archivada' %></td>
+              <td><%= fb.category %></td>
+              <td><%= fb.detention_capture_id || '—' %></td>
+              <td style="white-space:pre-wrap; font-size:13px;"><%= fb.body %></td>
+              <td><%= fb.applied_count %></td>
+              <td>
+                <% if fb.status == 'activa' %>
+                  <%= button_to 'Archivar', agent_review_archive_feedback_path(id: fb.id), method: :post, class: 'btn-flat', form: { style: 'display:inline' } %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
