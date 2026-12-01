@@ -9,7 +9,7 @@ module MonthlyQueryLimits
     level = org.search_level.to_i
     start_at = org.subscription_started_at || Time.current
 
-    if level.between?(1, 5)
+    if level.between?(1, 5) || level == 9
       inicio = start_at
       fin    = start_at + 1.year
 
@@ -78,6 +78,7 @@ module MonthlyQueryLimits
     when 6 then { level: "prueba", points: 500, period: :month, renewable: false }
     when 7 then { level: "pruebas", points: 500, period: :two_weeks, renewable: false }
     when 8 then { level: "pruebas", points: 300, period: :week, renewable: false }
+    when 9 then { level: "F", points: 100, period: :year }
     else
       { level: "sin suscripción", points: 0, period: :none }
     end

@@ -35,7 +35,7 @@ class OrganizationsController < ApplicationController
     org = Organization.find(params[:id])
     level = params[:organization][:search_level].to_i
     level = 0 if level < 0
-    level = 8 if level > 8
+    level = 9 if level > 9
 
     # Si cambia el nivel, reinicia el periodo
     if org.search_level.to_i != level
