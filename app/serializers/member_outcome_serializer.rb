@@ -31,11 +31,11 @@ class MemberOutcomeSerializer
   private
 
   def birthday_payload
-    return nil unless @m.birthday?
-    if @m.birthday_aprox?
-      { approx: true, year: @m.birthday.strftime("%Y") }
-    else
+    return nil if @m.birth_text.nil?
+    if @m.birthday?
       { approx: false, date: @m.birthday.strftime("%Y-%m-%d") }
+    else
+      { approx: true, years: @m.birth_year_range }
     end
   end
 

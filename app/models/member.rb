@@ -35,6 +35,23 @@ class Member < ApplicationRecord
 	  [firstname, lastname1, lastname2].compact.join(" ").strip
 	end
 
+	# Años de nacimiento implicados por la edad mencionada en la nota (age_mentioned a la fecha age_reference_date).
+	# Una edad a una fecha dada implica nacer entre (fecha - (edad+1) años, +1 día) y (fecha - edad años).
+	def birth_year_range
+	  return nil if birthday.present? || age_mentioned.blank? || age_reference_date.blank?
+	  latest   = age_reference_date - age_mentioned.years
+	  earliest = age_reference_date - (age_mentioned + 1).years + 1.day
+	  earliest.year == latest.year ? [earliest.year] : [earliest.year, latest.year]
+	end
+
+	# Texto para la ficha: fecha exacta si existe; si no, el rango de años derivado de la edad.
+	def birth_text
+	  return birthday.strftime("%d/%m/%Y") if birthday.present?
+	  years = birth_year_range
+	  return nil if years.nil?
+	  years.size == 1 ? years.first.to_s : "entre #{years.first} y #{years.last}"
+	end
+
 	def relationships_with_roles
 	all_relationships.map do |rel|
 	  if rel.member_a_id == id

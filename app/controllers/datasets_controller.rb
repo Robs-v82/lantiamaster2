@@ -735,14 +735,9 @@ class DatasetsController < ApplicationController
       data << ["Alias:", member.alias.join(", ")]
     end
 
-    # Fecha de nacimiento
-    if member.birthday?
-      fecha_nac = if member.birthday_aprox?
-                    "circa #{member.birthday.strftime('%Y')}"
-                  else
-                    member.birthday.strftime("%d/%m/%Y")
-                  end
-      data << ["Fecha de nacimiento:", fecha_nac]
+    # Fecha de nacimiento (exacta, o rango de años derivado de la edad mencionada)
+    if member.birth_text.present?
+      data << ["Fecha de nacimiento:", member.birth_text]
     end
 
     # Identidades falsas/alternativas

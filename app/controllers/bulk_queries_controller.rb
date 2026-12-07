@@ -524,13 +524,8 @@ class BulkQueriesController < ApplicationController
         data << ["Alias:", member.alias.join(", ")]
       end
 
-      if member.birthday?
-        fecha_nac = if member.birthday_aprox?
-                      "circa #{member.birthday.strftime('%Y')}"
-                    else
-                      member.birthday.strftime("%d/%m/%Y")
-                    end
-        data << ["Fecha de nacimiento:", fecha_nac]
+      if member.birth_text.present?
+        data << ["Fecha de nacimiento:", member.birth_text]
       end
 
       if member.fake_identities.any?
@@ -1166,13 +1161,8 @@ class BulkQueriesController < ApplicationController
           data << ["Alias:", member.alias.join(", ")]
         end
 
-        if member.birthday?
-          fecha_nac = if member.birthday_aprox?
-                        "circa #{member.birthday.strftime('%Y')}"
-                      else
-                        member.birthday.strftime("%d/%m/%Y")
-                      end
-          data << ["Fecha de nacimiento:", fecha_nac]
+        if member.birth_text.present?
+          data << ["Fecha de nacimiento:", member.birth_text]
         end
 
         if member.fake_identities.any?

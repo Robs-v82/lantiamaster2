@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_12_01_120000) do
+ActiveRecord::Schema.define(version: 2026_12_07_100100) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
@@ -611,12 +611,15 @@ ActiveRecord::Schema.define(version: 2026_12_01_120000) do
     t.date "end_date"
     t.integer "criminal_link_id"
     t.boolean "involved"
-    t.boolean "birthday_aprox", default: false
     t.string "criminal_role"
     t.boolean "ofac_designation"
     t.string "ofac_ent_num"
     t.date "ofac_last_update"
     t.boolean "audit", default: false
+    t.integer "age_mentioned"
+    t.date "age_reference_date"
+    t.bigint "age_source_hit_id"
+    t.index ["age_source_hit_id"], name: "index_members_on_age_source_hit_id"
     t.index ["arrest_id"], name: "index_members_on_arrest_id"
     t.index ["criminal_role"], name: "index_members_on_criminal_role"
     t.index ["detention_id"], name: "index_members_on_detention_id"
@@ -1042,6 +1045,7 @@ ActiveRecord::Schema.define(version: 2026_12_01_120000) do
   add_foreign_key "member_relationships", "members", column: "member_b_id"
   add_foreign_key "members", "arrests"
   add_foreign_key "members", "detentions"
+  add_foreign_key "members", "hits", column: "age_source_hit_id"
   add_foreign_key "members", "members"
   add_foreign_key "members", "organizations"
   add_foreign_key "members", "roles"
