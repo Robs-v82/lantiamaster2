@@ -40,6 +40,15 @@ class HitSnapshotFetcher
     hit.fetched_at   = Time.current
     hit.final_url    = uri.to_s
 
+    # Una respuesta que no sea 2xx (p. ej. 404 "Página no encontrada") no es un respaldo válido
+    unless res.code.to_i.between?(200, 299)
+      hit.backup_checked_at = Time.current
+      hit.fetch_error = "HTTP_#{res.code.to_i}"
+      hit.backup_status = "error" unless hit.pdf_snapshot.attached? || hit.raw_html.present?
+      hit.save!(validate: false)
+      return
+    end
+
     content_type = res["content-type"].to_s.downcase
 
     captured_html = false

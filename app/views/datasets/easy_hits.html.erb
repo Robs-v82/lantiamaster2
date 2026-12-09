@@ -2,7 +2,7 @@
   <div class="col l4 m8 s12">
     <div class="card cyan darken-1">
       <div class="card-content white-text">
-        <form action="/datasets/easy_hits" method="post">
+        <form action="/datasets/easy_hits" method="post" enctype="multipart/form-data">
           <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
 
           <div class="row">
@@ -72,6 +72,13 @@
             <div class="input-field col s12">
               <input id="hit_link" name="hit[link]" type="text" required style="background:white; color:black; padding-left:8px;">
               <label for="hit_link" class="black-text" style="padding-left: 12px">Link</label>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col s12">
+              <label class="black-text">PDF de respaldo (opcional; úsalo si el link no abre o es un PDF)</label>
+              <input type="file" name="hit[pdf]" accept="application/pdf" style="display:block; margin-top:8px;">
             </div>
           </div>
 

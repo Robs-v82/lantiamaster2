@@ -2974,7 +2974,12 @@ end
 
 		target_hit.update_column(:national, national_media.include?(domain))
 
-	  # Snapshot
+	  # Snapshot: si el usuario adjuntó el PDF, se usa; si no, se intenta descargar el link
+	  if easy_hit_params[:pdf].present?
+	    target_hit.pdf_snapshot.attach(easy_hit_params[:pdf])
+	    target_hit.update_columns(backup_source: "pdf", backup_status: "ok", fetch_error: nil, updated_at: Time.current)
+	    snapshots_ok += 1
+	  else
 	  begin
 	    HitSnapshotFetcher.call!(target_hit, require_members: false)
 	    target_hit.reload
@@ -2987,9 +2992,13 @@ end
 	    snapshots_fail += 1
 	    puts "⚠️ SnapshotFetcher Hit ##{target_hit.id}: #{e.class} #{e.message}"
 	  end
+	  end
 
 	  session[:load_success] = true
 	  session[:message] = "✅ Hit cargado.\n📦 Respaldos creados: #{snapshots_ok}\n🧾 Sin respaldo: #{snapshots_fail}"
+	  if snapshots_fail > 0
+	    session[:message] += "\n⚠️ Falta el PDF de respaldo: súbelo en la lista de abajo (Hit sin respaldo)."
+	  end
 	  redirect_to "/datasets/easy_hits"
 
 	rescue => e
@@ -3879,7 +3888,7 @@ end
 private
 
 def easy_hit_params
-  params.require(:hit).permit(:date, :title, :link, :location_code)
+  params.require(:hit).permit(:date, :title, :link, :location_code, :pdf)
 end
 
 
