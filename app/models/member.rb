@@ -17,6 +17,16 @@ class Member < ApplicationRecord
 	has_many :related_as_b, through: :relationships_as_b, source: :member_a
 	has_many :fake_identities, dependent: :destroy
 	has_many :titles, dependent: :destroy
+	has_one :curp, dependent: :destroy
+
+	# Género para mostrar: Masculino / Femenino; cualquier otro valor se muestra como "Sin especificar"
+	def genero_texto
+	  case gender.to_s.strip.upcase
+	  when "MASCULINO" then "Masculino"
+	  when "FEMENINO" then "Femenino"
+	  else "Sin especificar"
+	  end
+	end
 	has_many :appointments, dependent: :destroy
 	# Conveniencia para “nombramientos vigentes hoy”
 	def current_appointments(date: Date.current)

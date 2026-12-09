@@ -739,6 +739,7 @@ class DatasetsController < ApplicationController
     if member.birth_text.present?
       data << ["Fecha de nacimiento:", member.birth_text]
     end
+    data << ["Género:", member.genero_texto]
 
     # Identidades falsas/alternativas
     if member.fake_identities.any?
@@ -788,6 +789,16 @@ class DatasetsController < ApplicationController
         end
         pdf.move_down 4
       end
+    end
+
+    # CURP (expandido en PDF)
+    if member.curp.present?
+      pdf.move_down 6
+      pdf.text "CURP", style: :bold, size: 10, color: "EF4E50"
+      pdf.table(member.curp.filas_pdf, cell_style: { size: 10, padding: [3, 6, 3, 6] }, column_widths: [170, 330]) do
+        row(0..-1).columns(0).font_style = :bold
+      end
+      pdf.move_down 4
     end
 
     # Relaciones (consulta previa para posible ramificación)

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_12_07_100100) do
+ActiveRecord::Schema.define(version: 2026_12_08_120000) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
@@ -206,6 +206,25 @@ ActiveRecord::Schema.define(version: 2026_12_07_100100) do
     t.index ["alias_name"], name: "index_county_aliases_on_alias_name"
     t.index ["county_id", "alias_name"], name: "index_county_aliases_on_county_id_and_alias_name", unique: true
     t.index ["county_id"], name: "index_county_aliases_on_county_id"
+  end
+
+  create_table "curps", force: :cascade do |t|
+    t.bigint "member_id", null: false
+    t.string "curp", limit: 18, null: false
+    t.string "nombres"
+    t.string "primer_apellido"
+    t.string "segundo_apellido"
+    t.string "sexo"
+    t.string "nacionalidad"
+    t.string "entidad_nacimiento"
+    t.string "documento_probatorio"
+    t.integer "anio_registro"
+    t.string "numero_acta"
+    t.string "entidad_registro"
+    t.string "municipio_registro"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["member_id"], name: "index_curps_on_member_id", unique: true
   end
 
   create_table "detention_captures", force: :cascade do |t|
@@ -1016,6 +1035,7 @@ ActiveRecord::Schema.define(version: 2026_12_07_100100) do
   add_foreign_key "counties", "cities"
   add_foreign_key "counties", "states"
   add_foreign_key "county_aliases", "counties"
+  add_foreign_key "curps", "members"
   add_foreign_key "detention_captures", "organizations", on_delete: :nullify
   add_foreign_key "detentions", "events"
   add_foreign_key "divisions", "sectors"
