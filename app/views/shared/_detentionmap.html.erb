@@ -102,7 +102,7 @@
 		        series: [{
 		            data: data,
 		            joinBy: 'name',
-	            	name: 'Arrestos',
+	            	name: '<%= t('detainees.series') %>',
 		            borderColor: 'white',
 		            borderWidth: 1,
 		            nullColor: '#e0e0e0',
@@ -158,7 +158,7 @@
 										<% if @annual %>
 											"<%= period.name %>"
 										<% elsif @quarterly %>
-											"T<%= period.name[-1]%>/<%= I18n.l(period.first_day, format: '%Y')[2,2] %>"
+											"<%= t('victims.labels.quarter') %><%= period.name[-1]%>/<%= I18n.l(period.first_day, format: '%Y')[2,2] %>"
 										<% else %>
 											"<%= I18n.l(period.first_day, format: '%b/%Y') %>"
 										<% end %>,
@@ -177,7 +177,7 @@
 											<% if @annual %>
 												"<%= @my_freq_table[0][:period][x].name %>"
 											<% elsif @quarterly %>
-												"T<%= @my_freq_table[0][:period][x].name[-1]%>/<%= I18n.l(@my_freq_table[0][:period][x].first_day, format: '%Y')[2,2] %>"
+												"<%= t('victims.labels.quarter') %><%= @my_freq_table[0][:period][x].name[-1]%>/<%= I18n.l(@my_freq_table[0][:period][x].first_day, format: '%Y')[2,2] %>"
 											<% else %>
 												"<%= I18n.l(@my_freq_table[0][:period][x].first_day, format: '%b/%Y') %>"
 											<% end %>,

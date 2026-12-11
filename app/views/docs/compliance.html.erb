@@ -54,6 +54,19 @@
   padding: 0px 22px 12px;
 }
 
+/* Encabezado con botón de descarga PDF a la derecha */
+.manual-header-row{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.manual-pdf-link{
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
   .manual-title {
     margin: 0;
     font-size: 26px;
@@ -408,9 +421,16 @@
         </nav>
 
         <div class="manual-card z-depth-0">
-          <div class="manual-header">
-            <h1 class="manual-title">LANTIA COMPLIANCE</h1>
-            <p class="manual-subtitle">Documentación</p>
+          <div class="manual-header manual-header-row">
+            <div>
+              <h1 class="manual-title">LANTIA COMPLIANCE</h1>
+              <p class="manual-subtitle">Documentación</p>
+            </div>
+<% unless request.format.pdf? %>
+            <%= link_to docs_compliance_path(format: :pdf), class: "manual-pdf-link", title: "Descargar PDF" do %>
+              <%= image_tag "pdf_icon.png", class: "small-icon-size" %>
+            <% end %>
+            <% end %>
           </div>
           <div class="manual-body-panel">
             <div class="manual-body">
@@ -824,7 +844,7 @@
     <h3 id="api-auth">Autenticación</h3>
 
     <p>
-      La API utiliza autenticación mediante API key. Puedes gestionar tu llave directamente en el Panel de consulta o, si no ha sido habilitada esta opción, contacta al equipo de soporte en <a href="mailto:plataforma@lantiaintelligence.com">plataforma@lantiaintelligence.com</a>.
+      La API utiliza autenticación mediante API key. Puedes gestionar tu llave directamente en el Panel de consulta o, si no ha sido habilitada esta opción, contacta al equipo de soporte en <% if request.format.pdf? %>plataforma@lantiaintelligence.com<% else %><a href="mailto:plataforma@lantiaintelligence.com">plataforma@lantiaintelligence.com</a><% end %>.
     </p>
     <p>
       La llave debe enviarse en cada solicitud utilizando alguno de los

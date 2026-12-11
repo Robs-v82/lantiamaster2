@@ -1,7 +1,7 @@
 <div class="row top-row valign-wrapper">
 	<div class="col s12">
 		<h5 class=" h5-no-margin">
-			<span class="slim">Ejecuciones</span>
+			<span class="slim"><%= t('organizations.main.title') %></span>
 		</h5>
 	</div>
 </div>
@@ -13,7 +13,7 @@
 				<div class="col l3 m6 s12 short-row">
 					<div class="animate__animated animate__pulse">
 						<div class="query-header-box valign-wrapper cyan-text text-accent-2">
-							<i class="material-icons small">storage</i><p5 class="query-header">Filas</p5>
+							<i class="material-icons small">storage</i><p5 class="query-header"><%= t('organizations.main.rows') %></p5>
 						</div>
 						<div id="general_query_selector">
 					    	<% @myQueries.each do |query| %>
@@ -28,7 +28,7 @@
 					</div>
 				    <br>
 					<div class="query-header-box valign-wrapper cyan-text text-accent-2">
-						<i class="material-icons small">tune</i><p5 class="query-header">Filtros</p5>
+						<i class="material-icons small">tune</i><p5 class="query-header"><%= t('organizations.main.filters') %></p5>
 					</div>
 					<%= render "shared/countysearch"%>
 					<%= render "shared/citysearch"%>
@@ -36,10 +36,10 @@
 				</div>
 				<div class="col l8 offset-l1 m12 short-row">
 					<div class="query-header-box valign-wrapper cyan-text text-accent-2">
-						<i class="material-icons small">view_column</i><p5 class="query-header">Columnas</p5>
+						<i class="material-icons small">view_column</i><p5 class="query-header"><%= t('organizations.main.columns') %></p5>
 					</div>
 					<div id="state-query-section" class="row border-section">
-						<p class="victim_query_label source_query_label killing_query_label all-query-label end-section center cyan-text text-lighten-3">ESTADO</p>
+						<p class="victim_query_label source_query_label killing_query_label all-query-label end-section center cyan-text text-lighten-3"><%= t('organizations.sections.state') %></p>
 						<% @state_checkboxes.each do |box| %>
 							<div class="col l3 m4 s6">
 								<label class="after-padding">
@@ -50,7 +50,7 @@
 						<% end %>
 					</div>
 					<div id="county-query-section" class="row border-section">
-						<p class="victim_query_label source_query_label killing_query_label all-query-label end-section center cyan-text text-lighten-3">MUNICIPIO</p>
+						<p class="victim_query_label source_query_label killing_query_label all-query-label end-section center cyan-text text-lighten-3"><%= t('organizations.sections.municipality') %></p>
 						<% @county_checkboxes.each do |box| %>
 							<div class="col l3 m4 s6">
 								<label class="after-padding">
@@ -61,7 +61,7 @@
 						<% end %>
 					</div>
 					<div id="killing-query-section" class="row border-section">
-						<p class="victim_query_label killing_query_label all-query-label end-section center cyan-text text-lighten-3">INCIDENTE</p>
+						<p class="victim_query_label killing_query_label all-query-label end-section center cyan-text text-lighten-3"><%= t('organizations.sections.incident') %></p>
 						<% @event_checkboxes.each do |box| %>
 							<div class="col l3 m4 s6">
 								<label class="after-padding">
@@ -72,7 +72,7 @@
 						<% end %>
 					</div>
 			    	<div id="victim-query-section" class="row border-section">
-			    		<p class="victim_query_label all-query-label end-section center cyan-text text-lighten-3 short-row">VÍCTIMA</p>
+			    		<p class="victim_query_label all-query-label end-section center cyan-text text-lighten-3 short-row"><%= t('organizations.sections.victim') %></p>
 						<% @victim_checkboxes.each do |box| %>
 							<div class="col l3 m4 s6">
 								<label class="after-padding">
@@ -83,7 +83,7 @@
 						<% end %>
 			    	</div>
 					<div id="source-query-section" class="row border-section">
-						<p class="source_query_label all-query-label end-section center cyan-text text-lighten-3">FUENTE</p>
+						<p class="source_query_label all-query-label end-section center cyan-text text-lighten-3"><%= t('organizations.sections.source') %></p>
 						<% @source_checkboxes.each do |box| %>
 							<div class="col l3 m4 s6">
 								<label class="after-padding">

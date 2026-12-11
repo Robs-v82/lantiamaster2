@@ -13,7 +13,7 @@ module UsersHelper
   def user_membership_expiration(user)
     d = user.current_membership_expiration
     return nil unless d.present?
-    I18n.l(d.to_date, format: "%-d de %B de %Y") # requiere locale ES cargado
+    I18n.l(d.to_date, format: :day_month_year)
   end
 
   def email_verified_badge(user)

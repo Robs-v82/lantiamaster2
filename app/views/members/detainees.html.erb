@@ -15,15 +15,15 @@
 							<div class="row">
 								<div cass="col s12">
 									<ul class="tabs paletton-red-tabs">
-										<li class="tab col s6"><a class="paletton-red-text" href="#detainee_freq_params">ANÁLISIS</a></li>
-										<li class="tab col s6"><a class="paletton-red-text" href="#detainee_freq_filters">FILTROS</a></li>
+										<li class="tab col s6"><a class="paletton-red-text" href="#detainee_freq_params"><%= t('detainees.tabs.analysis') %></a></li>
+										<li class="tab col s6"><a class="paletton-red-text" href="#detainee_freq_filters"><%= t('detainees.tabs.filters') %></a></li>
 									</ul>
 								</div>
 							</div>
 							<div class="row">
 								<div class="col s9">
 									<div class="tall-row valign-wrapper">
-										<a href="/members/new_query" class="reset-values waves-effect waves-light btn-small paletton-grey z-depth-0 p11 bold preloader-trigger">Restablecer</a>
+										<a href="/members/new_query" class="reset-values waves-effect waves-light btn-small paletton-grey z-depth-0 p11 bold preloader-trigger"><%= t('detainees.reset') %></a>
 									</div>
 								</div>
 								<%= render "shared/sendmagicbutton" %>
@@ -32,7 +32,7 @@
 								<div class="row">
 									<div class="col s12">
 										<div class="query-header-box valign-wrapper white-text">
-											<i class="material-icons">today</i><p class="query-header">Temporal</p>
+											<i class="material-icons">today</i><p class="query-header"><%= t('detainees.frames.time') %></p>
 										</div>
 										<div id="detainee_freq_timeframe_selector">
 									    	<% @timeFrames.each do |query| %>
@@ -53,7 +53,7 @@
 								<div id="geo_query_box" class="row">
 									<div class="col s12">
 									    <div class="query-header-box valign-wrapper white-text">
-											<i class="material-icons">map</i><p class="query-header">Geográfico</p>
+											<i class="material-icons">map</i><p class="query-header"><%= t('detainees.frames.geo') %></p>
 										</div>
 										<div id="detainee_freq_placeframe_selector">
 									    	<% @placeFrames.each do |query| %>
@@ -74,7 +74,7 @@
 								<div id="organization_query_box" class="row">
 									<div class="col s12">
 									    <div class="query-header-box valign-wrapper white-text">
-											<i class="material-icons">group</i><p class="query-header">Organización</p>
+											<i class="material-icons">group</i><p class="query-header"><%= t('detainees.frames.organization') %></p>
 										</div>
 										<div id="detainee_freq_organizationframe_selector">
 									    	<% @organizationFrames.each do |query| %>
@@ -95,7 +95,7 @@
 								<div id="role_query_box" class="row">
 									<div class="col s12">
 									    <div class="query-header-box valign-wrapper white-text">
-											<i class="material-icons">contacts</i><p class="query-header">Posición</p>
+											<i class="material-icons">contacts</i><p class="query-header"><%= t('detainees.frames.role') %></p>
 										</div>
 										<div id="detainee_freq_roleframe_selector">
 									    	<% @roleFrames.each do |query| %>
@@ -125,7 +125,7 @@
 											>
 												<div class="collapsible-header paletton-grey white-text">
 													<i class="material-icons tiny">map</i>
-													ESTADOS
+													<%= t('detainees.filters.states') %>
 												</div>
 												<div id="state_filter_box" class="collapsible-body paletton-grey">
 													<div class="row">
@@ -158,7 +158,7 @@
 											>
 												<div class="collapsible-header paletton-grey white-text">
 													<i class="material-icons tiny">group</i>
-													ORGANIZACIONES
+													<%= t('detainees.filters.organizations') %>
 												</div>
 												<div id="organization_filter_box" class="collapsible-body paletton-grey">
 													<div class="row">
@@ -191,7 +191,7 @@
 											>
 												<div class="collapsible-header paletton-grey white-text">
 													<i class="material-icons tiny">contacts</i>
-													POSICIONES
+													<%= t('detainees.filters.roles') %>
 												</div>
 												<div id="role_filter_box" class="collapsible-body paletton-grey">
 													<div class="row">
@@ -234,7 +234,7 @@
 					<a id="detainees-info-modal-trigger" class="modal-trigger" href="#detainees-info-modal"><i class="small material-icons paletton-red-text right-min-margin">info</i></a>
 				</div>
 				<div class="info-box inline-block">
-					<h5 class="h5-no-margin">Arrestos <span class="p18">(organizaciones criminales)</span></h5>
+					<h5 class="h5-no-margin"><%= t('detainees.title') %> <span class="p18">(<%= t('detainees.subtitle') %>)</span></h5>
 					<%= render "shared/freqdates" %>
 				</div>
 			</div>
@@ -296,9 +296,9 @@
 													<%= place[:name]%>: 
 													<span class="slim"><%= number_with_delimiter(place[:place_total]) %> 
 														<% if place[:place_total] == 1 %>
-															arresto
+															<%= t('detainees.arrest_singular') %>
 														<% else %>
-															arrestados
+															<%= t('detainees.arrest_plural') %>
 														<% end %>
 													</span>
 												</h6>
@@ -308,17 +308,17 @@
 												<div id="<%= place[:code]%>-detainees-trend-chart"></div>
 												<br>
 												<div class="col s12">
-													<p>Participación de autoridades</p>
+													<p><%= t('detainees.charts.agencies') %></p>
 													<div id="<%= place[:code]%>-detainees-agencies-chart">
 													</div>
 												</div>
 												<div class="col s6">
-													<p class="center-align">Posición</p>
+													<p class="center-align"><%= t('detainees.charts.role') %></p>
 													<div id="<%= place[:code]%>-detainees-role-chart" class="center">
 													</div>
 												</div>
 												<div class="col s6">
-													<p class="center-align">Coalición</p>
+													<p class="center-align"><%= t('detainees.charts.coalition') %></p>
 													<div id="<%= place[:code]%>-detainees-coalition-chart" class="center">
 													</div>
 												</div>
@@ -352,9 +352,9 @@
 		<div>
 		</div class="row">
 			<div class="col s12">
-				<h6>Arrestos (organizaciones criminales)</h6>
-				<p>Se refiere exclusivamente a miembros de alguna de las <a class="paletton-red-text" href="/organizations/query">organizaciones criminales</a> identificadas por Lantia Intelligence que fueron detenidos y posteriormente puestos a disposición de la autoridad.</p>
-				<p>Actualmente incluye sólo a miembros de las siguientes organizaciones (así como de las mafias y bandas aliadas o subordinadas a ellas):</p>
+				<h6><%= t('detainees.title') %> (<%= t('detainees.subtitle') %>)</h6>
+				<p><%= t('detainees.modal.info_before') %> <a class="paletton-red-text" href="/organizations/query"><%= t('detainees.modal.info_link') %></a> <%= t('detainees.modal.info_after') %></p>
+				<p><%= t('detainees.modal.list_intro') %></p>
 				<ul>
 					<% @detention_cartels.each do |cartel| %>
 						<li class="padding-left">- <a class="paletton-red-text" href="/organizations/show/<%= cartel.id %>"><%= cartel.name %></a></li>
@@ -374,8 +374,8 @@
 		<div>
 		</div class="row">
 			<div class="col s12">
-				<h6>Arrestos de alto perfil</h6>
-				<p>Se incluyen los casos en los que los arrestados presuntamente tenían una posición clave (líderes, autoridades cooptadas, traficantes a gran escala, jefes regionales o jefes de célula), así como los casos en los que fueron arrestados de forma simultánea diez o más miembros de una misma organización.</p>
+				<h6><%= t('detainees.top_modal.title') %></h6>
+				<p><%= t('detainees.top_modal.body') %></p>
 			</div>
 		</div>
 	</div>
@@ -385,9 +385,9 @@
 	<div id="email-modal" class="modal">
 		<div class="modal-content">
 			<%= image_tag "optimized_logo.jpg", :class => "modal-logo"%>
-			<p class="p20 slim">Enviamos el archivo a <span class="cyan-text bold text-darken-2"><%= @user.mail %></span>. El procesamiento del correo puede tardar algunos minutos.</p>
+			<p class="p20 slim"><%= t('detainees.email.sent_before') %> <span class="cyan-text bold text-darken-2"><%= @user.mail %></span><%= t('detainees.email.sent_after') %></p>
 			<% if User.find(session[:user_id]).promo && User.find(session[:user_id]).downloads > 0 %>
-				<p class="p20 slim">Las descargas para membresías promocionales están limitadas. Para contratar una membresía institucional y descargar más datos escríbenos a <a href="mailto:contacto@lantiaintelligence.com"><span class="cyan-text bold text-darken-2">contacto@lantiaintelligence.com.</span></a></p>
+				<p class="p20 slim"><%= t('detainees.email.promo') %> <a href="mailto:contacto@lantiaintelligence.com"><span class="cyan-text bold text-darken-2">contacto@lantiaintelligence.com.</span></a></p>
 			<% end %>
 		</div>
 		<div class="modal-footer">

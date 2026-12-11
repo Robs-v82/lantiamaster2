@@ -7,12 +7,12 @@
 					<div class="card-content">
 					<%= render "shared/hidefilter"%>
 						<div class="filter-header paletton-red-text">
-							<p class="center-align">FILTROS</p>
+							<p class="center-align"><%= t('organizations.dashboard.header') %></p>
 						</div>
 						<div class="row">
 							<div class="col s9">
 								<div class="tall-row valign-wrapper">
-									<a href="/organizations/query" class="reset-values waves-effect waves-light btn-small paletton-grey z-depth-0 p11 bold preloader-trigger">Restablecer</a>
+									<a href="/organizations/query" class="reset-values waves-effect waves-light btn-small paletton-grey z-depth-0 p11 bold preloader-trigger"><%= t('organizations.dashboard.reset') %></a>
 								</div>
 							</div>
 							<%= render "shared/sendmagicbutton" %>
@@ -20,7 +20,7 @@
 						<ul class="collapsible z-depth-0">
 							<li>
 								<div class="collapsible-header valign-wrapper paletton-grey white-text">
-									<i class="material-icons small">map</i><p class="query-header">Estado</p>
+									<i class="material-icons small">map</i><p class="query-header"><%= t('organizations.dashboard.state') %></p>
 								</div>
 								<div id="org_state_filter_box" class="collapsible-body paletton-grey">
 									<div class="row">
@@ -49,7 +49,7 @@
 							</li>
 							<li>
 								<div class="collapsible-header valign-wrapper paletton-grey white-text">
-									<i class="material-icons small">dns</i><p class="query-header">Tipo</p>
+									<i class="material-icons small">dns</i><p class="query-header"><%= t('organizations.dashboard.type') %></p>
 								</div>
 								<div id="type_filter_box" class="collapsible-body paletton-grey">
 									<div class="row">
@@ -77,7 +77,7 @@
 							</li>
 							<li>
 								<div class="collapsible-header valign-wrapper paletton-grey white-text">
-									<i class="material-icons small">extension</i><p class="query-header">Coalición</p>
+									<i class="material-icons small">extension</i><p class="query-header"><%= t('organizations.dashboard.coalition') %></p>
 								</div>
 								<div id="type_filter_box" class="collapsible-body paletton-grey">
 									<div class="row">

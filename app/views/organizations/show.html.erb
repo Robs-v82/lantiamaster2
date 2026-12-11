@@ -152,7 +152,7 @@
 			            <% else %>
 			            	joinBy: 'full_code',
 			            <% end %>
-		            	name: 'Organizaciones',
+		            	name: '<%= t('organizations.series') %>',
 			            borderColor: 'white',
 			            borderWidth: 1,
 			            nullColor: '#e0e0e0',
@@ -220,7 +220,7 @@
 					        series: [{
 					            data: <%= state.shortname %>Data,
 					            joinBy: 'full_code',
-				            	name: 'Organizaciones',
+				            	name: '<%= t('organizations.series') %>',
 					            borderColor: 'white',
 					            borderWidth: 1,
 					            nullColor: '#e0e0e0',
@@ -276,7 +276,7 @@
 								<br>
 								<% unless @myOrganization.mainleague.nil? %>
 									<div class="chip white z-depth-2 ">
-										<span class="valign-wrapper"><%= @myOrganization.mainleague.name %>
+										<span class="valign-wrapper"><%= league_name(@myOrganization.mainleague) %>
 											<a class="modal-trigger" href="#entry-mainleague-modal">
 												<i class="material-icons paletton-red-text right">info</i>
 											</a>
@@ -285,7 +285,7 @@
 								<% end %>
 								<% unless @myOrganization.thissubleague.nil? %>
 									<div class="chip white z-depth-2 ">
-										<span class="valign-wrapper"><%= @myOrganization.thissubleague.name %>
+										<span class="valign-wrapper"><%= league_name(@myOrganization.thissubleague) %>
 											<a class="modal-trigger" href="#entry-subleague-modal">
 												<i class="material-icons paletton-red-text right">info</i>
 											</a>
@@ -301,20 +301,20 @@
 						<% if @originOrganization %>
 							<li class="">
 								<div class="collapsible-header">
-									<h6><a href="/organizations/show/<%= @originOrganization.id %>">Origen: <%= @originOrganization.name %></a></h6>
+									<h6><a href="/organizations/show/<%= @originOrganization.id %>"><%= t('organizations.origin') %> <%= @originOrganization.name %></a></h6>
 								</div>
 							</li>
 						<% elsif @thisString %>
 							<li>
 								<div class="collapsible-header">
-									<h6 class="not-clickable">Origen: <%= @thisString %></h6>
+									<h6 class="not-clickable"><%= t('organizations.origin') %> <%= @thisString %></h6>
 								</div>
 							</li>
 						<% end %>
 						<% unless @aliasSections[0].nil? %>
 							<li>
 								<div class="collapsible-header">
-									<h6>Otras denominaciones</h6>
+									<h6><%= t('organizations.show.aliases') %></h6>
 								</div>
 								<div class="collapsible-body">
 									<% @aliasSections[0][:records].each do |record| %>
@@ -363,7 +363,7 @@
 						<% end %>
 						<li class="active">
 							<div class="collapsible-header">
-								<h6>Giros delictivos</h6>
+								<h6><%= t('organizations.show.activities') %></h6>
 							</div>
 							<div class="collapsible-body">
 								<% @myActivities.each do |activity| %>
@@ -384,8 +384,8 @@
 					<div class="col s12">
 						<div class="tabs-padding">
 							<ul class="tabs">
-								<li class="tab col s6"><a href="#geo-distribution" class="paletton-red-text">Presencia</a></li>
-								<li class="tab col s6"><a href="#reported-activities" class="paletton-red-text">Reportes</a></li>
+								<li class="tab col s6"><a href="#geo-distribution" class="paletton-red-text"><%= t('organizations.presence') %></a></li>
+								<li class="tab col s6"><a href="#reported-activities" class="paletton-red-text"><%= t('organizations.reports') %></a></li>
 							</ul>
 						</div>
 					</div>	
@@ -430,7 +430,7 @@
 												<p class="center-align">
 													<i class="small material-icons">warning</i>
 													<br>
-													Información de presencia por municipio de <%= @myOrganization.name %> todavía no disponible para <%= state.name%>.
+													<%= t('organizations.no_municipal_data', org: @myOrganization.name, state: state.name) %>
 												</p>
 											</div>
 										<% end %>
@@ -452,7 +452,7 @@
 									<% @leads.each do |lead| %>				
 										<p class="collection-item">
 											<span><%= lead.category%></span><br>
-											<%= I18n.l(lead.event.event_date, :format=> "%-d de %B de %Y") %>,<br>
+											<%= I18n.l(lead.event.event_date.to_date, format: :day_month_year) %>,<br>
 											<% if lead.event.town.name != "Sin definir" %>
 												<%= lead.event.town.name %>, <%= lead.event.town.county.shortname %>, <%= lead.event.town.county.state.shortname %>:
 											<% else %>
@@ -481,8 +481,8 @@
 <div id="entry-mainleague-modal" class="modal">
 	<div class="entry-modal">
 		<%= image_tag "optimized_logo.jpg", :class => "modal-logo"%>
-		<h5><%= @myOrganization.mainleague.name %></h5>
-		<p class="p20 slim"><%= @myOrganization.mainleague.description %></p>
+		<h5><%= league_name(@myOrganization.mainleague) %></h5>
+		<p class="p20 slim"><%= league_description(@myOrganization.mainleague) %></p>
 	</div>
 	<div class="modal-footer">
 		<a href="#!" class="modal-close waves-effect waves-green btn-flat"><i class="material-icons small">close</i></a>
@@ -492,8 +492,8 @@
 	<div id="entry-subleague-modal" class="modal">
 		<div class="entry-modal">
 			<%= image_tag "optimized_logo.jpg", :class => "modal-logo"%>
-			<h5><%= @myOrganization.thissubleague.name %></h5>
-			<p class="p20 slim"><%= @myOrganization.thissubleague.description %></p>
+			<h5><%= league_name(@myOrganization.thissubleague) %></h5>
+			<p class="p20 slim"><%= league_description(@myOrganization.thissubleague) %></p>
 		</div>
 		<div class="modal-footer">
 			<a href="#!" class="modal-close waves-effect waves-green btn-flat"><i class="material-icons small">close</i></a>

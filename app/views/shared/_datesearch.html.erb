@@ -2,14 +2,14 @@
   <div class="col s5 offset-s1">
     <div class="input-field short-row">
       <select id="operation-year-selector" class="admins-select browser-default" name="query[year]">
-        <option value="" selected>Todos</option>
+        <option value="" selected><%= t('shared.filters.all') %></option>
         <% @myYears.each do |year|%>
           <option value="<%= year %>"><%= year %></option>
         <% end %>
       </select>
     </div>
     <div class="label-row">
-      <label class="white-text" for="operation-year-selector">AÑO</label>
+      <label class="white-text" for="operation-year-selector"><%= t('organizations.location.year') %></label>
     </div>
   </div>
   <div class="col s5 offset-s1">
@@ -18,7 +18,7 @@
       </select>
     </div>
     <div class="label-row">
-      <label class="white-text" for="operation-month-selector">MES</label>
+      <label class="white-text" for="operation-month-selector"><%= t('organizations.location.month') %></label>
     </div>
   </div>
 </div>

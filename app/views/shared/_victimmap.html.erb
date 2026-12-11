@@ -339,7 +339,7 @@
 			            <% else %>
 			            	joinBy: 'code',
 			            <% end %>
-		            	name: 'Arrestos',
+		            	name: '<%= t('victims.tooltip.arrests_series') %>',
 			            borderColor: 'white',
 			            borderWidth: 1,
 			            nullColor: '#e0e0e0',
@@ -406,7 +406,7 @@
 											<% if @annual %>
 												"<%= period.name %>"
 											<% elsif @quarterly %>
-												"T<%= period.name[-1]%>/<%= I18n.l(period.first_day, format: '%Y')[2,2] %>"
+												"<%= t('victims.labels.quarter') %><%= period.name[-1]%>/<%= I18n.l(period.first_day, format: '%Y')[2,2] %>"
 											<% else %>
 												"<%= I18n.l(period.first_day, format: '%b/%Y') %>"
 											<% end %>,
@@ -425,7 +425,7 @@
 												<% if @annual %>
 													"<%= @my_freq_table[0][:period][x].name %>"
 												<% elsif @quarterly %>
-													"T<%= @my_freq_table[0][:period][x].name[-1]%>/<%= I18n.l(@my_freq_table[0][:period][x].first_day, format: '%Y')[2,2] %>"
+													"<%= t('victims.labels.quarter') %><%= @my_freq_table[0][:period][x].name[-1]%>/<%= I18n.l(@my_freq_table[0][:period][x].first_day, format: '%Y')[2,2] %>"
 												<% else %>
 													"<%= I18n.l(@my_freq_table[0][:period][x].first_day, format: '%b/%Y') %>"
 												<% end %>,
@@ -479,7 +479,7 @@
 						        	data: [
 						        		<% place[:genders].each do |gender| %>
 						        			{
-						        				name: '<%= gender[:name] %>',
+						        				name: '<%= victim_label(gender[:name]) %>',
 						        				y: <%= number_with_precision(gender[:share]*100, precision: 1) %>,
 						        				showInLegend: true,
 						        				color: '<%= gender[:color] %>'
@@ -567,7 +567,7 @@
 						        xAxis: {
 						        	categories: [
 						        		<% place[:agencies].each do |agency| %>
-						        			'<%= agency[:name]%>',
+						        			'<%= victim_label(agency[:name]) %>',
 						        		<% end %>
 						        	],
 								    labels: {
@@ -589,7 +589,7 @@
 						        	data: [
 						        		<% place[:agencies].each do |agency| %>
 						        			{
-						        				name: '<%= agency[:name]%>',
+						        				name: '<%= victim_label(agency[:name]) %>',
 						        				y: <%= agency[:freq] %>,
 						        				color: '#4DA7A7',
 						        				showInLegend: true,
@@ -644,9 +644,9 @@
 						        			{
 						        				name:
 						        					<% if type[:name] == "Transporte público" %>
-						        						'Transporte de pasajeros',
+						        						'<%= t('victims.labels.passenger_transport') %>',
 						        					<% else %>
-						        						'<%= type[:name] %>',
+						        						'<%= victim_label(type[:name]) %>',
 						        					<% end %>
 						        				y: <%= number_with_precision(type[:share]*100, precision: 1) %>,
 						        				showInLegend: true,
@@ -706,7 +706,7 @@
 						        				y: <%= number_with_precision(place[myString][:share]*100, precision: 1) %>,
 						        				color: '#EF4E50',
 						        			},{
-						        				name: "Otros",
+						        				name: "<%= t('victims.labels.others') %>",
 						        				y: 100 - <%= number_with_precision(place[myString][:share]*100, precision: 1) %>,
 						        				color: '#e0e0e0',
 						        				noTooltip: true
@@ -717,7 +717,7 @@
 										tooltip: {
 										    formatter: function() {
 										        if(!this.point.noTooltip) {
-										            return "<div class='p11'>"+this.point.name+" incidentes <br>"+this.point.y+"% de las víctimas</div>";
+										            return "<div class='p11'>"+this.point.name+" <%= t('victims.tooltip.incident') %> <br>"+this.point.y+"% <%= t('victims.tooltip.of_victims') %></div>";
 										        }
 										        return false;
 										    }

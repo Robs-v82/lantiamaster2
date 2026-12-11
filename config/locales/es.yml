@@ -69,6 +69,9 @@ es:
       default: "%d/%m/%Y"
       long: "%d de %B de %Y"
       short: "%d de %b"
+      month_year: "%B de %Y"
+      day_month_year: "%-d de %B de %Y"
+      short_day_month_year: "%-d %b %Y"
     month_names:
     -
     - enero
@@ -239,3 +242,674 @@ es:
       long: "%d de %B de %Y %H:%M"
       short: "%d de %b %H:%M"
     pm: pm
+  nav:
+    logout: "Cerrar sesión"
+    query_panel: "PANEL DE CONSULTA"
+    victims: "VÍCTIMAS"
+    organizations: "ORGANIZACIONES"
+    arrests: "ARRESTOS"
+    irco_tooltip: "Índice de Riesgo por Crimen Organizado"
+    icon_tooltip: "Índice de Conflictividad"
+    lantia_archive: "ARCHIVO LANTIA"
+    manual: "MANUAL"
+  footer:
+    rights: "TODOS LOS DERECHOS RESERVADOS"
+    email: "Enviar email"
+    whatsapp: "Contactar por WhatsApp"
+  shared:
+    "yes": "Sí"
+    "no": "No"
+    table_labels:
+      organization: "ORGANIZACIÓN"
+      role: "POSICIÓN"
+      other_undefined: "Otro/Sin definir"
+    filters:
+      all: "Todos"
+      all_feminine: "Todas"
+      clear: "Limpiar"
+    promo_downloads_tooltip: "Las descargas para membresías promocionales están limitadas. Para descargar más datos escríbenos a contacto@lantiaintelligence.com"
+    freq_help:
+      title: "Guía de navegación"
+      map_click: "Para ver más información da click en los estados"
+      map_click_cities: ", ciudades o municipios"
+      map_click_end: "del mapa, o desplaza el cursor sobre las gráficas."
+      list_before: "Usa el ícono de lista"
+      list_after: "para abrir un tabulado con cifras"
+      filters_before: "Utiliza"
+      filters_desktop: "el panel de la izquierda"
+      filters_mobile: "el botón"
+      filters_after: "para desagregar y filtrar la información (en algunos casos la consulta sólo se podrá visualizar como tabulado)."
+  members_search:
+    title: "Panel de consulta"
+    documentation: "DOCUMENTACIÓN"
+    generate_api_key: "Generar API KEY"
+    view_api_key: "Ver tu API key"
+    your_api_key: "Tu API key:"
+    api_key_copied: "API key copiado"
+    continue: "Continuar"
+    api_modal:
+      no_need: "La API Key NO es necesaria para realizar consultas manuales en esta página. Es una credencial personal para autenticar solicitudes automatizadas en la API de Lantia Compliance."
+      same_limit_1: "Las consultas automáticas se contabilizan igual que las consultas manuales."
+      same_limit_2: "Para más información consulta la documentación."
+      warning_1: "Si continúas, se generará un API Key."
+      warning_2: "No compartas tu API Key ni la copies en repositorios de acceso público."
+    new_query: "NUEVA CONSULTA"
+    first_name: "NOMBRE(S)"
+    last_name1: "APELLIDO PATERNO"
+    last_name2: "APELLIDO MATERNO"
+    homonym_probability: "Probabilidad de homónimos:"
+    tabs:
+      queries: "consultas"
+      database: "Base de datos"
+    subscription: "Suscripción:"
+    available_queries:
+      one: "%{organization} tiene %{count} consulta disponible para usarse antes del %{date}."
+      other: "%{organization} tiene %{count} consultas disponibles para usarse antes del %{date}."
+    queries_word:
+      one: "consulta"
+      other: "consultas"
+    period_queries: "Tus consultas del periodo (%{from} – %{to})"
+    distribution_state: "Distribución por estado"
+    distribution_org: "Distribución por organización"
+    documents_by_year: "Documentos por año"
+    members_count: "Personas físicas:"
+    last_update: "Última actualización:"
+    not_available: "No disponible"
+    homonym:
+      low: "Baja"
+      medium: "Media"
+      high: "Alta"
+      very_high: "Muy alta"
+    chart:
+      members: "Miembros"
+      available: "Disponibles"
+      you: "Tú"
+      other_users: "Otros usuarios de %{organization}"
+      queries_tooltip: "consultas"
+      documents: "Documentos"
+      documents_tooltip: "documentos"
+      natural_persons: "Personas físicas"
+    labels:
+      undefined: "Por definir"
+      others: "Otras"
+      year_before_2010: "2010 o antes"
+    levels:
+      none: "sin suscripción"
+      trial: "prueba"
+      trials: "pruebas"
+    errors:
+      password: "Lo sentimos. El correo o la contraseña no corresponden a ningún usuario registrado."
+      plan_limit_1: "Has rebasado el límite de consultas de tu plan."
+      plan_limit_2: "Para contratar consultas adicionales escribe a"
+  organizations:
+    series: 'Organizaciones'
+    org_word:
+      one: 'organización'
+      other: 'organizaciones'
+    origin: 'Origen:'
+    presence: 'Presencia'
+    reports: 'Reportes'
+    coalition_header: 'COALICIÓN'
+    no_municipal_data: 'Información de presencia por municipio de %{org} todavía no disponible para %{state}.'
+    no_municipal_data_short: '*Información de presencia por municipio todavía no disponible para %{state}.'
+    no_results: 'La búsqueda no generó ningún resultado.'
+    names:
+      sinaloa: 'Cártel de Sinaloa'
+      jalisco: 'Cártel Jalisco Nueva Generación'
+      both: 'Ambas coaliciones'
+      none: 'Sin coalición'
+    table:
+      name: 'NOMBRE'
+      type: 'TIPO'
+    type_titles:
+      cartels: 'Cárteles'
+      gangs: 'Bandas'
+      mafias: 'Mafias'
+      mafias_gangs: 'Mafias y Bandas'
+      cartels_gangs: 'Cárteles y Bandas'
+      cartels_mafias: 'Cárteles y Mafias'
+      reported_presence: 'Presencia reportada de organizaciones criminales'
+    dashboard:
+      header: 'FILTROS'
+      reset: 'Restablecer'
+      state: 'Estado'
+      type: 'Tipo'
+      coalition: 'Coalición'
+    location:
+      state: 'ESTADO'
+      municipality: 'MUNICIPIO'
+      metro: 'Z. METROPOLITANA'
+      sector: 'SECTOR'
+      subsector: 'SUBSECTOR:'
+      year: 'AÑO'
+      month: 'MES'
+    scope:
+      in_prefix: 'en'
+      in_state: 'en %{state}'
+      in_states: 'en %{first} y %{last}'
+      states_word: 'estados'
+    columns:
+      events: 'Eventos'
+      victims: 'Víctimas'
+      name: 'NOMBRE'
+      alias: 'ALIAS'
+      sex: 'SEXO'
+      age: 'EDAD'
+      features: 'CARACTERÍSTICAS'
+      acronym: 'ABREVIATURA'
+      code: 'CLAVE'
+      population: 'POBLACIÓN'
+      metro_zone: 'Z. METRO.'
+      date: 'FECHA'
+      sources: 'FUENTES'
+      victims_count: '# VÍCTIMAS'
+      aggressors_count: '# AGRESORES'
+      place_type: 'TIPO DE LUGAR'
+      weapons: 'ARMAS USADAS'
+      vehicles_count: '# VEHÍCULOS'
+      medium_link: 'MEDIO/LINK'
+      author: 'AUTOR'
+      incidents: 'INCIDENTES'
+    sections:
+      state: 'ESTADO'
+      municipality: 'MUNICIPIO'
+      incident: 'INCIDENTE'
+      victim: 'VÍCTIMA'
+      source: 'FUENTE'
+    main:
+      title: 'Ejecuciones'
+      rows: 'Filas'
+      filters: 'Filtros'
+      columns: 'Columnas'
+    new:
+      title: 'Organización'
+      legal_name: 'RAZÓN SOCIAL'
+      rfc: 'RFC'
+      acronym: 'SIGLAS'
+      image: 'IMAGEN'
+    admin:
+      title: 'Administración de organizaciones'
+      new_title: 'Nueva organización'
+      name: 'Nombre'
+      create: 'Crear'
+      hint_before: 'Ajusta el'
+      hint_after: '(0–9) de cada organización.'
+      organization: 'Organización'
+      save: 'Guardar'
+      created: 'Organización creada.'
+    query_form:
+      by_place: 'Por lugar'
+      by_date: 'Por fecha'
+      by_variable: 'Por variable'
+      exact_day: 'Día exacto'
+      date_range: 'Rango de fechas'
+      state_label: 'ENTIDAD FEDERATIVA'
+      municipality_label: 'MUNICIPIO/ALCALDÍA'
+      locality: 'LOCALIDAD'
+    banxico:
+      institution: 'Banco de México'
+      database: 'Base de datos'
+      national_incidents: 'Incidentes nacionales'
+      international_finance: 'Sistema financiero internacional'
+      reports: 'Reportes'
+      travel: 'Compendios de viaje'
+      quarterly: 'Panorama trimestral'
+      security_trends: 'Tendencias de la seguridad'
+      heading_1: 'Base de datos'
+      heading_2: 'Incidentes Nacionales'
+    download:
+      by_state: 'Por estado'
+      by_municipality: 'Por municipio'
+    profile:
+      title: 'Perfil de usuario'
+      name: 'Nombre:'
+      email: 'Correo:'
+      organization: 'Organización:'
+      validity: 'Vigencia:'
+      no_subscription: 'Sin suscripción activa'
+    help:
+      title: 'Guía de navegación'
+      hover: 'Al desplazar el cursor por el mapa podrás ver el listado de organizaciones con presencia en cada estado'
+      or_municipality: ' o municipio'
+      state_click: 'Al dar click en un estado del mapa nacional se desplegará el mapa correspondiente, con la presencia de organizaciones criminales por municipio.'
+      use: 'Utiliza'
+      left_panel: 'el panel de la izquierda'
+      button: 'el botón'
+      filter: 'para filtrar la información.'
+      click_list: 'Da click en el listado'
+      right_side: 'de la derecha'
+      below_map: 'debajo del mapa'
+      profile_info: 'para consultar la ficha informativa de cada organización criminal.'
+      search_tool: 'Utiliza la herramienta de búsqueda'
+      search_suffix: 'para encontrar organizaciones por nombre.'
+      profile_tip: 'Dentro de la ficha de cada organización selecciona "%{presence}" para consultar un mapa y "%{reports}" para desplegar un listado de los incidentes reportados a partir del 1 de enero de 2020.'
+      presence_word: 'presencia'
+      reports_word: 'reportes'
+    show:
+      aliases: 'Otras denominaciones'
+      subordinates: 'Grupos subordinados'
+      rivals: 'Conflictos en curso'
+      allies: 'Aliados'
+      subordinate_to: 'Subordinada a '
+      activities: 'Giros delictivos'
+    modal:
+      presence_title: 'Presencia reportada de organizaciones criminales'
+      presence_intro: 'Se refiere a la presencia territorial reportada de grupos con una identidad y estructura establecidas, que participen en una o varias de las siguientes actividades:'
+      coalitions_title: 'Coaliciones'
+      coalition_p1_before: 'Las organizaciones criminales identificadas por Lantia Intelligence se clasificaron en dos grandes coaliciones, correspondientes a los dos cárteles con presencia territorial nacional que actualmente existen en México: el'
+      coalition_p1_and: 'y el'
+      coalition_p1_after: '. Dentro de cada coalición se incluyen a todas las mafias y bandas que tienen una relación de alianza o subordinación, directa o indirecta, con el cártel correspondiente.'
+      coalition_p2: 'Las organizaciones que no forman parte de ninguna de las dos coaliciones se identifican como "Sin coalición".'
+      coalition_p3: 'Por último, en los mapas se señalan en rojo los estados o municipios en los que hay presencia tanto de alguna organización de la coalición del Cártel de Sinaloa, como de alguna organización de la coalición del Cártel Jalisco Nueva Generación.'
+  members_outcome:
+    params_title: 'PARÁMETROS DE CONSULTA'
+    results_title: 'RESULTADOS'
+    datetime: 'Fecha y hora:'
+    first_names: 'Nombre(s):'
+    summary_paternal: 'Apellido Paterno:'
+    summary_maternal: 'Apellido Materno:'
+    queried_name: 'Nombre consultado:'
+    analyzed_records: 'Registros analizados:'
+    last_update: 'Última actualización:'
+    no_date: 'No disponible'
+    homonym_probability: 'Probabilidad de homónimos:'
+    no_records: 'No identificamos registros de personas señaladas o personas expuestas que coincidan con los parámetros de consulta.'
+    identified:
+      one: 'Se identificó 1 registro que coincide con los parámetros de consulta, según se detalla a continuación.'
+      other: 'Se identificaron %{count} registros que coinciden con los parámetros de consulta, según se detalla a continuación.'
+    ordinals:
+      first: 'PRIMER'
+      second: 'SEGUNDO'
+      third: 'TERCER'
+    record: 'REGISTRO'
+    record_single: 'REGISTRO ÚNICO'
+    homonym:
+      low: 'Baja'
+      medium: 'Media'
+      high: 'Alta'
+      very_high: 'Muy alta'
+    estimate:
+      only_one: 'sólo 1'
+      more_than: 'más de %{n}'
+      sentence: 'Se estima que hay %{estimate} mexicano(s) adulto(s) con el nombre y apellidos consultados o alguna de sus variantes.'
+    labels:
+      flagged: 'Persona señalada'
+      exposed: 'Persona expuesta'
+      leader: 'Líder'
+      member: 'Miembro'
+      partner: 'Socio'
+      authority_linked: 'Autoridad vinculada'
+      lawful_services: 'Servicios lícitos'
+      relative: 'Familiar/allegado'
+      authority_exposed: 'Autoridad expuesta'
+      male: 'Masculino'
+      female: 'Femenino'
+      unspecified: 'Sin especificar'
+      undefined: 'Sin definir'
+      municipal_official: 'Regidor/funcionario municipal'
+      position: 'Cargo'
+    definitions:
+      flagged: 'Persona respecto de la cual existen menciones documentadas de colaboración, pertenencia o liderazgo que la vinculan directa o indirectamente con actividades ilícitas de una organización criminal. El señalamiento puede derivar tanto de investigaciones formales como de testimonios o fuentes plausibles.'
+      exposed: 'Persona para la cual NO tenemos registrado un señalamiento directo de participación en actividades del crimen organizado, pero cuya posición, relaciones, actividades profesionales o entorno la colocan en un nivel relevante de riesgo reputacional o de integridad.'
+      leader: 'Persona identificada como figura de dirección, mando o toma de decisiones estratégicas dentro de una organización criminal. Ejerce control operativo, financiero o territorial, coordina estructuras subordinadas y participa en la definición de actividades ilícitas. Puede ser reconocida por autoridades, medios o investigaciones como cabecilla, dirigente o responsable principal de la estructura delictiva.'
+      member: 'Persona señalada como integrante operativo de una organización criminal, sin que necesariamente ejerza funciones de liderazgo. Puede desempeñar roles logísticos, financieros, de seguridad, reclutamiento, transporte, enlace o ejecución.'
+      partner: 'Persona que, bajo una actividad empresarial o profesional aparentemente lícita, mantiene vínculos documentados con una organización criminal o sus integrantes. Puede fungir como facilitador financiero, prestanombres, proveedor estratégico o intermediario comercial. La categoría implica señalamiento de colaboración funcional desde estructuras formales o privadas que sirven como cobertura o soporte indirecto.'
+      authority_linked: 'Servidor público respecto del cual existen señalamientos de colaboración, protección, encubrimiento o beneficio indebido en favor de una organización criminal. Implica un señalamiento explícito de connivencia o participación, no únicamente un riesgo derivado del cargo.'
+      lawful_services: 'Persona que desarrolla actividades profesionales o comerciales legítimas, pero cuya operación la coloca en contacto recurrente con personas señaladas. La exposición surge de la interacción contractual o funcional (servicios legales, financieros, inmobiliarios, logísticos, etc.). No existe imputación de colaboración, pero sí un riesgo reputacional o de integridad derivado del vínculo operativo.'
+      relative: 'Persona con relación de parentesco o de cercanía significativa con individuos señalados. La exposición deriva del vínculo afectivo, patrimonial o de convivencia, no de una actividad ilícita atribuida. La categoría reconoce el riesgo potencial de influencia, presión o utilización indirecta, sin que exista un señalamiento público de participación en actividades delictivas.'
+      authority_exposed: 'Servidor público cuya relación jerárquica con una autoridad vinculada, o bien cuya jurisdicción territorial o función institucional, lo coloca en interacción probable con organizaciones criminales. No existe señalamiento de colaboración; la exposición se deriva del riesgo del entorno, no de conducta atribuida.'
+    in_place: 'en %{place}'
+    org_label: 'Organización:'
+    state_designation: 'Designación del Departamento de Estado:'
+    designated_terrorist: 'Cártel designado como terrorista.'
+    not_linked_designated: 'Organización sin vínculos de alianza o subordinación a cárteles designados como terroristas.'
+    linked_org: 'Organización %{type} %{name}'
+    relation:
+      subordinate_to: 'subordinada a'
+      allied_to: 'aliada a'
+    role_in_crime: 'Rol o vínculo con el crimen organizado:'
+    role_in_org: 'Rol o vínculo con la organización:'
+    probable_links: 'Probables vínculos de %{name}:'
+    criminal_org_tbd: 'organización criminal por definir.'
+    of: 'de'
+    classification: 'Clasificación:'
+    appointments: 'Nombramientos / Cargos:'
+    activity_mentions: 'Actividad/menciones'
+    direct: 'Directas'
+    related_people: 'De personas vinculadas'
+    view_hit_text: 'Ver texto del hit'
+    activity_series: 'Actividad'
+    member_paternal: 'Apellido paterno:'
+    member_maternal: 'Apellido materno:'
+    alias: 'Alias:'
+    birth_date: 'Fecha de nacimiento:'
+    gender: 'Género:'
+    ofac_designation: 'Designación OFAC:'
+    ofac_listed: 'Persona incluida en listado OFAC.'
+    ofac_related: 'Registro relacionado con OFAC.'
+    ofac_folio: 'Folio OFAC:'
+    fake_identities: 'Identidades falsas/alternativas:'
+    professional_license: 'Cédula profesional'
+    number: 'Número:'
+    type: 'Tipo:'
+    profession: 'Profesión:'
+    institution: 'Institución:'
+    issue_year: 'Año de expedición:'
+    nationality: 'Nacionalidad:'
+    birth_state: 'Entidad de nacimiento:'
+    proof_document: 'Documento probatorio:'
+    registry_year: 'Año de registro:'
+    act_number: 'Número de acta:'
+    registry_state: 'Entidad de registro:'
+    registry_municipality: 'Municipio de registro:'
+    close: 'Cerrar'
+    legal_notice: 'AVISO LEGAL'
+    legal:
+      s1_title: 'I. Fundamentación Jurídica'
+      s1_p1: 'Lantia Intelligence informa que toda la información contenida, presentada o utilizada en esta herramienta —así como en los productos derivados de ella— proviene de fuentes de acceso público, en conformidad con lo dispuesto por las leyes mexicanas en materia de protección de datos y acceso a la información. De manera particular, este tratamiento se ampara en los siguientes preceptos:'
+      s1_li1: 'Artículo 10, fracción IV de la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP), que establece que no será necesario el consentimiento del titular para el tratamiento de sus datos personales cuando los mismos se encuentren en fuentes de acceso público.'
+      s1_li2: 'Artículo 113 de la Ley General de Transparencia y Acceso a la Información Pública (LGTAIP), que dispone que cualquier persona podrá acceder y utilizar la información pública sin necesidad de acreditar interés alguno ni justificar su utilización.'
+      s1_li3: 'Asimismo, la fracción X del artículo 3 de la LFPDPPP define como fuentes de acceso público los directorios, registros y bases de datos disponibles abiertamente a cualquier persona, así como medios de comunicación impresos o electrónicos, sitios web oficiales y redes sociales, entre otros.'
+      s1_p2: 'Con base en esta normativa, el tratamiento, procesamiento, análisis y presentación de la información recabada por Lantia Intelligence no requiere consentimiento previo de los titulares, ya que se limita al uso de información disponible libremente al público general.'
+      s2_title: 'II. Naturaleza de la Información y Carácter de los Resultados'
+      s2_p1: 'Los contenidos generados por esta herramienta tienen un carácter exclusivamente informativo y referencial. Los resultados que se presentan corresponden a una evaluación de tipo reputacional, construida mediante metodologías analíticas desarrolladas por Lantia Intelligence, con base en la recolección, procesamiento y análisis de información proveniente de fuentes públicas.'
+      s2_p2: 'Dicha evaluación no implica, ni puede interpretarse bajo ninguna circunstancia, como una aseveración sobre la legalidad, responsabilidad penal, civil, administrativa o de cualquier otro tipo de las personas físicas o morales mencionadas. Tampoco representa una conclusión definitiva sobre su conducta, honorabilidad, confiabilidad o desempeño.'
+      s2_p3: 'En ningún momento estos resultados deben considerarse como evidencia legal, ni como sustento para emitir juicios jurídicos o administrativos. Cualquier interpretación que así lo sugiera contraviene el propósito y el alcance de esta herramienta.'
+      s3_title: 'III. Finalidad de Uso'
+      s3_p1: 'La información que aquí se ofrece tiene como propósito apoyar procesos internos de análisis, evaluación de riesgos, toma de decisiones o planeación estratégica por parte de los usuarios autorizados. Queda a discreción exclusiva del usuario el uso específico que desee dar a los datos y resultados generados por la herramienta. Lantia Intelligence no asume responsabilidad alguna por las decisiones, interpretaciones, acciones u omisiones que los usuarios puedan derivar del uso de la información aquí contenida, ni por las consecuencias directas o indirectas de su aplicación en contextos específicos.'
+      s4_title: 'IV. Restricción de Divulgación'
+      s4_p1: 'Los contenidos generados por esta herramienta son de uso exclusivo para el usuario autorizado, y están destinados únicamente a procesos internos de evaluación y análisis. Está expresamente prohibida la reproducción, publicación, distribución, cesión, transferencia o divulgación a terceros de la información obtenida mediante esta plataforma o de cualquiera de sus componentes, salvo que medie autorización expresa y por escrito de Lantia Intelligence. Esta restricción incluye cualquier forma de comunicación, ya sea impresa, digital, verbal, audiovisual o a través de medios electrónicos, redes sociales o plataformas públicas o privadas. La divulgación no autorizada de la información contenida en este sistema puede constituir una violación a los términos de uso, así como a normativas legales aplicables en materia de propiedad intelectual, confidencialidad o protección de datos.'
+      s5_title: 'V. Metodología y Limitaciones'
+      s5_p1: 'Lantia Intelligence emplea procesos metodológicos estandarizados para la recopilación, validación, análisis y presentación de información. Dichos procesos han sido diseñados para garantizar la mayor calidad, consistencia y confiabilidad posibles, dentro de los parámetros razonables de un entorno de análisis de fuentes abiertas.'
+      s5_p2: 'No obstante, se reconoce que el trabajo con grandes volúmenes de información pública está sujeto a posibles errores u omisiones, tanto en las fuentes originales como en las etapas de procesamiento y análisis llevadas a cabo por Lantia Intelligence.'
+      s5_intro: 'Entre las posibles limitaciones se encuentran:'
+      s5_a: 'A) Información inexacta, desactualizada o incompleta en los registros públicos o medios consultados.'
+      s5_b: 'B) Homonimias o errores en la identificación de nombres, cargos o relaciones.'
+      s5_c: 'C) Sesgos editoriales o limitaciones técnicas en las plataformas de origen.'
+      s5_d: 'D) Fallos humanos en la recolección, validación o registro de los datos.'
+      s5_p3: 'Lantia Intelligence realiza esfuerzos sistemáticos para detectar, corregir y minimizar este tipo de contingencias, pero no garantiza la absoluta precisión, exhaustividad o vigencia de toda la información presentada.'
+      s6_title: 'VI. Principio de Presunción de Inocencia'
+      s6_p1: 'Lantia Intelligence reconoce y respeta el principio de presunción de inocencia, conforme a lo establecido en la Constitución Política de los Estados Unidos Mexicanos (artículo 20, apartado B, fracción I), así como en instrumentos internacionales de derechos humanos.'
+      s6_p2: 'Por ello, toda mención de personas físicas presuntamente involucradas en hechos delictivos o controversias legales debe entenderse sin perjuicio de su derecho a la defensa, al debido proceso y a que no se les considere culpables mientras no exista una resolución firme en su contra emitida por autoridad competente.'
+      s6_p3: 'Ningún resultado emitido por esta herramienta debe interpretarse como una condena, acusación formal o señalamiento legal, sino únicamente como un registro de hechos públicos que podrían tener implicaciones en términos de imagen, percepción pública o evaluación de riesgos.'
+      s7_title: 'VII. Aceptación del Usuario'
+      s7_p1: 'El uso de esta herramienta implica la aceptación expresa por parte del usuario de los términos aquí descritos. Al acceder a los contenidos, consultar resultados o utilizar la información generada, el usuario declara que comprende el alcance, limitaciones, carácter no vinculante y uso restringido de los datos presentados.'
+      s7_intro: 'Asimismo, el usuario se compromete a:'
+      s7_a: 'A) No divulgar los contenidos fuera del ámbito autorizado.'
+      s7_b: 'B) No utilizar la información como base para emitir afirmaciones públicas sobre personas u organizaciones.'
+      s7_c: 'C) Emplear los datos exclusivamente para propósitos internos y conforme a los principios de confidencialidad y ética profesional.'
+      s7_p2: 'Cualquier uso indebido de la información podrá dar lugar a sanciones contractuales o responsabilidades legales conforme a lo dispuesto por las leyes aplicables.'
+  members_audit:
+    title: 'Individuos en auditoría'
+    total: 'Total:'
+  org_password:
+    expired_on_before: 'Tu suscripción expiró el'
+    expired_on_after: '.'
+    expired: 'Tu suscripción expiró.'
+    reactivate_before: 'Para reactivarla por favor escríbenos a contacto@lantiaintelligence.com'
+    reactivate_after: '.'
+    validation_title: 'Validación de usuario'
+    email: 'Correo'
+    password: 'Contraseña'
+    reset_link: 'Restablecer contraseña'
+    error: 'Lo sentimos. El correo o la contraseña no corresponden a ningún usuario registrado.'
+    forgot_intro: 'Escribe tu correo. Si existe una cuenta, te enviaremos un enlace para restablecer la contraseña.'
+    send_link: 'Enviar enlace'
+    invalid_email: 'Ingresa un correo válido.'
+    sending: 'Enviando…'
+    reset_sent: 'Si el correo existe, enviamos un enlace de restablecimiento.'
+    received_before: 'Solicitud recibida ('
+    received_after: '). Revisa tu correo.'
+    problem: 'Hubo un problema. Intenta más tarde.'
+  org_frontpage:
+    nav_home: 'INICIO'
+    nav_about: 'NOSOTROS'
+    nav_data: 'DATOS'
+    nav_services: 'SERVICIOS'
+    nav_platform: 'PLATAFORMA DE DATOS'
+    nav_login: 'INICIA SESIÓN'
+    welcome: 'BIENVENIDO A'
+    intro: 'Plataforma de datos y análisis sobre seguridad, crimen organizado y conflictividad social. La solución para mitigar riesgos e informar la toma de decisiones.'
+    video_alt: 'Video'
+    about_body: 'Lantia Intelligence es una plataforma digital de datos sobre violencia, crimen organizado y conflictividad social en México. Desarrollada por el equipo de Lantia Consultores, que tiene más de diez años de experiencia en el análisis y recopilación de datos en México, Lantia Intelligence ofrece un repertorio amplio de información precisa, actualizada y útil para el desarrollo e implementación de políticas y estrategias de seguridad.'
+    about_title: 'EN AÑOS RECIENTES EL CRIMEN ORGANIZADO HA CREADO DESAFÍOS SIN PRECEDENTES PARA LA CIUDADANÍA, LAS EMPRESAS Y LAS AUTORIDADES EN VARIAS REGIONES DEL PAÍS.'
+    about_p1: 'En ausencia de una estrategia eficaz y oportuna para hacer frente a estos desafíos, las crisis de inseguridad y violencia han deteriorado la calidad de vida de la población y han tenido un impacto negativo sobre las inversiones y la actividad económica. Estas crisis han dado lugar a escenarios de ingobernabilidad en los lugares en los que ha coincidido con conflictos políticos y sociales más amplios.'
+    about_p2: 'Lantia Intelligence busca contribuir a entender y aliviar la crisis de seguridad en México con la recopilación minuciosa de datos, análisis rigurosos con metodologías novedosas y probadas, y el diseño de políticas y estrategias efectivas para clientes en los sectores público y privado.'
+    about_p3: 'Lantia Intelligence se especializa en el diseño de soluciones innovadoras en los ámbitos de la inseguridad, la violencia y los riesgos sociales —particularmente aquéllos derivados de la presencia de organizaciones criminales y conflictos sociales. Nuestros productos combinan la investigación a profundidad, técnicas de análisis cualitativo y cuantitativo, y la adaptación de las mejores prácticas locales e internacionales.'
+    about_p4: 'Somos pioneros en el desarrollo de bases de datos sobre actividades del crimen organizado, violencia, conflictividad social y riesgos de seguridad en México.'
+    victims_title: 'VÍCTIMAS LETALES DEL CRIMEN ORGANIZADO'
+    subscription_title: 'SUSCRIPCIÓN INSTITUCIONAL'
+    subscription_desc: 'Licencias que se adaptan a las necesidades de empresas e instituciones académicas.'
+    updates_title: 'ACTUALIZACIONES EN TU CORREO'
+    updates_briefing: 'Briefing Semanal'
+    updates_violence: 'Reporte de Violencia del Crimen Organizado'
+    updates_social_risk: 'Reporte de Riesgo Social'
+    updates_outlook: 'Prospectiva de Seguridad'
+    platform_title: 'PLATAFORMA DE DATOS'
+    platform_victims: 'Víctimas Letales del Crimen Organizado (mensual, estatal y municipal)'
+    platform_orgs: 'Organizaciones Criminales (presencia estatal y municipal, y fichas por organización)'
+    platform_risk: 'Índice de Riesgo por Crimen Organizado (estatal y 200 municipios con cobertura)'
+    platform_conflict: 'Índice de Conflictividad (estatal)'
+    platform_arrests: 'Arrestos Vinculados con Crimen Organizado'
+    platform_archive: 'Archivo Lantia'
+    platform_tables: 'Tabulados y herramientas de filtro, análisis y descarga de datos'
+    levels:
+      r1_10: '1 a 10'
+      r11_20: '11 a 20'
+      r21_plus: '21 en adelante'
+      less_than_1: 'menos de 1'
+  hit_text:
+    back: 'RESULTADOS'
+    title: 'TEXTO ORIGINAL'
+    member: 'Miembro:'
+    date: 'Fecha:'
+    location: 'Ubicación:'
+    original_link: 'Enlace original:'
+    no_link: 'Sin enlace'
+  org_league:
+    gang:
+      name: 'Banda'
+      description: 'Grupo con presencia municipal o local. Suelen dedicarse a delitos menores o del fuero común. Recurren a otras organizaciones para abastecerse de insumos o se subcontratan a éstas para llevar a cabo delitos de alto impacto.'
+    mafia:
+      name: 'Mafia'
+      description: 'Organización regional con lazos familiares o de amistad, y conformada por bandas (brazos armados o pandillas). Son parte de cárteles, se subcontratan a estos, o trabajan de forma independiente.'
+    cartel:
+      name: 'Cártel'
+      description: 'Confederación de mafias y bandas con presencia regional o nacional. Los grupos que la conforman operan de forma independiente, pero coordinada —y sujetas a las decisiones estratégicas de un número limitado de individuos o liderazgos— con el objetivo de generar economías de escala y enfrentar exitosamente a rivales externos.'
+  users_index:
+    title: 'Lantia Intelligence | Plataforma'
+    banner: 'Plataforma de Datos'
+  detainees:
+    title: "Arrestos"
+    subtitle: "organizaciones criminales"
+    tabs:
+      analysis: "ANÁLISIS"
+      filters: "FILTROS"
+    reset: "Restablecer"
+    frames:
+      time: "Temporal"
+      geo: "Geográfico"
+      organization: "Organización"
+      role: "Posición"
+    filters:
+      states: "ESTADOS"
+      organizations: "ORGANIZACIONES"
+      roles: "POSICIONES"
+    options:
+      quarterly: "Trimestral"
+      monthly: "Mensual"
+      no_split: "No desagregar"
+      split: "Desagregar"
+      national: "Nacional"
+      state: "Estado"
+    arrest_singular: "arresto"
+    arrest_plural: "arrestados"
+    series: "Arrestos"
+    charts:
+      agencies: "Participación de autoridades"
+      role: "Posición"
+      coalition: "Coalición"
+    modal:
+      info_before: "Se refiere exclusivamente a miembros de alguna de las"
+      info_link: "organizaciones criminales"
+      info_after: "identificadas por Lantia Intelligence que fueron detenidos y posteriormente puestos a disposición de la autoridad."
+      list_intro: "Actualmente incluye sólo a miembros de las siguientes organizaciones (así como de las mafias y bandas aliadas o subordinadas a ellas):"
+    top_modal:
+      title: "Arrestos de alto perfil"
+      body: "Se incluyen los casos en los que los arrestados presuntamente tenían una posición clave (líderes, autoridades cooptadas, traficantes a gran escala, jefes regionales o jefes de célula), así como los casos en los que fueron arrestados de forma simultánea diez o más miembros de una misma organización."
+    email:
+      sent_before: "Enviamos el archivo a"
+      sent_after: ". El procesamiento del correo puede tardar algunos minutos."
+      promo: "Las descargas para membresías promocionales están limitadas. Para contratar una membresía institucional y descargar más datos escríbenos a"
+  states:
+    index:
+      quarter_prefix: "T"
+      quarter_year: "%{quarter} de %{year}"
+      level: "Nivel:"
+      trend: "Tendencia:"
+      population: "Población:"
+      top_rank_sentence: "%{place} con mayor %{noun}"
+      percentage_points: "puntos porcentuales"
+      level_upper: "NIVEL"
+      change_vs: "CAMBIO RESPECTO A"
+      indicator_upper: "INDICADOR"
+      summary_tab: "RESUMEN"
+      indicators_tab: "INDICADORES"
+      evolution: "Evolución trimestral"
+      comparison: "Comparativo"
+      governor: "Gobernador:"
+      governor_female: "Gobernadora:"
+      head_of_government: "Jefe de Gobierno:"
+      security_secretary: "Secretario de Seguridad:"
+      security_secretary_female: "Secretaria de Seguridad:"
+      no_alerts: "¡Sin alertas de riesgo!"
+      alert_one: "Alerta de riesgo por:"
+      alert_many: "Alertas de riesgo por:"
+      switch_state: "ESTATAL"
+      switch_county: "MUNICIPAL"
+      arrests_series: "Arrestos"
+      labels:
+        critical: "Crítico"
+        high: "Alto"
+        medium: "Medio"
+        low: "Bajo"
+        improvement: "Mejora"
+        stable: "Estable"
+        deterioration: "Deterioro"
+        q1: "Primer trimestre"
+        q2: "Segundo trimestre"
+        q3: "Tercer trimestre"
+        q4: "Cuarto trimestre"
+        header_state: "ESTADO"
+        header_rank: "POSICIÓN"
+        header_score: "PUNTAJE"
+        header_trend: "TENDENCIA"
+        header_municipality: "MUNICIPIO"
+        irco_index: "Índice de Riesgo por Crimen Organizado"
+        icon_index: "Índice de Conflictividad"
+        noun_state: "estado"
+        noun_risk: "riesgo"
+        noun_conflict: "conflictividad"
+      components:
+        social_conflict: "Conflictividad social"
+        ungovernability: "Ingobernabilidad"
+        collateral_violence: "Violencia con daños colaterales"
+        social_impact_violence: "Violencia con impacto social"
+      definitions:
+        social_conflict: "Incluye movilizaciones sociales, marchas o manifestaciones, el surgimiento de grupos armados, y huelgas con impacto mediático"
+        ungovernability: "Incluye linchamientos, fugas o motines en centros de readaptación social, bloqueos en vías de comunicación, retenes en carreteras o toma de instalaciones"
+        collateral_violence: "Incluye rafagueos, balaceras, incendios provocados y robo en carreteras"
+        social_impact_violence: "Incluye atentados, agresiones o secuestros de figuras públicas, así como casos de trata de personas"
+      warnings:
+        widespread: "Violencia generalizada"
+        women: "Agresiones a mujeres"
+        businesses: "Agresiones a comercios"
+        authorities: "Agresiones a autoridades"
+        transport: "Agresiones en el transporte de pasajeros (IRCO municipal)"
+      modal:
+        irco_title: "Índice de Riesgo por Crimen Organizado (IRCO)"
+        irco_body_1: "Se elabora a partir del análisis de los incidentes de violencia armada que involucran la participación de organizaciones criminales, así como de los reportes de presencia territorial de dichas organizaciones. En el caso del IRCO estatal también se incorpora la percepción de inseguridad de la población, de acuerdo al levantamiento más reciente de la Encuesta Nacional de Seguridad Pública Urbana (ENSU)."
+        irco_body_2: "A partir del análisis de esta información se asigna un puntaje del 0 al 100, en el que los valores más altos implican mayor riesgo, y se estima si la evolución general del riesgo ha sido de mejora o de deterioro a lo largo del último año. De acuerdo con el análisis también se identifican hasta cinco alertas de riesgo:"
+        icon_title: "Índice de Conflictividad (ICon)"
+        icon_body: "Se elabora a partir del análisis de incidentes de conflictividad, tanto los ocasionados por las movilizaciones de actores sociales, como por los hechos de violencia que generan una afectación al orden público. A partir del análisis de esta información se asigna un puntaje del 0 al 100, en el que los valores más altos implican mayor conflictividad, y se estima si la evolución general ha sido de mejora o de deterioro a lo largo del último año. El ICon se integra por los siguientes cuatro indicadores."
+  downloads:
+    title: "Archivo Lantia"
+    violence: "Violencia del Crimen Organizado"
+    social: "Riesgo Social"
+    forecast: "Prospectiva"
+    briefing: "Briefing Semanal"
+  victims:
+    tabs:
+      analysis: "ANÁLISIS"
+      filters: "FILTROS"
+    reset: "Restablecer"
+    sections:
+      temporal: "Temporal"
+      geographic: "Geográfico"
+      gender: "Género"
+    filter_headers:
+      years: "AÑOS"
+      states: "ESTADOS"
+      metro_zones: "Z. METRO."
+      municipalities: "MUNICIPIOS"
+      gender: "GÉNERO"
+    county_toast: 'Seleccione estado y municipios en "Filtros"'
+    frames:
+      annual: "Anual"
+      quarterly: "Trimestral"
+      monthly: "Mensual"
+      national: "Nacional"
+      state: "Estado"
+      metro_zone: "Z Metro."
+      municipality: "Municipio"
+      no_gender_split: "No desagregar"
+      gender_split: "Desagregar"
+    title: "Víctimas letales del crimen organizado"
+    incidents: "Incidentes"
+    charts:
+      massacre: "Masacre"
+      clash: "Enfrentamiento"
+      mass_grave: "Fosa clandestina"
+      place_type: "Tipo de lugar*"
+      gender: "Género*"
+      age: "Edad*"
+      security_forces: "Elementos de seguridad asesinados"
+    tooltip:
+      incident: "incidentes"
+      of_victims: "de las víctimas"
+      arrests_series: "Arrestos"
+    victim_singular: "víctima"
+    victim_plural: "víctimas"
+    notes:
+      no_data: "* Las observaciones sin información no se consideran en estos porcentajes."
+      small_counties: "*Incluye los municipios en los que se registraron menos de cinco víctimas durante el periodo de cobertura."
+    definition: "Se refiere a todas las defunciones ocurridas en incidentes que, de acuerdo a la información reportada, presentan características que corresponden a las que son habituales en los enfrentamientos, agresiones y ejecuciones que involucran al crimen organizado (tales como el tipo de arma o vehículos utilizados, o el método para ultimar a la víctima)."
+    email:
+      sent_before: "Enviamos el archivo a"
+      sent_after: ". El procesamiento del correo puede tardar algunos minutos."
+      promo_before: "Las descargas para membresías promocionales están limitadas. Para contratar una membresía institucional y descargar más datos escríbenos a"
+    labels:
+      national: "Nacional"
+      state: "Estado"
+      total: "Total"
+      total_upper: "TOTAL"
+      others: "Otros"
+      others_asterisk: "Otros*"
+      other: "Otro"
+      quarter: "T"
+      headers:
+        state: "ESTADO"
+        metro_zone: "Z METRO"
+        municipality: "MUNICIPIO"
+        gender: "GÉNERO"
+      female: "Femenino"
+      male: "Masculino"
+      not_identified: "No identificado"
+      undefined: "Sin definir"
+      state_police: "Policía Estatal"
+      municipal_police: "Policía Municipal"
+      police_unspecified: "Policía (no especificado)"
+      public_road: "Vía pública"
+      residence: "Inmueble habitacional"
+      commerce: "Comercio"
+      passenger_transport: "Transporte de pasajeros"

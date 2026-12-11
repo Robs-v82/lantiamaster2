@@ -4,11 +4,11 @@
                         <!-- Contact Icons Section (Left side desktop, hidden on mobile) -->
                         <div id="footer-contact-section" class="hide-on-small-only" style="display: flex; gap: 10px; color: white;">
                           <!-- Email Icon -->
-                          <a href="mailto:contacto@lantiaintelligence.com" style="color: white; text-decoration: none; display: inline-flex; align-items: center;" title="Enviar email">
+                          <a href="mailto:contacto@lantiaintelligence.com" style="color: white; text-decoration: none; display: inline-flex; align-items: center;" title="<%= t('footer.email') %>">
                             <i class="material-icons" style="font-size: 24px;">email</i>
                           </a>
                           <!-- WhatsApp Icon -->
-                          <a href="https://wa.me/5550875863" target="_blank" style="color: white; text-decoration: none; display: inline-flex; align-items: center;" title="Contactar por WhatsApp">
+                          <a href="https://wa.me/5550875863" target="_blank" style="color: white; text-decoration: none; display: inline-flex; align-items: center;" title="<%= t('footer.whatsapp') %>">
                             <%= image_tag 'whatsapp-icon.png', style: 'width: 36px; height: 36px;' %>
                           </a>
                         </div>
@@ -20,11 +20,11 @@
                         <!-- Contact Icons for Mobile (visible only on small screens) -->
                         <div class="hide-on-med-and-up" style="display: flex; gap: 20px; color: white;">
                           <!-- Email Icon Mobile -->
-                          <a href="mailto:contacto@lantiaintelligence.com" style="color: white; text-decoration: none; display: inline-flex; align-items: center;" title="Enviar email">
+                          <a href="mailto:contacto@lantiaintelligence.com" style="color: white; text-decoration: none; display: inline-flex; align-items: center;" title="<%= t('footer.email') %>">
                             <i class="material-icons" style="font-size: 24px;">email</i>
                           </a>
                           <!-- WhatsApp Icon Mobile -->
-                          <a href="https://wa.me/5550875863" target="_blank" style="color: white; text-decoration: none; display: inline-flex; align-items: center;" title="Contactar por WhatsApp">
+                          <a href="https://wa.me/5550875863" target="_blank" style="color: white; text-decoration: none; display: inline-flex; align-items: center;" title="<%= t('footer.whatsapp') %>">
                             <%= image_tag 'whatsapp-icon.png', style: 'width: 36px; height: 36px;' %>
                           </a>
                         </div>
@@ -32,7 +32,7 @@
                 </div>
                 <div class="footer-copyright hide-on-med-and-down">
                     <div class="b-container center-align">
-                    LANTIA INTELLIGENCE TODOS LOS DERECHOS RESERVADOS - Calle La Morena 804 Piso 3, Int. 301, Narvarte Poniente, CDMX, C.P. 03020 - Tel. 55 5087 5863
+                    LANTIA INTELLIGENCE <%= t('footer.rights') %> - Calle La Morena 804 Piso 3, Int. 301, Narvarte Poniente, CDMX, C.P. 03020 - Tel. 55 5087 5863
                     </div>
                 </div>
         </footer>

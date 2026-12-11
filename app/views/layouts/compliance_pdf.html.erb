@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Lantia Compliance - Documentación</title>
+        <meta charset="UTF-8">
+        <style>
+            /* Solo para el PDF: wkhtmltopdf no carga https (Google Fonts, imágenes remotas) y falla al imprimir,
+               por eso no se usa la hoja "application"; la vista trae sus propios estilos. */
+            html, body { background: #FFFFFF !important; }
+            .material-icons, .copy-btn, .small-break { display: none !important; }
+            .emph { font-weight: 700; }
+            .manual-container { max-width: 100% !important; padding: 0 !important; }
+            .manual-card { height: auto !important; overflow: visible !important; box-shadow: none !important; }
+            .manual-body-panel { flex: none !important; overflow: visible !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
+            .manual-body { padding: 0 !important; font-size: 13px !important; line-height: 1.6 !important; }
+
+            /* Tablas: ancho fijo dentro de la página y cortes de texto en nombres de campo largos */
+            .manual-table { width: 100% !important; table-layout: fixed !important; }
+            .manual-table td, .manual-table th { overflow-wrap: anywhere !important; word-break: break-word !important; }
+            .docs-nav, .manual-pdf-link { display: none !important; }
+
+            /* Evitar cortes feos dentro de bloques */
+            .manual-body h2, .manual-body h3 { page-break-after: avoid; }
+            .manual-table tr, .plan-card, .code-snippet, .manual-response-table tr { page-break-inside: avoid; }
+        </style>
+    </head>
+    <body>
+        <%= yield %>
+    </body>
+</html>

@@ -26,7 +26,7 @@ class OrganizationsController < ApplicationController
       search_level: params.dig(:organization, :search_level).to_i,
       subscription_started_at: Time.current
     )
-    redirect_to "/organizations/admin", notice: "Organización creada."
+    redirect_to "/organizations/admin", notice: I18n.t("organizations.admin.created")
   rescue ActiveRecord::RecordInvalid => e
     redirect_to "/organizations/admin", alert: e.record.errors.full_messages.join(", ")
   end
@@ -654,7 +654,7 @@ class OrganizationsController < ApplicationController
       @aliasSections = []
       if @myOrganization.alias?
         aliasSection = {
-          :title=>"Otras denominaciones",
+          :title=>I18n.t("organizations.show.aliases"),
           :records=>@myOrganization.alias,
           :links=>false,
         }
@@ -672,7 +672,7 @@ class OrganizationsController < ApplicationController
       @treeSections = []
       unless @myOrganization.subordinates.empty? 
         subordinatesSection = {
-          :title=>"Grupos subordinados",
+          :title=>I18n.t("organizations.show.subordinates"),
           :records=>@myOrganization.subordinates,
           :links=>true,
         }
@@ -680,7 +680,7 @@ class OrganizationsController < ApplicationController
       end
       unless @myOrganization.rivals.empty?
         rivalSection = {
-          :title=>"Conflictos en curso",
+          :title=>I18n.t("organizations.show.rivals"),
           :records=>@myOrganization.rivals,
           :links=>true,
         }
@@ -688,7 +688,7 @@ class OrganizationsController < ApplicationController
       end
       if @myOrganization.allies?
         alliesSection = {
-          :title=>"Aliados",
+          :title=>I18n.t("organizations.show.allies"),
           :records=>@myOrganization.allies,
           :links=>true,
         }
@@ -698,7 +698,7 @@ class OrganizationsController < ApplicationController
       @singleSections = []
       if @myOrganization.parent
             parentSection = {
-          :title=>"Subordinada a ",
+          :title=>I18n.t("organizations.show.subordinate_to"),
           :record=>@myOrganization.parent
         }
         @singleSections.push(parentSection)
@@ -762,50 +762,50 @@ class OrganizationsController < ApplicationController
       session[:params] = nil
 
       @myQueries = [
-        {caption:"Eventos", box_id:"killing_query_box", name:"for_killing"},
-      {caption:"Víctimas", box_id:"victim_query_box", name:"for_victim"},
+        {caption:I18n.t("organizations.columns.events"), box_id:"killing_query_box", name:"for_killing"},
+      {caption:I18n.t("organizations.columns.victims"), box_id:"victim_query_box", name:"for_victim"},
       # {caption:"Fuentes", box_id:"source_query_box", name:"for_source"},
       ]
 
       @victim_checkboxes = [
-        {caption: "NOMBRE", name:"query[victim_name]"},
-        {caption: "ALIAS", name:"query[victim_alias]"},
-        {caption: "SEXO", name:"query[victim_gender]"},
-        {caption: "EDAD", name:"query[victim_age]"},
-        {caption: "CARACTERÍSTICAS", name:"query[victim_boolean]"},
+        {caption: I18n.t("organizations.columns.name"), name: "query[victim_name]"},
+        {caption: I18n.t("organizations.columns.alias"), name: "query[victim_alias]"},
+        {caption: I18n.t("organizations.columns.sex"), name: "query[victim_gender]"},
+        {caption: I18n.t("organizations.columns.age"), name: "query[victim_age]"},
+        {caption: I18n.t("organizations.columns.features"), name: "query[victim_boolean]"},
       ]
 
       @state_checkboxes = [
-        {caption: "NOMBRE", name:"query[state_name]"},
-        {caption: "ABREVIATURA", name:"query[state_acronym]"},
-        {caption: "CLAVE", name:"query[state_code]"},
-        {caption: "POBLACIÓN", name:"query[state_population]"},
+        {caption: I18n.t("organizations.columns.name"), name: "query[state_name]"},
+        {caption: I18n.t("organizations.columns.acronym"), name: "query[state_acronym]"},
+        {caption: I18n.t("organizations.columns.code"), name: "query[state_code]"},
+        {caption: I18n.t("organizations.columns.population"), name: "query[state_population]"},
       ]
 
       @county_checkboxes = [
-        {caption: "NOMBRE", name:"query[county_name]"},
-        {caption: "CLAVE",  name:"query[county_full_code]"},
-        {caption: "POBLACIÓN", name:"query[county_population]"},
-        {caption: "Z. METRO.", name: "query[city_name]"},
+        {caption: I18n.t("organizations.columns.name"), name: "query[county_name]"},
+        {caption: I18n.t("organizations.columns.code"), name: "query[county_full_code]"},
+        {caption: I18n.t("organizations.columns.population"), name: "query[county_population]"},
+        {caption: I18n.t("organizations.columns.metro_zone"), name: "query[city_name]"},
       ]
 
       @event_checkboxes = [
-        {caption: "FECHA", name:"query[event_date]"},
-        {caption: "FUENTES", name:"query[event_sources]"},
-        {caption: "# VÍCTIMAS", name:"query[killed_count]"},
-        {caption: "# AGRESORES", name:"query[aggresor_count]"},
-        {caption: "TIPO DE LUGAR", name:"query[type_of_place]"},
-        {caption: "ARMAS USADAS", name:"query[weapons]"},
-        {caption: "# VEHÍCULOS", name:"query[killer_vehicle_count]"},
-        {caption: "CARACTERÍSTICAS", name:"query[killing_boolean]"},
+        {caption: I18n.t("organizations.columns.date"), name: "query[event_date]"},
+        {caption: I18n.t("organizations.columns.sources"), name: "query[event_sources]"},
+        {caption: I18n.t("organizations.columns.victims_count"), name: "query[killed_count]"},
+        {caption: I18n.t("organizations.columns.aggressors_count"), name: "query[aggresor_count]"},
+        {caption: I18n.t("organizations.columns.place_type"), name: "query[type_of_place]"},
+        {caption: I18n.t("organizations.columns.weapons"), name: "query[weapons]"},
+        {caption: I18n.t("organizations.columns.vehicles_count"), name: "query[killer_vehicle_count]"},
+        {caption: I18n.t("organizations.columns.features"), name: "query[killing_boolean]"},
 
       ]
 
       @source_checkboxes = [
-        {caption: "FECHA", name:"query[source_publication]"},
-        {caption: "MEDIO/LINK",  name:"query[source_organization]"},
-        {caption: "AUTOR", name:"query[source_member]"},
-        {caption: "INCIDENTES", name: "query[event_description]"},
+        {caption: I18n.t("organizations.columns.date"), name: "query[source_publication]"},
+        {caption: I18n.t("organizations.columns.medium_link"), name: "query[source_organization]"},
+        {caption: I18n.t("organizations.columns.author"), name: "query[source_member]"},
+        {caption: I18n.t("organizations.columns.incidents"), name: "query[event_description]"},
       ]
 
       @events = Event.all
@@ -817,14 +817,14 @@ class OrganizationsController < ApplicationController
 
   def new
     @county_search_input = "query"
-    @organization_header = form_header("account_balance","Organización")
+    @organization_header = form_header("account_balance",I18n.t("organizations.new.title"))
     @states = State.all
     @sectors = Sector.all.sort_by{|record| record.scian2}
     @organization_text_inputs = [
-      {field_name: "name", caption: "NOMBRE", selector: "organization_name_selector"},
-      {field_name: "legal_name", caption: "RAZÓN SOCIAL", selector: "organization_legal_name_selector"},
-      {field_name: "rfc", caption: "RFC", selector: "organization_rfc_selector"},
-      {field_name: "acronym", caption: "SIGLAS", selector: "organization_acronym_selector"},
+      {field_name: "name", caption: I18n.t("organizations.columns.name"), selector: "organization_name_selector"},
+      {field_name: "legal_name", caption: I18n.t("organizations.new.legal_name"), selector: "organization_legal_name_selector"},
+      {field_name: "rfc", caption: I18n.t("organizations.new.rfc"), selector: "organization_rfc_selector"},
+      {field_name: "acronym", caption: I18n.t("organizations.new.acronym"), selector: "organization_acronym_selector"},
     ]
   end
 
@@ -1225,24 +1225,24 @@ end
   def get_type_title(types)
     if types.count == 1
       if types[0][:name] == "Banda"
-        myString = "Bandas"
+        myString = I18n.t("organizations.type_titles.gangs")
       elsif types[0][:name] == "Mafia"
-        myString = "Mafias"
+        myString = I18n.t("organizations.type_titles.mafias")
       else
-        myString = "Cárteles"
+        myString = I18n.t("organizations.type_titles.cartels")
       end
     elsif types.count == 2
       if types.pluck(:name).include? "Banda" 
         if types.pluck(:name).include? "Mafia" 
-          myString = "Mafias y Bandas"
+          myString = I18n.t("organizations.type_titles.mafias_gangs")
         else
-          myString = "Cárteles y Bandas"
+          myString = I18n.t("organizations.type_titles.cartels_gangs")
         end
       else
-        myString = "Cárteles y Mafias"
+        myString = I18n.t("organizations.type_titles.cartels_mafias")
       end 
     else
-      myString = "Presencia reportada de organizaciones criminales"
+      myString = I18n.t("organizations.type_titles.reported_presence")
     end
     return myString
   end

@@ -49,4 +49,42 @@ module DatasetsHelper
 		}.join('\s+')
 	end
 
+	# Mes y año del briefing en el idioma activo (ej. "enero de 2026" / "January 2026")
+	def briefing_month_label(briefing)
+		return nil if briefing.month_number.blank? || briefing.year.blank?
+		I18n.l(Date.new(briefing.year.to_i, briefing.month_number.to_i, 1), format: :month_year)
+	end
+
+	# Nivel de suscripción en el idioma activo (A-F se mantienen igual)
+	def subscription_level_label(level)
+		case level
+		when "sin suscripción" then I18n.t('members_search.levels.none')
+		when "prueba" then I18n.t('members_search.levels.trial')
+		when "pruebas" then I18n.t('members_search.levels.trials')
+		else level
+		end
+	end
+
+	# Textos de la ficha de resultados (solo presentación; los valores guardados no cambian)
+	OUTCOME_LABEL_KEYS = {
+		"Persona señalada" => "members_outcome.labels.flagged",
+		"Persona expuesta" => "members_outcome.labels.exposed",
+		"Líder" => "members_outcome.labels.leader",
+		"Miembro" => "members_outcome.labels.member",
+		"Socio" => "members_outcome.labels.partner",
+		"Autoridad vinculada" => "members_outcome.labels.authority_linked",
+		"Servicios lícitos" => "members_outcome.labels.lawful_services",
+		"Familiar/allegado" => "members_outcome.labels.relative",
+		"Autoridad expuesta" => "members_outcome.labels.authority_exposed",
+		"Masculino" => "members_outcome.labels.male",
+		"Femenino" => "members_outcome.labels.female",
+		"Sin especificar" => "members_outcome.labels.unspecified",
+		"Sin definir" => "members_outcome.labels.undefined",
+	}.freeze
+
+	def outcome_label(text)
+		key = OUTCOME_LABEL_KEYS[text.to_s]
+		key ? t(key) : text
+	end
+
 end

@@ -8,6 +8,7 @@ class ApplicationController < ActionController::Base
 
 	# ERROR CON BCRYPT! Valladares/Users/Bobsled/.rvm/gems/ruby-2.7.1/gems/bcrypt-3.1.13/lib/bcrypt/password.rb:50: warning: deprecated Object#=~ is called on Integer; it always returns nil Completed 500 Internal Server Error in 76ms (ActiveRecord: 3.2ms | Allocations: 9495) BCrypt::Errors::InvalidHash (invalid hash):
 	before_action :set_csp_nonce
+	before_action :set_locale
 	before_action :enforce_absolute_session
 	before_action :enforce_session_timeout
 	before_action :enforce_session_version
@@ -323,6 +324,11 @@ class ApplicationController < ActionController::Base
 				session[:return_to_after_reauth] = request.fullpath
 				redirect_to "/reauth", alert: "Por seguridad, confirma tu contraseña para continuar."
 			end
+		end
+
+		def set_locale
+			locale = session[:locale].to_s
+			I18n.locale = I18n.available_locales.map(&:to_s).include?(locale) ? locale.to_sym : I18n.default_locale
 		end
 
 		def set_csp_nonce

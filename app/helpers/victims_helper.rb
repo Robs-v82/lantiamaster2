@@ -130,4 +130,39 @@ module VictimsHelper
         return myArr
     end
 
+    # Etiquetas fijas del módulo de víctimas que vienen del código (no de la base).
+    # Si un texto no está en el mapa, se muestra tal cual.
+    VICTIM_LABEL_KEYS = {
+        "Nacional" => "victims.labels.national",
+        "Estado" => "victims.labels.state",
+        "Total" => "victims.labels.total",
+        "TOTAL" => "victims.labels.total_upper",
+        "Otros*" => "victims.labels.others_asterisk",
+        "Otros" => "victims.labels.others",
+        "Otro" => "victims.labels.other",
+        "ESTADO" => "victims.labels.headers.state",
+        "Z METRO" => "victims.labels.headers.metro_zone",
+        "MUNICIPIO" => "victims.labels.headers.municipality",
+        "GÉNERO" => "victims.labels.headers.gender",
+        "Femenino" => "victims.labels.female",
+        "Masculino" => "victims.labels.male",
+        "No identificado" => "victims.labels.not_identified",
+        "Sin definir" => "victims.labels.undefined",
+        "Policía Estatal" => "victims.labels.state_police",
+        "Policía Municipal" => "victims.labels.municipal_police",
+        "Policía (no especificado)" => "victims.labels.police_unspecified",
+        "Vía pública" => "victims.labels.public_road",
+        "Inmueble habitacional" => "victims.labels.residence",
+        "Comercio" => "victims.labels.commerce",
+        "Transporte de pasajeros" => "victims.labels.passenger_transport",
+        "ORGANIZACIÓN" => "shared.table_labels.organization",
+        "POSICIÓN" => "shared.table_labels.role",
+        "Otro/Sin definir" => "shared.table_labels.other_undefined",
+    }.freeze
+
+    def victim_label(text)
+        key = VICTIM_LABEL_KEYS[text.to_s]
+        key ? t(key) : text
+    end
+
 end

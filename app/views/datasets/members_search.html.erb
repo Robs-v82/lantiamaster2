@@ -151,7 +151,7 @@
       colors: ['#fbbc04', '#46bdc6', '#34a853', '#ef4e50', '#adacac'],
 
       series: [{
-        name: 'Miembros',
+        name: '<%= j t('members_search.chart.members') %>',
         data: seriesData
       }]
     });
@@ -169,11 +169,11 @@
       plotOptions: { pie: { allowPointSelect: true, cursor: 'pointer', dataLabels: { enabled: false }, showInLegend: true, innerSize: '40%', states: { inactive: { opacity: 1 } } } },
       series: [{
         data: [
-          { name: 'Disponibles', y: <%= @suscription[:points] - @queries_info[:total] %>, color: '#E0E0E3', showInLegend: true },
-          { name: 'Tú', y: <%= @queries_info[:usuario] %>, color: '#00B894', showInLegend: true },
-          { name: 'Otros usuarios de <%= @user.member.organization.name %>', y: <%= @queries_info[:organizacion] %>, color: '#0984E3', showInLegend: true }
+          { name: '<%= j t('members_search.chart.available') %>', y: <%= @suscription[:points] - @queries_info[:total] %>, color: '#E0E0E3', showInLegend: true },
+          { name: '<%= j t('members_search.chart.you') %>', y: <%= @queries_info[:usuario] %>, color: '#00B894', showInLegend: true },
+          { name: '<%= j t('members_search.chart.other_users', organization: @user.member.organization.name) %>', y: <%= @queries_info[:organizacion] %>, color: '#0984E3', showInLegend: true }
         ],
-        tooltip: { headerFormat: '<span style="font-size:12px; color:#454157">{point.key}</span><br>', pointFormat: '<span style="font-size:13px"><b>{point.y} consultas</b></span>' }
+        tooltip: { headerFormat: '<span style="font-size:12px; color:#454157">{point.key}</span><br>', pointFormat: '<span style="font-size:13px"><b>{point.y} <%= j t('members_search.chart.queries_tooltip') %></b></span>' }
       }]
     });
 
@@ -215,7 +215,7 @@
         backgroundColor: 'white',
         borderColor: '#e0e0e0',
         style: { color: '#33333C' },
-        pointFormat: '<b>{point.y}</b> documentos'
+        pointFormat: '<b>{point.y}</b> <%= j t('members_search.chart.documents_tooltip') %>'
       },
 
       plotOptions: {
@@ -228,7 +228,7 @@
       },
 
       series: [{
-        name: 'Documentos',
+        name: '<%= j t('members_search.chart.documents') %>',
         data: data,
         color: '#46bdc6'
       }]
@@ -318,7 +318,7 @@
         series: [{
           data: data,
           joinBy: 'name',
-          name: 'Personas físicas',
+          name: '<%= j t('members_search.chart.natural_persons') %>',
           borderColor: 'white',
           borderWidth: 1,
           nullColor: '#bdbdbd',
@@ -391,7 +391,7 @@
 	<br>
 	<div class="col l4 offset-l1 m5 s12">
 		<div class="info-box inline-block">
-			<h5 class="h5-no-margin">Panel de consulta</h5>
+			<h5 class="h5-no-margin"><%= t('members_search.title') %></h5>
 			<h6 class="h5-no-margin">Lantia Compliance</h6>
 			<%# <h6 class="h5-no-margin"><a href="/docs/compliance">Ver documentación</a></h6> %>
 			<div class="col s12 small-break"></div>
@@ -402,7 +402,7 @@
 						<i class="small material-icons paletton-red-text right-min-margin">info</i>
 				</div>
 				<div class="info-box inline-block valign">
-						<h6 style="font-weight: 300; color: #ef4e50; margin-top: 8px; padding-bottom: 10px;">DOCUMENTACIÓN</h6>
+						<h6 style="font-weight: 300; color: #ef4e50; margin-top: 8px; padding-bottom: 10px;"><%= t('members_search.documentation') %></h6>
 				</div>
 				</a>
 			</div>
@@ -415,7 +415,7 @@
       </div>
       <div class="info-box inline-block valign">
         <h6 style="font-weight: 300; color: #ef4e50; margin-top: 8px; padding-bottom: 10px;">
-          Generar API KEY
+          <%= t('members_search.generate_api_key') %>
         </h6>
       </div>
     </a>
@@ -425,7 +425,7 @@
 	    <div id="api-key-container" style="height: 50px; display: flex; align-items: center; gap: 10px; padding-bottom: 20px;">
 	      <a href="#!" id="reveal-api-key" style="display: flex; align-items: center; gap: 6px;">
 	        <i class="small material-icons paletton-red-text">code</i>
-	        <h6 style="font-weight: 300; color: #ef4e50; margin: 0;">Ver tu API key</h6>
+	        <h6 style="font-weight: 300; color: #ef4e50; margin: 0;"><%= t('members_search.view_api_key') %></h6>
 	      </a>
 	    </div>
 				<div id="api-key-visible" style="display: none; height: 50px; align-items: center; gap: 10px; padding-bottom: 20px; justify-content: space-between;">
@@ -434,7 +434,7 @@
 				      <i class="small material-icons paletton-red-text">content_copy</i>
 				    </a>
 				    <h6 style="font-weight: 300; color: #ef4e50; margin: 0;">
-				      Tu API key:
+				      <%= t('members_search.your_api_key') %>
 				    </h6>
 				    <span id="api-key-value" style="font-weight: 500; color: #000;">
 				      <%= @user.api_key %>
@@ -468,7 +468,7 @@
 	          e.preventDefault();
 	          const text = valueEl.textContent.trim();
 	          navigator.clipboard.writeText(text).then(function () {
-	            M.toast({html: 'API key copiado'});
+	            M.toast({html: '<%= j t('members_search.api_key_copied') %>'});
 	          });
 	        });
 	      }
@@ -495,17 +495,17 @@
   <div class="modal-content">
     <%= image_tag "optimized_logo.jpg", class: "modal-logo" %>
     <p class="p20 slim">
-      La API Key NO es necesaria para realizar consultas manuales en esta página. Es una credencial personal para autenticar solicitudes automatizadas en la API de Lantia Compliance. 
+      <%= t('members_search.api_modal.no_need') %> 
      </p>
      <br>
     <p class="p20 slim">
-      Las consultas automáticas se contabilizan igual que las consultas manuales.  
-			Para más información consulta la documentación.
+      <%= t('members_search.api_modal.same_limit_1') %>  
+			<%= t('members_search.api_modal.same_limit_2') %>
     </p>
     <br>
     <p class="p20 slim">
-    	Si continúas, se generará un API Key.
-    	No compartas tu API Key ni la copies en repositorios de acceso público.
+    	<%= t('members_search.api_modal.warning_1') %>
+    	<%= t('members_search.api_modal.warning_2') %>
     </p>
   </div>
   <div class="modal-footer">
@@ -517,7 +517,7 @@
     <form action="<%= generate_user_api_key_path %>" method="post" style="display:inline;">
       <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
       <button type="submit" class="waves-effect waves-light btn" style="margin-right: 10px;">
-        Continuar
+        <%= t('members_search.continue') %>
       </button>
     </form>
   </div>
@@ -537,7 +537,7 @@
 				<div class="row">
 					<div class="col s12">
 						<span class="valign-wrapper left-extra-margin">
-							<strong>NUEVA CONSULTA</strong>
+							<strong><%= t('members_search.new_query') %></strong>
 						</span>
 					</div>
 				</div>
@@ -551,7 +551,7 @@
 							
 						<div class="label-row">
 							<div class="col s10 offset">
-								<label class="white-text">NOMBRE(S)</label>
+								<label class="white-text"><%= t('members_search.first_name') %></label>
 							</div>
 						</div>
 					</div>
@@ -562,7 +562,7 @@
 						</div>
 						<div class="label-row">
 							<div class="col s10 offset">
-								<label class="white-text">APELLIDO PATERNO</label>
+								<label class="white-text"><%= t('members_search.last_name1') %></label>
 							</div>
 						</div>
 					</div>
@@ -573,7 +573,7 @@
 						</div>
 						<div class="label-row">
 							<div class="col s8">
-								<label class="white-text">APELLIDO MATERNO</label>
+								<label class="white-text"><%= t('members_search.last_name2') %></label>
 							</div>
 						</div>
 					</div>
@@ -581,8 +581,8 @@
 					<div class="row">
 						<div class="col s12">
 							<div style="margin: 20px 0px 0px 20px">
-								<div style="display: inline-block;">Probabilidad de homónimos: </div>
-								<div id="name-warning" class="valign" style="display: inline-block; font-weight: 800;"></div>
+								<div style="display: inline-block;"><%= t('members_search.homonym_probability') %> </div>
+								<div id="name-warning" class="valign" style="display: inline-block; font-weight: 800;" data-low="<%= t('members_search.homonym.low') %>" data-medium="<%= t('members_search.homonym.medium') %>" data-high="<%= t('members_search.homonym.high') %>" data-very-high="<%= t('members_search.homonym.very_high') %>"></div>
 							</div>
 						</div>
 					</div>
@@ -605,8 +605,8 @@
     <!-- Tabs header -->
     <div class="card-content" style="padding-bottom:0;">
       <ul id="queries-tabs" class="tabs" style="background: transparent;">
-        <li class="tab col s6"><a class="active" href="#tab-historial">consultas</a></li>
-        <li class="tab col s6"><a href="#tab-bd">Base de datos</a></li>
+        <li class="tab col s6"><a class="active" href="#tab-historial"><%= t('members_search.tabs.queries') %></a></li>
+        <li class="tab col s6"><a href="#tab-bd"><%= t('members_search.tabs.database') %></a></li>
       </ul>
     </div>
 
@@ -625,12 +625,10 @@
               </tr>
               <tr style="border-bottom: 2px solid #33333C;">
                 <td>
-                  <p>Suscripción: <span style="font-weight: 800;"><%= @suscription[:level] %></span></p>
+                  <p><%= t('members_search.subscription') %> <span style="font-weight: 800;"><%= subscription_level_label(@suscription[:level]) %></span></p>
                   <br>
                   <p>
-                    <%= User.find(session[:user_id]).member.organization.name %> tiene
-                    <%= @suscription[:points] - @queries_info[:total] %> consulta<%= @suscription[:points] - @queries_info[:total] == 1 ? '' : 's' %> disponibles para usarse antes del
-                    <%= l(@period_end, format: "%-d de %B de %Y") %>.
+                    <%= t('members_search.available_queries', organization: User.find(session[:user_id]).member.organization.name, count: @suscription[:points] - @queries_info[:total], date: l(@period_end.to_date, format: :day_month_year)) %>
                   </p>
                 </td>
                 <td>
@@ -641,7 +639,7 @@
           </table>
 
           <div class="section">
-            <p>Tus consultas del periodo (<%= l(@period_start.to_date, format: "%-d %b %Y") %> – <%= l(@period_end.to_date, format: "%-d %b %Y") %>)</p>
+            <p><%= t('members_search.period_queries', from: l(@period_start.to_date, format: :short_day_month_year), to: l(@period_end.to_date, format: :short_day_month_year)) %></p>
 
             <ul class="collapsible popout" style="border: none;" data-collapsible="accordion">
               <% @queries_por_dia.sort.reverse.each do |fecha, queries| %>
@@ -649,7 +647,7 @@
                   <div class="collapsible-header" style="color: #33333C">
                     <div style="font-weight: 600"><%= fecha.strftime("%d/%m/%Y") %></div>
                     <div class="right-align" style="width: 120px;">
-                      <span><%= queries.size %> consulta<%= queries.size > 1 ? 's' : '' %></span>
+                      <span><%= queries.size %> <%= t('members_search.queries_word', count: queries.size) %></span>
                     </div>
                   </div>
 
@@ -714,7 +712,7 @@
 				  <tbody>
 				    <tr style="border-bottom: none;">
 				      <th style="text-align:left; width: 190px; padding: 2px 6px 2px 8px; color:#33333C;">
-				        Personas físicas:
+				        <%= t('members_search.members_count') %>
 				      </th>
 				      <td style="padding: 2px 0; color:#33333C;">
 				        <%= number_with_delimiter(@targetMembers.count) %>
@@ -723,10 +721,10 @@
 
 				    <tr style="border-bottom: none;">
 				      <th style="text-align:left; width: 190px; padding: 2px 6px 2px 8px; color:#33333C;">
-				        Última actualización:
+				        <%= t('members_search.last_update') %>
 				      </th>
 				      <td style="padding: 2px 0; color:#33333C;">
-				        <%= @last_updated_at ? @last_updated_at.in_time_zone("America/Mexico_City").strftime("%d/%m/%Y %H:%M") : "No disponible" %>
+				        <%= @last_updated_at ? @last_updated_at.in_time_zone("America/Mexico_City").strftime("%d/%m/%Y %H:%M") : t('members_search.not_available') %>
 				      </td>
 				    </tr>
 				  </tbody>
@@ -735,7 +733,7 @@
 				<ul class="collapsible popout" style="border: none; margin-top: 12px;">  
 				  <li class="active" id="coll-state">
 				    <div class="collapsible-header" style="color:#33333C; font-weight:600; font-size:16px;">
-				      Distribución por estado
+				      <%= t('members_search.distribution_state') %>
 				    </div>
 				    <div class="collapsible-body" style="padding: 12px 0 0 0;">
 				      <div id="members-state-map" style="max-height: 400px; width: 100%;"></div>
@@ -743,7 +741,7 @@
 				  </li>
 				  <li id="coll-org">
 				    <div class="collapsible-header" style="color:#33333C; font-weight:600; font-size:16px;">
-				      Distribución por organización
+				      <%= t('members_search.distribution_org') %>
 				    </div>
 				    <div class="collapsible-body" style="padding: 12px 0 0 0;">
 				      <div id="donut-organizacion" style="height: 260px; width: 100%;"></div>
@@ -751,7 +749,7 @@
 				  </li>
 				  <li id="coll-year">
 				    <div class="collapsible-header" style="color:#33333C; font-weight:600; font-size:16px;">
-				      Documentos por año
+				      <%= t('members_search.documents_by_year') %>
 				    </div>
 				    <div class="collapsible-body" style="padding: 12px 0 0 0;">
 				      <div id="hits-por-anio" style="height: 240px; width: 100%;"></div>
@@ -771,7 +769,7 @@
 	<div id="password-error-modal" class="modal">
 		<div class="modal-content">
 			<%= image_tag "optimized_logo.jpg", :class => "modal-logo"%>
-			<p class="p20 slim">Lo sentimos. El correo o la contraseña no corresponden a ningún usuario registrado.</p>
+			<p class="p20 slim"><%= t('members_search.errors.password') %></p>
 		</div>
 		<div class="modal-footer">
 			<a href="#!" class="modal-close waves-effect waves-green btn-flat"><i class="material-icons small">close</i></a>
@@ -785,8 +783,8 @@
     <div class="modal-content">
       <%= image_tag "optimized_logo.jpg", :class => "modal-logo"%>
       <p class="p20 slim">
-        Has rebasado el límite de consultas de tu plan.
-        Para contratar consultas adicionales escribe a
+        <%= t('members_search.errors.plan_limit_1') %>
+        <%= t('members_search.errors.plan_limit_2') %>
         <b>contacto@lantiaintelligence.com</b>.
       </p>
     </div>

@@ -4,17 +4,17 @@
 	<% if session[:membership] < 1 %>
 	<% end %>
 	<br>
-	<p class="bold">Guía de navegación</p>
+	<p class="bold"><%= t('shared.freq_help.title') %></p>
 	<ol>
 		<li>
-			Para ver más información da click en los estados<% if @victims && session[:membership] > 3 %>, ciudades o municipios<% end %> del mapa, o desplaza el cursor sobre las gráficas.
+			<%= t('shared.freq_help.map_click') %><% if @victims && session[:membership] > 3 %><%= t('shared.freq_help.map_click_cities') %><% end %> <%= t('shared.freq_help.map_click_end') %>
 		</li>
 		<li>
-			Usa el ícono de lista <span><i class="material-icons paletton-red-text tiny">list</i></span> para abrir un tabulado con cifras
+			<%= t('shared.freq_help.list_before') %> <span><i class="material-icons paletton-red-text tiny">list</i></span> <%= t('shared.freq_help.list_after') %>
 		</li>
 		<% if session[:membership] > 3 %>
 			<li>
-				Utiliza <span class="hide-on-med-and-down">el panel de la izquierda</span><span class="hide-on-large-only">el botón <button class="btn-floating btn-tiny paletton-red lighten-2 z-depth-index-0"><i class="material-icons white-text right-extra-margin">tune</i></button></span> para desagregar y filtrar la información (en algunos casos la consulta sólo se podrá visualizar como tabulado).
+				<%= t('shared.freq_help.filters_before') %> <span class="hide-on-med-and-down"><%= t('shared.freq_help.filters_desktop') %></span><span class="hide-on-large-only"><%= t('shared.freq_help.filters_mobile') %> <button class="btn-floating btn-tiny paletton-red lighten-2 z-depth-index-0"><i class="material-icons white-text right-extra-margin">tune</i></button></span> <%= t('shared.freq_help.filters_after') %>
 			</li>
 		<% end %>
 	</ol>

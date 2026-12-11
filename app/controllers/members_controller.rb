@@ -244,20 +244,20 @@ class MembersController < ApplicationController
 		@user = User.find(session[:user_id])
 		@my_freq_table = api_or_table
 		@timeFrames = [
-			{caption:"Trimestral", box_id:"quarterly_query_box", name:"quarterly"},
-			{caption:"Mensual", box_id:"monthly_query_box", name:"monthly"},
+			{caption:I18n.t("detainees.options.quarterly"), box_id:"quarterly_query_box", name:"quarterly"},
+			{caption:I18n.t("detainees.options.monthly"), box_id:"monthly_query_box", name:"monthly"},
   		]
   		@organizationFrames = [
-  			{caption:"No desagregar", box_id:"no_organization_split_query_box", name:"noOrganizationSplit"},
-			{caption:"Desagregar", box_id:"organization_split_query_box", name:"organizationSplit"},
+  			{caption:I18n.t("detainees.options.no_split"), box_id:"no_organization_split_query_box", name:"noOrganizationSplit"},
+			{caption:I18n.t("detainees.options.split"), box_id:"organization_split_query_box", name:"organizationSplit"},
   		]
    		@roleFrames = [
-  			{caption:"No desagregar", box_id:"no_role_split_query_box", name:"noRoleSplit"},
-			{caption:"Desagregar", box_id:"role_split_query_box", name:"roleSplit"}, 
+  			{caption:I18n.t("detainees.options.no_split"), box_id:"no_role_split_query_box", name:"noRoleSplit"},
+			{caption:I18n.t("detainees.options.split"), box_id:"role_split_query_box", name:"roleSplit"}, 
   		]
   		@placeFrames = [
-  			{caption:"Nacional", box_id:"nation_query_box", name:"nationWise"},
-  			{caption:"Estado", box_id:"state_query_box", name:"stateWise"},
+  			{caption:I18n.t("detainees.options.national"), box_id:"nation_query_box", name:"nationWise"},
+  			{caption:I18n.t("detainees.options.state"), box_id:"state_query_box", name:"stateWise"},
   		]
   		if @paramsCookie[0] == "quarterly"
   			@timeFrames[0][:checked] = true

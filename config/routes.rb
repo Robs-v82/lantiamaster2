@@ -272,4 +272,7 @@ Rails.application.routes.draw do
     post "/ofac/discard",        to: "ofac#discard",        as: :ofac_discard
     post "/ofac/create_member",  to: "ofac#create_member",  as: :ofac_create_member
 
+    # Cambio de idioma (es / en)
+    get "locale/:locale", to: "locales#change", as: :change_locale
+
 end

@@ -8,21 +8,21 @@
             <i class="material-icons prefix">place</i>
           </div>
           <div class="col s9">
-            <p class="flow-text">Por lugar</p>
+            <p class="flow-text"><%= t('organizations.query_form.by_place') %></p>
           </div>
         </div>
         <div class="row">
           <div>
             <div class="input-field col s11 short-row">
               <select id="operation-state-selector" class="admins-select browser-default" name="query[state_id]">
-                <option value="" selected>Todas</option>
+                <option value="" selected><%= t('shared.filters.all_feminine') %></option>
                 <% @states.each do |state|%>
                   <option value="<%= state.id %>"><%= state.name%></option>
                 <% end %>
               </select>
             </div>
             <div class="col s11 label-row">
-              <label class="grey-text text-darken-4" for="operation-state-selector">ENTIDAD FEDERATIVA</label>
+              <label class="grey-text text-darken-4" for="operation-state-selector"><%= t('organizations.query_form.state_label') %></label>
             </div>
           </div>
         </div>
@@ -33,7 +33,7 @@
               </select>
             </div>
             <div class="col s11 label-row">
-              <label class="grey-text text-darken-4" for="operation-county-selector">MUNICIPIO/ALCALDÍA</label>
+              <label class="grey-text text-darken-4" for="operation-county-selector"><%= t('organizations.query_form.municipality_label') %></label>
             </div>
           </div>
         </div>
@@ -44,7 +44,7 @@
               </select>
             </div>
             <div class="col s11 label-row">
-              <label class="grey-text text-darken-4" for="operation-town-selector">LOCALIDAD</label>
+              <label class="grey-text text-darken-4" for="operation-town-selector"><%= t('organizations.query_form.locality') %></label>
             </div>
           </div>
         </div>
@@ -55,7 +55,7 @@
             <i class="material-icons prefix">insert_invitation</i>
           </div>
           <div class="col s10">
-            <p class="flow-text">Por fecha</p>
+            <p class="flow-text"><%= t('organizations.query_form.by_date') %></p>
           </div>
         </div>
         <div class="row short-row">
@@ -63,7 +63,7 @@
             <p>
               <label>
                 <input name="group1" type="radio" checked />
-                <span>Día exacto</span>
+                <span><%= t('organizations.query_form.exact_day') %></span>
               </label>
             </p>
             <input type="text" class="datepicker">
@@ -71,7 +71,7 @@
             <p>
               <label>
                 <input name="group1" type="radio" />
-                <span>Rango de fechas</span>
+                <span><%= t('organizations.query_form.date_range') %></span>
               </label>
             </p>
           </div>
@@ -83,7 +83,7 @@
             <i class="material-icons prefix">pie_chart</i>
           </div>
           <div class="col s10">
-            <p class="flow-text">Por variable</p>
+            <p class="flow-text"><%= t('organizations.query_form.by_variable') %></p>
           </div>
         </div>
       </div>

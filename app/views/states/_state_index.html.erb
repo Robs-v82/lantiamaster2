@@ -13,9 +13,9 @@
 				</div>
 				<div class="info-box inline-block">
 					<h5 class="h5-no-margin"><%= @indexStringHash[:acronym] %></h5>
-					<h6 class="h5-no-margin"> (<%= @indexStringHash[:name] %>)</h6>
+					<h6 class="h5-no-margin"> (<%= index_label(@indexStringHash[:name]) %>)</h6>
 					<h6  class="h5-no-margin">
-						<%= @current_quarter_strings[:quarterText] %> de <%= @myQuarter.name[0..3] %>
+						<%= t('states.index.quarter_year', quarter: index_label(@current_quarter_strings[:quarterText]), year: @myQuarter.name[0..3]) %>
 					<div class="col s12 small-break"></div>
 				</div>
 				<div class="card short-card">
@@ -33,7 +33,7 @@
 											<div class="pseudo-button valign-wrapper">
 												<i class="material-icons tiny right-min-margin <%= level[:color] %> <%= level[:color] %>-text z-depth-1">brightness_1</i>
 											</div>
-											<span class="header-tag"><%= level[:name] %></span>
+											<span class="header-tag"><%= index_label(level[:name]) %></span>
 										</div>
 									</div>
 								<% end %>
@@ -62,7 +62,7 @@
 													<thead>
 														<tr>
 															<% @tableHeader.each do |head| %>
-																<th class="center-align p11"><%= head %></th>
+																<th class="center-align p11"><%= index_label(head) %></th>
 															<% end %>
 														</tr>
 													</thead>
@@ -113,8 +113,8 @@
 										<div class="row">
 											<div class="col l6 m12 s12">
 												<ul class="tabs paletton-red-tabs">
-													<li class="tab col s6"><a class="paletton-red-text" href="#<%= row["code"] %>-overview-tab">RESUMEN</a></li>
-													<li class="tab col s6"><a id="<%= row["code"] %>-component-tab-trigger" class="right-tab paletton-red-text" href="#<%= row["code"] %>-component-tab">INDICADORES</a></li>
+													<li class="tab col s6"><a class="paletton-red-text" href="#<%= row["code"] %>-overview-tab"><%= t('states.index.summary_tab') %></a></li>
+													<li class="tab col s6"><a id="<%= row["code"] %>-component-tab-trigger" class="right-tab paletton-red-text" href="#<%= row["code"] %>-component-tab"><%= t('states.index.indicators_tab') %></a></li>
 												</ul>
 											</div>
 										</div>
@@ -123,19 +123,19 @@
 										<div class="col l6 m12">
 											<div class="col l12 m12 s6">
 												<p><span class="slim"><%= @indexName%>: </span><%= number_with_precision(row[:score], :precision=>1) %></p>
-												<p><span class="slim">Nivel: </span><%= row["nivel"] %></p>
-												<p><span class="slim">Tendencia: </span><%= row["tendencia"] %></p>
+												<p><span class="slim"><%= t('states.index.level') %> </span><%= index_label(row["nivel"]) %></p>
+												<p><span class="slim"><%= t('states.index.trend') %> </span><%= index_label(row["tendencia"]) %></p>
 												<br>
 												<div class="divider"></div>
 												<div class="stress-line valign-wrapper">
-													<p><%= row["rank"] %><% if row["rank"] == "1" %><sup>er</sup><% elsif row["rank"] == "3" %><sup>er</sup><% else %><sup>o</sup><% end %>
-													<%= @indexStringHash[:placeNoun] %> con mayor <%= @indexStringHash[:noun] %></p>
+													<p><%= row["rank"] %><sup><%= index_ordinal(row["rank"]) %></sup>
+													<%= t('states.index.top_rank_sentence', place: index_label(@indexStringHash[:placeNoun]), noun: index_label(@indexStringHash[:noun])) %></p>
 												</div>
 												<div class="divider"></div>
 												<br>
 											</div>
 											<div class="col l12 m12 s6">
-												<div class="left-large-margin"><span class="slim">Población: </span><%= number_with_delimiter(State.where(:code=>row["code"]).last.population) %></div>
+												<div class="left-large-margin"><span class="slim"><%= t('states.index.population') %> </span><%= number_with_delimiter(State.where(:code=>row["code"]).last.population) %></div>
 												<% if State.where(:code=>row["code"]).last.organizations.where(:league=>"CONAGO").last.members.where(:role_id=>@governorRole).where("start_date <= ? AND (end_date IS NULL OR end_date >= ?)", Date.today, Date.today).any? %>
 													<% myGovernor = State.where(:code=>row["code"]).last.organizations.where(:league=>"CONAGO").last.members.where(:role_id=>@governorRole).where("start_date <= ? AND (end_date IS NULL OR end_date >= ?)", Date.today, Date.today).last %>
 													<div class="valign-wrapper">
@@ -149,12 +149,12 @@
 														<div>
 															<p class="slim">
 																<% if row["code"] == "09" %>
-																	Jefe de Gobierno:
+																	<%= t('states.index.head_of_government') %>
 																<% elsif myGovernor.gender == "FEMENINO"
 																	%>
-																Gobernadora:
+																<%= t('states.index.governor_female') %>
 																<% else %>
-																	Gobernador:
+																	<%= t('states.index.governor') %>
 																<% end %>
 															</p>
 															<p><span class="slim"></span><%= myGovernor.firstname+" "+myGovernor.lastname1+" "+myGovernor.lastname2 %>
@@ -169,9 +169,9 @@
 															<p class="slim">
 																<% if myChief.gender == "FEMENINO"
 																	%>
-																Secretaria de Seguridad:
+																<%= t('states.index.security_secretary_female') %>
 																<% else %>
-																	Secretario de Seguridad:
+																	<%= t('states.index.security_secretary') %>
 																<% end %>
 															</p>
 															<p><span class="slim"></span><%= myChief.firstname+" "+myChief.lastname1+" "+myChief.lastname2 %>
@@ -185,11 +185,11 @@
 												<% if @irco %>
 													<div id="<%= row["code"] %>-warning-box" class="warning-box">
 														<% if row[:warnings].empty?%>
-															<p class="bold">¡Sin alertas de riesgo!</p>
+															<p class="bold"><%= t('states.index.no_alerts') %></p>
 														<% elsif row[:warnings].length == 1 %>
-															<p>Alerta de riesgo por:</p>
+															<p><%= t('states.index.alert_one') %></p>
 														<% else %>
-															<p>Alertas de riesgo por:</p>
+															<p><%= t('states.index.alert_many') %></p>
 														<% end %>
 														<% row[:warnings].each do |warning| %>
 															<div class="bottom-margin-div top-min-margin">
@@ -197,7 +197,7 @@
 																	<div class="pseudo-button valign-wrapper">
 																		<i class="material-icons right-min-margin paletton-red-text z-depth-0">warning</i>
 																	</div>
-																	<span class="header-tag bold"><%= warning %></span>
+																	<span class="header-tag bold"><%= index_label(warning) %></span>
 																</div>
 															</div>
 														<% end %>
@@ -208,12 +208,12 @@
 										<div class="col l6 m12 s12">
 											<div class="row short-row">
 												<div class="col l12 m6 s6">
-													<h6>Evolución trimestral</h6>
+													<h6><%= t('states.index.evolution') %></h6>
 													<div id="<%= row["code"]%>-icon-trend-chart">
 													</div>
 												</div>
 												<div class="col l12 m6 s6">
-													<h6>Comparativo</h6>
+													<h6><%= t('states.index.comparison') %></h6>
 													<div id="<%= row["code"]%>-icon-bar-chart">
 													</div>				
 												</div>
@@ -227,15 +227,15 @@
 												<table class="component-table">
 													<thead>
 														<tr class="p12">
-															<td class="center-align">INDICADOR</td>
+															<td class="center-align"><%= t('states.index.indicator_upper') %></td>
 															<td class="center-align">
-																NIVEL <%= @current_quarter_strings[:quarterShort] %>/<%= I18n.l(@current_quarter_strings[:quarterDate], format: '%Y') %>
+																<%= t('states.index.level_upper') %> <%= index_label(@current_quarter_strings[:quarterShort]) %>/<%= I18n.l(@current_quarter_strings[:quarterDate], format: '%Y') %>
 															</td>
 															<td class="center-align">
-																CAMBIO RESPECTO A <%= @back_one_q_strings[:quarterShort] %>/<%= I18n.l(@back_one_q_strings[:quarterDate], format: '%Y') %>
+																<%= t('states.index.change_vs') %> <%= index_label(@back_one_q_strings[:quarterShort]) %>/<%= I18n.l(@back_one_q_strings[:quarterDate], format: '%Y') %>
 															</td>
 															<td class="center-align">
-																CAMBIO RESPECTO A <%= @back_one_y_strings[:quarterShort] %>/<%= I18n.l(@back_one_y_strings[:quarterDate], format: '%Y') %>
+																<%= t('states.index.change_vs') %> <%= index_label(@back_one_y_strings[:quarterShort]) %>/<%= I18n.l(@back_one_y_strings[:quarterDate], format: '%Y') %>
 															</td>
 														</tr>
 													</thead>
@@ -243,7 +243,7 @@
 														<% @components.each do |component| %>
 															<tr>
 																<td class="bold">
-																	<%= component[:name] %>
+																	<%= index_label(component[:name]) %>
 																</td>
 																<td>
 																	<div id="<%= component[:key] %>-<%= row["code"] %>-component-pie-chart" class="component-pie">
@@ -259,7 +259,7 @@
 																				<i class="material-icons right-min-margin critical-color">arrow_upward</i>
 																			<% end %>
 																			<div class="variation-box">														
-																				<%= number_with_precision(row[myString]/component[:share], :precision=>1) %> puntos porcentuales
+																				<%= number_with_precision(row[myString]/component[:share], :precision=>1) %> <%= t('states.index.percentage_points') %>
 																			</div>
 																		</div>
 																	</div>
@@ -274,7 +274,7 @@
 																				<i class="material-icons right-min-margin critical-color">arrow_upward</i>
 																			<% end %>
 																			<div class="variation-box">														
-																				<%= number_with_precision(row[myString]/component[:share], :precision=>1) %> puntos porcentuales
+																				<%= number_with_precision(row[myString]/component[:share], :precision=>1) %> <%= t('states.index.percentage_points') %>
 																			</div>
 																		</div>
 																	</div>

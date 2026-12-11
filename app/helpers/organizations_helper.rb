@@ -124,4 +124,41 @@ module OrganizationsHelper
 		return finalCartels
 	end
 
+  # Etiquetas de rangos de víctimas en el mapa (el valor guardado no cambia)
+  FRONTPAGE_LEVEL_KEYS = {
+    "1 a 10" => "org_frontpage.levels.r1_10",
+    "11 a 20" => "org_frontpage.levels.r11_20",
+    "21 en adelante" => "org_frontpage.levels.r21_plus",
+    "menos de 1" => "org_frontpage.levels.less_than_1",
+  }.freeze
+
+  def frontpage_level_label(level)
+    key = FRONTPAGE_LEVEL_KEYS[level.to_s]
+    key ? t(key) : level
+  end
+
+  # Ligas principales (Banda, Mafia, Cártel): en inglés se usa la traducción; en español el dato guardado
+  LEAGUE_KEYS = {
+    "Banda" => "gang",
+    "Mafia" => "mafia",
+    "Cártel" => "cartel",
+  }.freeze
+
+  def league_name(league)
+    return nil unless league
+    key = LEAGUE_KEYS[league.name]
+    key && I18n.locale == :en ? t("org_league.#{key}.name") : league.name
+  end
+
+  def league_description(league)
+    return nil unless league
+    key = LEAGUE_KEYS[league.name]
+    key && I18n.locale == :en ? t("org_league.#{key}.description") : league.description
+  end
+
+  # Tipo de organización guardado como texto (columna league)
+  def league_label(text)
+    key = LEAGUE_KEYS[text.to_s]
+    key && I18n.locale == :en ? t("org_league.#{key}.name") : text
+  end
 end

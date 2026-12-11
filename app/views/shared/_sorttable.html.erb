@@ -3,21 +3,21 @@
 		<% if @my_freq_table[0][:pre_scope] %>
 			<th>
 				<div class="valign-wrapper">
-					<span><%= @my_freq_table[0][:pre_scope] %></span>
+					<span><%= victim_label(@my_freq_table[0][:pre_scope]) %></span>
 					<%= render "shared/sortbutton"%>
 				</div>	
 			</th>
 		<% end %>
 		<th>
 			<div class="valign-wrapper">
-				<span><%= @my_freq_table[0][:scope]%></span>
+				<span><%= victim_label(@my_freq_table[0][:scope]) %></span>
 				<%= render "shared/sortbutton"%>
 			</div>	
 		</th>
 		<% if @my_freq_table[0][:organization] %>
 			<th>
 				<div class="valign-wrapper">
-					<span><%= @my_freq_table[0][:organization]%></span>
+					<span><%= victim_label(@my_freq_table[0][:organization]) %></span>
 					<%= render "shared/sortbutton"%>		
 				</div>	
 			</th>
@@ -25,7 +25,7 @@
 		<% if @my_freq_table[0][:role] %>
 			<th>
 				<div class="valign-wrapper">
-					<span><%= @my_freq_table[0][:role]%></span>
+					<span><%= victim_label(@my_freq_table[0][:role]) %></span>
 					<%= render "shared/sortbutton"%>		
 				</div>	
 			</th>
@@ -33,7 +33,7 @@
 		<% if @my_freq_table[0][:gender] %>
 			<th>
 				<div class="valign-wrapper">
-					<span><%= @my_freq_table[0][:gender]%></span>
+					<span><%= victim_label(@my_freq_table[0][:gender]) %></span>
 					<%= render "shared/sortbutton"%>		
 				</div>	
 			</th>
@@ -45,7 +45,7 @@
 						<% if @annual %>
 							<%= period.name %>
 						<% elsif @quarterly %>
-							T<%= period.name[-1]%>/<%= I18n.l(period.first_day, format: '%Y') %>
+							<%= t('victims.labels.quarter') %><%= period.name[-1]%>/<%= I18n.l(period.first_day, format: '%Y') %>
 						<% else %>
 							<%= I18n.l(period.first_day, format: '%b/%Y') %>
 						<% end %>
@@ -57,7 +57,7 @@
 		<% unless @my_freq_table[-1][:freq].length == 1%>
 			<th>
 				<div class="valign-wrapper">
-					<span>TOTAL</span>
+					<span><%= victim_label("TOTAL") %></span>
 					<%= render "shared/sortbutton"%>
 				</div>	
 			</th>
@@ -65,7 +65,7 @@
 	</tr>
 	<% unless @my_freq_table.length < 4 %>
 		<tr class="total-tr paletton-translucent-red">
-			<td> <%= @my_freq_table[-1][:name] %></td>
+			<td> <%= victim_label(@my_freq_table[-1][:name]) %></td>
 			<% if @my_freq_table[-1][:county_placer] %>
 				<td><%= @my_freq_table[-1][:county_placer] %></td>
 			<% end %>
@@ -96,7 +96,7 @@
 				<% if place[:parent_name] %>
 					<td><%= place[:parent_name] %></td>
 				<% end %>
-				<td><%= place[:name] %></td>
+				<td><%= victim_label(place[:name]) %></td>
 				<% if place[:organization] %>
 					<td><%= place[:organization] %></td>
 				<% end %>

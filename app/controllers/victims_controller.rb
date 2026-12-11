@@ -117,19 +117,19 @@ class VictimsController < ApplicationController
 
 		# FRAMES FOR ANALISYS
 		@timeFrames = [
-  			{caption:"Anual", box_id:"annual_query_box", name:"annual"},
-			{caption:"Trimestral", box_id:"quarterly_query_box", name:"quarterly"},
-			{caption:"Mensual", box_id:"monthly_query_box", name:"monthly"},
+  			{caption:I18n.t("victims.frames.annual"), box_id:"annual_query_box", name:"annual"},
+			{caption:I18n.t("victims.frames.quarterly"), box_id:"quarterly_query_box", name:"quarterly"},
+			{caption:I18n.t("victims.frames.monthly"), box_id:"monthly_query_box", name:"monthly"},
   		]
   		@placeFrames = [
-  			{caption:"Nacional", box_id:"nation_query_box", name:"nationWise"},
-  			{caption:"Estado", box_id:"state_query_box", name:"stateWise"},
-			{caption:"Z Metro.", box_id:"city_query_box", name:"cityWise"},
-			{caption:"Municipio", box_id:"county_query_box", name:"countyWise"},
+  			{caption:I18n.t("victims.frames.national"), box_id:"nation_query_box", name:"nationWise"},
+  			{caption:I18n.t("victims.frames.state"), box_id:"state_query_box", name:"stateWise"},
+			{caption:I18n.t("victims.frames.metro_zone"), box_id:"city_query_box", name:"cityWise"},
+			{caption:I18n.t("victims.frames.municipality"), box_id:"county_query_box", name:"countyWise"},
   		]
   		@genderFrames = [
-  			{caption:"No desagregar", box_id:"no_gender_split_query_box", name:"noGenderSplit"},
-			{caption:"Desagregar", box_id:"gender_split_query_box", name:"genderSplit"},
+  			{caption:I18n.t("victims.frames.no_gender_split"), box_id:"no_gender_split_query_box", name:"noGenderSplit"},
+			{caption:I18n.t("victims.frames.gender_split"), box_id:"gender_split_query_box", name:"genderSplit"},
   		]
 
   		if @paramsCookie[0] == "annual"
@@ -245,7 +245,7 @@ class VictimsController < ApplicationController
   		else
   			@checkedCounties = []
   		end
-  		@county_toast_message = 'Seleccione estado y municipios en "Filtros"'	
+  		@county_toast_message = I18n.t("victims.county_toast")
   		factor = 1
   		if @countyWise
   			factor = 0.05

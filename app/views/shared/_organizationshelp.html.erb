@@ -2,28 +2,28 @@
 	<%= image_tag "optimized_logo.jpg", :class => "modal-logo"%>
 	<div class="p18">
 	<br>
-	<p class="bold">Guía de navegación</p>
+	<p class="bold"><%= t('organizations.help.title') %></p>
 	<ol>
 		<li>
-			Al desplazar el cursor por el mapa podrás ver el listado de organizaciones con presencia en cada estado<% if session[:membership] > 3 %> o municipio<% end %>.
+			<%= t('organizations.help.hover') %><% if session[:membership] > 3 %><%= t('organizations.help.or_municipality') %><% end %>.
 		</li>
 		<% if session[:membership] > 3 %>
 			<li>
-				Al dar click en un estado del mapa nacional se desplegará el mapa correspondiente, con la presencia de organizaciones criminales por municipio. 
+				<%= t('organizations.help.state_click') %> 
 			</li>
 			<li>
-				Utiliza <span class="hide-on-small-only">el panel de la izquierda</span><span class="hide-on-med-and-up">el botón <button class="btn-floating btn-tiny paletton-red lighten-2 z-depth-index-0"><i class="material-icons white-text right-extra-margin">tune</i></button></span> para filtrar la información.
+				<%= t('organizations.help.use') %> <span class="hide-on-small-only"><%= t('organizations.help.left_panel') %></span><span class="hide-on-med-and-up"><%= t('organizations.help.button') %> <button class="btn-floating btn-tiny paletton-red lighten-2 z-depth-index-0"><i class="material-icons white-text right-extra-margin">tune</i></button></span> <%= t('organizations.help.filter') %>
 			</li>
 		<% end %>
 		<% if session[:membership] > 2 %>
 			<li>
-				Da click en el listado <span class="hide-on-med-and-down">de la derecha</span><span class="hide-on-large-only">debajo del mapa</span> para consultar la ficha informativa de cada organización criminal. 
+				<%= t('organizations.help.click_list') %> <span class="hide-on-med-and-down"><%= t('organizations.help.right_side') %></span><span class="hide-on-large-only"><%= t('organizations.help.below_map') %></span> <%= t('organizations.help.profile_info') %> 
 			</li>
 			<li>
-				Utiliza la herramienta de búsqueda <i class="material-icons paletton-red-text tiny">search</i> para encontrar organizaciones por nombre.
+				<%= t('organizations.help.search_tool') %> <i class="material-icons paletton-red-text tiny">search</i> <%= t('organizations.help.search_suffix') %>
 			</li>
 			<li>
-				Dentro de la ficha de cada organización selecciona "presencia" para consultar un mapa y "reportes" para desplegar un listado de los incidentes reportados a partir del 1 de enero de 2020. 
+				<%= t('organizations.help.profile_tip', presence: t('organizations.help.presence_word'), reports: t('organizations.help.reports_word')) %> 
 			</li>
 		<% end %>
 	</ol>

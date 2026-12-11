@@ -7,14 +7,14 @@
 		<div>
 		</div class="row">
 			<div class="col s12">
-				<h6>Índice de Riesgo por Crimen Organizado (IRCO)</h6>
+				<h6><%= t('states.index.modal.irco_title') %></h6>
 				<br>
-				<p>Se elabora a partir del análisis de los incidentes de violencia armada que involucran la participación de organizaciones criminales, así como de los reportes de presencia territorial de dichas organizaciones. En el caso del IRCO estatal también se incorpora la percepción de inseguridad de la población, de acuerdo al levantamiento más reciente de la Encuesta Nacional de Seguridad Pública Urbana (ENSU).</p>
+				<p><%= t('states.index.modal.irco_body_1') %></p>
 				<br>
-				<p>A partir del análisis de esta información se asigna un puntaje del 0 al 100, en el que los valores más altos implican mayor riesgo, y se estima si la evolución general del riesgo ha sido de mejora o de deterioro a lo largo del último año. De acuerdo con el análisis también se identifican hasta cinco alertas de riesgo:</p>
+				<p><%= t('states.index.modal.irco_body_2') %></p>
 				<% @warningStrings.each do |warningString| %>
 					<div class="top-min-margin">
-						<p class="bold"><%= warningString %></p>
+						<p class="bold"><%= index_label(warningString) %></p>
 					</div>
 				<% end %>
 				<br>

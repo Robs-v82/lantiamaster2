@@ -115,6 +115,11 @@ function vanish() {
 	    $('.timepicker').timepicker();
 	  });
 
+	// LANGUAGE SWITCH (ES / EN)
+	$(document).on('change', '#lang-switch', function(){
+		window.location.href = '/locale/' + (this.checked ? 'en' : 'es');
+	});
+
 	// ADD DROPDOWN
 	$(document).ready(function(){
 		$('.dropdown-trigger').dropdown();
@@ -538,18 +543,20 @@ $('.query-field').on('input', function() {
     const resultado = Math.round((fFirst * fLast1 * fLast2) / 10000);
     $('#homo_score_input').val(resultado);
 
+    // Etiquetas traducidas desde la vista (data-low, data-medium, data-high, data-very-high)
+    const $warning = $('#name-warning');
     let mensaje = "";
     if (resultado < 2) {
-      mensaje = "Baja";
+      mensaje = $warning.data('low');
     } else if (resultado < 5) {
-      mensaje = "Media";
+      mensaje = $warning.data('medium');
     } else if (resultado <= 10) {
-      mensaje = "Alta";
+      mensaje = $warning.data('high');
     } else {
-      mensaje = "Muy alta";
+      mensaje = $warning.data('veryHigh');
     }
 
-    $('#name-warning').text(mensaje);
+    $warning.text(mensaje);
   } else {
     $('.send_button').addClass('disabled').removeClass('white pulse');
     $('.send_button i').removeClass('text-darken-3');

@@ -1,13 +1,12 @@
 <% if @checkedStates.length < 2 %>
-	<h6 class="h5-no-margin">en <%= State.find(@checkedStates.first.to_i).name %></h6>
+	<h6 class="h5-no-margin"><%= t('organizations.scope.in_state', state: State.find(@checkedStates.first.to_i).name) %></h6>
 <% elsif @checkedStates.length < 3 %>
 	<h6 class="h5-no-margin">
-		en <%= State.find(@checkedStates.first.to_i).name %> 
-		y <%= State.find(@checkedStates.last.to_i).name %>
+		<%= t('organizations.scope.in_states', first: State.find(@checkedStates.first.to_i).name, last: State.find(@checkedStates.last.to_i).name) %>
 	</h6>
 <% elsif @checkedStates.length < 32 %>
 	<h6 class="h5-no-margin">
-		en
+		<%= t('organizations.scope.in_prefix') %>
 		<span class="tooltipped" data-position="right" data-tooltip="
 			<% @checkedStates.each do |state| %>
 				<%= State.find(state.to_i).name %><br>
@@ -15,6 +14,6 @@
 		>
 			<%= @checkedStates.length %>
 		</span>
-		estados
+		<%= t('organizations.scope.states_word') %>
 	</h6>
 <% end %>

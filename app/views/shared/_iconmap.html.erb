@@ -64,7 +64,7 @@
 						if (response !== null) {
 							$('#list-guide').hide();
 							$('#failure-guide').hide();
-							var startHTML = '<table id="icon_table" class="highlight center-align"><thead><tr><th class="center-align p11">MUNICIPIO</th><th class="center-align p11">POSICIÓN</th><th class="center-align p11">PUNTAJE</th><th class="center-align p11">TENDENCIA</th></tr></thead><tbody>';
+							var startHTML = '<table id="icon_table" class="highlight center-align"><thead><tr><th class="center-align p11"><%= index_label("MUNICIPIO") %></th><th class="center-align p11"><%= index_label("POSICIÓN") %></th><th class="center-align p11"><%= index_label("PUNTAJE") %></th><th class="center-align p11"><%= index_label("TENDENCIA") %></th></tr></thead><tbody>';
 							var myRows = '';
 							for (i = 0; i < response.length; i++) {
 								myRows += '<tr id="'+response[i].code+'-index-trigger" class="pseudo-clickable-row p12"><td class="valign-wrapper"><div class="pseudo-button valign-wrapper"><i class="material-icons tiny right-extra-margin z-depth-1" style="background-color: '+response[i].color+'; color: '+response[i].color+'">brightness_1</i></div><div class="county-tag"><p>'+response[i].name+', '+response[i].state+'</p></div></td><td class="right-align">'+response[i].rank+'</td><td class="right-align">'+response[i].score+'</td><td class="center-align">'+response[i].tendencia+'</td></tr>'
@@ -340,7 +340,7 @@
 			        series: [{
 			            data: data,
 			            joinBy: 'name',
-		            	name: 'Arrestos',
+		            	name: '<%= t('states.index.arrests_series') %>',
 			            borderColor: 'white',
 			            borderWidth: 1,
 			            nullColor: '#e0e0e0',
@@ -392,7 +392,7 @@
 			        xAxis: [{
 			        	categories: [
 			        		<% @evolutionArr.each do |period| %>
-								"T<%= period.name[-1]%>/<%= I18n.l(period.first_day, format: '%Y')[2,2] %>",
+								"<%= t('states.index.quarter_prefix') %><%= period.name[-1]%>/<%= I18n.l(period.first_day, format: '%Y')[2,2] %>",
 			        		<% end %>
 			        	], 
 			        }],
@@ -404,7 +404,7 @@
 			        series: [{
 			        	data: [
 			        		<% @evolutionArr.each do |period| %>
-			        			["T<%= period.name[-1]%>/<%= I18n.l(period.first_day, format: '%Y')[2,2] %>",<%= place[period.name] %>],
+			        			["<%= t('states.index.quarter_prefix') %><%= period.name[-1]%>/<%= I18n.l(period.first_day, format: '%Y')[2,2] %>",<%= place[period.name] %>],
 			        		<% end %>
 			        	],
 			        	color: "#0A6868",
@@ -573,7 +573,7 @@
 					        xAxis: [{
 					        	categories: [
 					        		<% @evolutionArr.each do |period| %>
-										"T<%= period.name[-1]%>/<%= I18n.l(period.first_day, format: '%Y')[2,2] %>",
+										"<%= t('states.index.quarter_prefix') %><%= period.name[-1]%>/<%= I18n.l(period.first_day, format: '%Y')[2,2] %>",
 					        		<% end %>
 					        	], 
 					        }],
@@ -585,7 +585,7 @@
 					        series: [{
 					        	data: [
 					        		<% @evolutionArr.each do |period| %>
-					        			["T<%= period.name[-1]%>/<%= I18n.l(period.first_day, format: '%Y')[2,2] %>",<%= place[period.name] %>],
+					        			["<%= t('states.index.quarter_prefix') %><%= period.name[-1]%>/<%= I18n.l(period.first_day, format: '%Y')[2,2] %>",<%= place[period.name] %>],
 					        		<% end %>
 					        	],
 					        	color: "#0A6868",

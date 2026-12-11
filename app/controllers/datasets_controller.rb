@@ -1277,10 +1277,10 @@ def members_search
 	  .to_h { |id, name, acronym| [id, { name: name, acronym: acronym }] }
 
 	label_for = lambda do |org_id|
-	  return "Por definir" if org_id == 0
+	  return I18n.t('members_search.labels.undefined') if org_id == 0
 
 	  info = org_map[org_id]
-	  return "Por definir" unless info
+	  return I18n.t('members_search.labels.undefined') unless info
 
 	  name    = info[:name].to_s
 	  acronym = info[:acronym].to_s
@@ -1292,7 +1292,7 @@ def members_search
 	@org_donut_values = top_counts
 
 	if others > 0
-	  @org_donut_labels << "Otras"
+	  @org_donut_labels << I18n.t('members_search.labels.others')
 	  @org_donut_values << others
 	end
 
@@ -1309,7 +1309,7 @@ def members_search
 	end
 
 	years_sorted = counts.keys.sort
-	@hits_year_categories = years_sorted.map { |y| (y == 2010 ? "2010 o antes" : y.to_s) }
+	@hits_year_categories = years_sorted.map { |y| (y == 2010 ? I18n.t('members_search.labels.year_before_2010') : y.to_s) }
 	@hits_year_data       = years_sorted.map { |y| counts[y] }
 
 	# PLAN LIMIT ERROR
@@ -2720,7 +2720,7 @@ end
     		myHash[:number] = file[34..36]
     		myString = file[62..65]+"_"+file[60..61]
     		myMonth = Month.where(:name=>myString).last
-    		myHash[:month] = I18n.l(myMonth.first_day, format: '%B de %Y')
+    		myHash[:month] = I18n.l(myMonth.first_day.to_date, format: :month_year)
     		@briefings.push(myHash)
     	}
 

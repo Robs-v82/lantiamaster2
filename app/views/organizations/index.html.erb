@@ -29,9 +29,9 @@
 							value:<%= place[:coalition] %>, rackets:'<% place[:rackets][0..@racketLimit].each do |racket|%><span style="color:<%= racket[:color]%>; font-size:12px">- <%= racket[:name][0..32] %><% if racket[:name].length > 33 %>...<% end %><span><br><br><% end %><% if place[:rackets].length > @racketLimit %><span style="font-size:12px">...</span><% end %>',
 							freq:<%= place[:freq]%>, 
 							<% if place[:freq] == 1 %>
-								string:'organización'
+								string:'<%= t('organizations.org_word', count: 1) %>'
 							<% else %>
-								string:'organizaciones'
+								string:'<%= t('organizations.org_word', count: 2) %>'
 							<% end %>
 						},
 					<% end %>
@@ -113,7 +113,7 @@
 				            <% else %>
 				            	joinBy: 'full_code',
 				            <% end %>
-			            	name: 'Organizaciones',
+			            	name: '<%= t('organizations.series') %>',
 				            borderColor: 'white',
 				            borderWidth: 1,
 				            nullColor: '#e0e0e0',
@@ -154,7 +154,7 @@
 					<h5 class="h5-no-margin"><%= @type_title %></h5>
 					<%= render "shared/scopetitle" %>
 					<h6  class="" style="visibility: hidden">
-					T<%= @quarters.first.name[-1]%>/<%= I18n.l(@quarters.first.first_day, format: '%Y') %><% if @quarters.length > 1 %> - T<%= @quarters.last.name[-1]%>/<%= I18n.l(@quarters.last.first_day, format: '%Y') %><% end %>
+					<%= t('victims.labels.quarter') %><%= @quarters.first.name[-1]%>/<%= I18n.l(@quarters.first.first_day, format: '%Y') %><% if @quarters.length > 1 %> - <%= t('victims.labels.quarter') %><%= @quarters.last.name[-1]%>/<%= I18n.l(@quarters.last.first_day, format: '%Y') %><% end %>
 					</h6>
 				</div>
 				<div class="top-extra-margin">
@@ -171,18 +171,18 @@
 						<div class="row short-row right-extra-margin">
 							<div class="right">
 								<% if @user.promo && @user.downloads > 0 %>
-									<a class="tooltipped" data-tooltip="Las descargas para membresías promocionales están limitadas. Para descargar más datos escríbenos a contacto@lantiaintelligence.com"><i class="small material-icons grey-text text-lighten-2 right-extra-margin">download</i></a>
+									<a class="tooltipped" data-tooltip="<%= t('shared.promo_downloads_tooltip') %>"><i class="small material-icons grey-text text-lighten-2 right-extra-margin">download</i></a>
 								<% else %>
 									<a id="freq-download-trigger" class="dropdown-trigger" href='#' data-target='files-dropdown' href=""><i class="small material-icons paletton-red-text right-extra-margin">download</i></a>
 									<ul id='files-dropdown' class='dropdown-content center-align'>
 										<% if @national_file %>
 											<li class="dropdown-item">
-												<p class="center-align" style="font-size: 13px; padding-top: 8px;">Por estado</p>
+												<p class="center-align" style="font-size: 13px; padding-top: 8px;"><%= t('organizations.download.by_state') %></p>
 												<a href="/organizations/send_file.csv"><%= image_tag "csv_icon.png", :class => "center small-icon-size" %></a>
 											</li>
 											<div class="divider"></div>
 											<li class="dropdown-item">
-												<p class="center-align" style="font-size: 13px; padding-top: 8px;">Por municipio</p>
+												<p class="center-align" style="font-size: 13px; padding-top: 8px;"><%= t('organizations.download.by_municipality') %></p>
 												<a href="/organizations/send_national_file.csv"><%= image_tag "csv_icon.png", :class => "center small-icon-size" %></a>
 											</li>
 										<% else %>
@@ -207,7 +207,7 @@
 										<div class="info-box inline-block">
 											<a id="top-detentions-modal-trigger" class="modal-trigger valign" href="#coalition-info-modal"><i class="tiny material-icons paletton-red-text right-min-margin">info</i></a>
 										</div>
-										<span class="header-tag bold">COALICIÓN</span>
+										<span class="header-tag bold"><%= t('organizations.coalition_header') %></span>
 									</div>
 									<% if @checkedCoalitions.pluck("name").include? "Cártel de Sinaloa" %>
 										<div class="bottom-margin-div">
@@ -215,7 +215,7 @@
 												<div class="pseudo-button valign-wrapper">
 													<i class="material-icons tiny right-min-margin teal lighten-3 teal-text text-lighten-3 z-depth-1">brightness_1</i>
 												</div>
-												<span class="header-tag">Cártel de Sinaloa</span>
+												<span class="header-tag"><%= t('organizations.names.sinaloa') %></span>
 											</div>
 										</div>
 									<% end %>
@@ -225,7 +225,7 @@
 												<div class="pseudo-button valign-wrapper">
 													<i class="material-icons tiny right-min-margin orange lighten-3 orange-text text-lighten-3 z-depth-1">brightness_1</i>
 												</div>
-												<span class="header-tag">Cártel Jalisco Nueva Generación</span>
+												<span class="header-tag"><%= t('organizations.names.jalisco') %></span>
 											</div>
 										</div>
 									<% end %>
@@ -235,7 +235,7 @@
 												<div class="pseudo-button valign-wrapper">
 													<i class="material-icons tiny right-min-margin paletton-light-red paletton-light-red-text z-depth-1">brightness_1</i>
 												</div>
-												<span class="header-tag">Ambas coaliciones</span>
+												<span class="header-tag"><%= t('organizations.names.both') %></span>
 											</div>
 										</div>
 									<% end %>
@@ -245,7 +245,7 @@
 												<div class="pseudo-button valign-wrapper">
 													<i class="material-icons tiny right-min-margin paletton-grey paletton-grey-text z-depth-1">brightness_1</i>
 												</div>
-												<span class="header-tag">Sin coalición</span>
+												<span class="header-tag"><%= t('organizations.names.none') %></span>
 											</div>
 										</div>
 									<% end %>
@@ -276,8 +276,8 @@
 										<table id="org-table" class="highlight">
 											<thead>
 												<tr class="center-align">
-													<th class="center-align" style="width:80%">NOMBRE</th>
-													<th class="center-align" style="width:20%">TIPO</th>
+													<th class="center-align" style="width:80%"><%= t('organizations.table.name') %></th>
+													<th class="center-align" style="width:20%"><%= t('organizations.table.type') %></th>
 												</tr>
 											</thead>
 											<tbody>
@@ -302,7 +302,7 @@
 																	</span>
 																</div>		
 															</td>
-															<td><%= @alliedCartels[n].league %></td>
+															<td><%= league_label(@alliedCartels[n].league) %></td>
 														</tr>
 													<% end %>
 												<% end %>
@@ -327,13 +327,13 @@
 																</span>
 															</div>		
 														</td>
-														<td><%= @alliedCartels[n].league %></td>
+														<td><%= league_label(@alliedCartels[n].league) %></td>
 													</tr>
 												<% end %>
 												<% if @checkedStates.length == 1 %>
 													<% unless @undefined.empty? %>
 														<tr>
-															<td>*Información de presencia por municipio todavía no disponible para <%= @single_state.name %>.</td>
+															<td><%= t('organizations.no_municipal_data_short', state: @single_state.name) %></td>
 														</tr>
 													<% end %>
 												<% end %>
@@ -379,7 +379,7 @@
 	<div id="empty-query-modal" class="modal">
 		<div class="modal-content">
 			<%= image_tag "optimized_logo.jpg", :class => "modal-logo"%>
-			<p class="p14 slim">La búsqueda no generó ningún resultado.</p>
+			<p class="p14 slim"><%= t('organizations.no_results') %></p>
 		</div>
 		<div class="modal-footer">
 			<a href="#!" class="modal-close waves-effect waves-green btn-flat"><i class="material-icons small">close</i></a>
@@ -405,9 +405,9 @@
 		<div>
 		</div class="row">
 			<div class="col s12">
-				<h6>Presencia reportada de organizaciones criminales</h6>
+				<h6><%= t('organizations.modal.presence_title') %></h6>
 				<br>
-				<p>Se refiere a la presencia territorial reportada de grupos con una identidad y estructura establecidas, que participen en una o varias de las siguientes actividades:</p>
+				<p><%= t('organizations.modal.presence_intro') %></p>
 				<ul>
 					<% @allActivities.each do |activity| %>
 						<% unless activity[:name] == "General" %>
@@ -438,13 +438,13 @@
 		<div>
 		</div class="row">
 			<div class="col s12">
-				<h6>Coaliciones</h6>
+				<h6><%= t('organizations.modal.coalitions_title') %></h6>
 				<br>
-				<p>Las organizaciones criminales identificadas por Lantia Intelligence se clasificaron en dos grandes coaliciones, correspondientes a los dos cárteles con presencia territorial nacional que actualmente existen en México: el <% if session[:membership] > 2 %><a class="paletton-red-text" href="/organizations/show/<%= @sinaloa_id %>">Cártel de Sinaloa</a> y el <a class="paletton-red-text" href="/organizations/show/<%= @cjng_id %>">Cártel Jalisco Nueva Generación</a><% else %>Cártel de Sinaloa y el Cártel Jalisco Nueva Generación<% end %>. Dentro de cada coalición se incluyen a todas las mafias y bandas que tienen una relación de alianza o subordinación, directa o indirecta, con el cártel correspondiente.</p>
+				<p><%= t('organizations.modal.coalition_p1_before') %> <% if session[:membership] > 2 %><a class="paletton-red-text" href="/organizations/show/<%= @sinaloa_id %>"><%= t('organizations.names.sinaloa') %></a> <%= t('organizations.modal.coalition_p1_and') %> <a class="paletton-red-text" href="/organizations/show/<%= @cjng_id %>"><%= t('organizations.names.jalisco') %></a><% else %><%= t('organizations.names.sinaloa') %> <%= t('organizations.modal.coalition_p1_and') %> <%= t('organizations.names.jalisco') %><% end %><%= t('organizations.modal.coalition_p1_after') %></p>
 				<br>
-				<p>Las organizaciones que no forman parte de ninguna de las dos coaliciones se identifican como "Sin coalición".</p>
+				<p><%= t('organizations.modal.coalition_p2') %></p>
 				<br>
-				<p>Por último, en los mapas se señalan en rojo los estados o municipios en los que hay presencia tanto de alguna organización de la coalición del Cártel de Sinaloa, como de alguna organización de la coalición del Cártel Jalisco Nueva Generación.</p>
+				<p><%= t('organizations.modal.coalition_p3') %></p>
 			</div>
 		</div>
 		<div class="modal-footer">

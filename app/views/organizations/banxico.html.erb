@@ -7,21 +7,21 @@
           </div>
           <%= image_tag "banxico_logo.jpeg", :class => "circle" %>
           <a href="#name"><span class="white-text name">John Doe</span></a>
-          <a href="#email"><span class="white-text email">Banco de México</span></a>
+          <a href="#email"><span class="white-text email"><%= t('organizations.banxico.institution') %></span></a>
         </div></li>
-        <li><a><i class="material-icons small">view_list</i><p class="flow-text grey-text text-darken-1">Base de datos</p></a></li>
-        <li><a class="waves-effect waves-teal teal-text text-darken-2" href="#!">Incidentes nacionales</a></li>
-        <li><a class="waves-effect waves-teal teal-text text-darken-2" href="#!">Sistema financiero internacional</a></li>
+        <li><a><i class="material-icons small">view_list</i><p class="flow-text grey-text text-darken-1"><%= t('organizations.banxico.database') %></p></a></li>
+        <li><a class="waves-effect waves-teal teal-text text-darken-2" href="#!"><%= t('organizations.banxico.national_incidents') %></a></li>
+        <li><a class="waves-effect waves-teal teal-text text-darken-2" href="#!"><%= t('organizations.banxico.international_finance') %></a></li>
         <li><div class="divider"></div></li>
-        <li><a><i class="material-icons small">assignment</i><p class="flow-text grey-text text-darken-1">Reportes</p></a></li>
-        <li><a class="waves-effect waves-teal teal-text text-darken-2" href="#!">Compendios de viaje</a></li>
-        <li><a class="waves-effect waves-teal teal-text text-darken-2" href="#!">Panorama trimestral</a></li>
-        <li><a class="waves-effect waves-teal teal-text text-darken-2" href="#!">Tendencias de la seguridad</a></li>
+        <li><a><i class="material-icons small">assignment</i><p class="flow-text grey-text text-darken-1"><%= t('organizations.banxico.reports') %></p></a></li>
+        <li><a class="waves-effect waves-teal teal-text text-darken-2" href="#!"><%= t('organizations.banxico.travel') %></a></li>
+        <li><a class="waves-effect waves-teal teal-text text-darken-2" href="#!"><%= t('organizations.banxico.quarterly') %></a></li>
+        <li><a class="waves-effect waves-teal teal-text text-darken-2" href="#!"><%= t('organizations.banxico.security_trends') %></a></li>
       </ul>
       <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons medium teal-text text-darken-2 class">menu</i></a>
     </div>
     <div class="col s10 center">
-      <h5>Base de datos <br> Incidentes Nacionales</h5>
+      <h5><%= t('organizations.banxico.heading_1') %> <br> <%= t('organizations.banxico.heading_2') %></h5>
     </div>
   </div>
   <div class="row">
@@ -33,21 +33,21 @@
             <i class="material-icons prefix">place</i>
           </div>
           <div class="col s9">
-            <p class="flow-text">Por lugar</p>
+            <p class="flow-text"><%= t('organizations.query_form.by_place') %></p>
           </div>
         </div>
         <div class="row">
           <div>
             <div class="input-field col s11 short-row">
               <select id="operation-state-selector" class="admins-select browser-default" name="query[state_id]">
-                <option value="" selected>Todas</option>
+                <option value="" selected><%= t('shared.filters.all_feminine') %></option>
                 <% @states.each do |state|%>
                   <option value="<%= state.id %>"><%= state.name%></option>
                 <% end %>
               </select>
             </div>
             <div class="col s11 label-row">
-              <label class="grey-text text-darken-4" for="operation-state-selector">ENTIDAD FEDERATIVA</label>
+              <label class="grey-text text-darken-4" for="operation-state-selector"><%= t('organizations.query_form.state_label') %></label>
             </div>
           </div>
         </div>
@@ -58,7 +58,7 @@
               </select>
             </div>
             <div class="col s11 label-row">
-              <label class="grey-text text-darken-4" for="operation-county-selector">MUNICIPIO/ALCALDÍA</label>
+              <label class="grey-text text-darken-4" for="operation-county-selector"><%= t('organizations.query_form.municipality_label') %></label>
             </div>
           </div>
         </div>
@@ -69,7 +69,7 @@
               </select>
             </div>
             <div class="col s11 label-row">
-              <label class="grey-text text-darken-4" for="operation-town-selector">LOCALIDAD</label>
+              <label class="grey-text text-darken-4" for="operation-town-selector"><%= t('organizations.query_form.locality') %></label>
             </div>
           </div>
         </div>
@@ -80,7 +80,7 @@
             <i class="material-icons prefix">insert_invitation</i>
           </div>
           <div class="col s10">
-            <p class="flow-text">Por fecha</p>
+            <p class="flow-text"><%= t('organizations.query_form.by_date') %></p>
           </div>
         </div>
         <div class="row short-row">
@@ -88,7 +88,7 @@
             <p>
               <label>
                 <input name="group1" type="radio" checked />
-                <span>Día exacto</span>
+                <span><%= t('organizations.query_form.exact_day') %></span>
               </label>
             </p>
             <input type="text" class="datepicker">
@@ -96,7 +96,7 @@
             <p>
               <label>
                 <input name="group1" type="radio" />
-                <span>Rango de fechas</span>
+                <span><%= t('organizations.query_form.date_range') %></span>
               </label>
             </p>
           </div>
@@ -108,7 +108,7 @@
             <i class="material-icons prefix">pie_chart</i>
           </div>
           <div class="col s10">
-            <p class="flow-text">Por variable</p>
+            <p class="flow-text"><%= t('organizations.query_form.by_variable') %></p>
           </div>
         </div>
       </div>

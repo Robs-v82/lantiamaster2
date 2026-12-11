@@ -119,25 +119,25 @@
 <div class="manual-container">
   <div class="docs-layout">
     <div class="docs-nav">
-      <a href="<%= @back_path %>"><i class="material-icons" style="vertical-align: middle;">arrow_back</i> RESULTADOS</a>
+      <a href="<%= @back_path %>"><i class="material-icons" style="vertical-align: middle;">arrow_back</i> <%= t('hit_text.back') %></a>
     </div>
 
     <div>
       <div class="manual-header">
-        <h1 class="manual-title">TEXTO ORIGINAL</h1>
+        <h1 class="manual-title"><%= t('hit_text.title') %></h1>
       </div>
 
       <table class="hit-info-table">
         <tr>
-          <th>Miembro:</th>
+          <th><%= t('hit_text.member') %></th>
           <td><%= [@member.firstname, @member.lastname1, @member.lastname2].reject(&:blank?).join(" ") %></td>
         </tr>
         <tr>
-          <th>Fecha:</th>
-          <td><%= @hit.date.present? ? @hit.date.strftime("%d/%m/%Y") : "Sin especificar" %></td>
+          <th><%= t('hit_text.date') %></th>
+          <td><%= @hit.date.present? ? @hit.date.strftime("%d/%m/%Y") : t('members_outcome.labels.unspecified') %></td>
         </tr>
         <tr>
-          <th>Ubicación:</th>
+          <th><%= t('hit_text.location') %></th>
           <td>
             <% county = @hit.town.county %>
             <% unless county.name == "Sin definir" %>
@@ -147,12 +147,12 @@
           </td>
         </tr>
         <tr>
-          <th>Enlace original:</th>
+          <th><%= t('hit_text.original_link') %></th>
           <td>
             <% if @hit.link.present? %>
               <a href="<%= @hit.link %>" target="_blank" rel="noopener"><%= @hit.link %></a>
             <% else %>
-              Sin enlace
+              <%= t('hit_text.no_link') %>
             <% end %>
           </td>
         </tr>

@@ -119,7 +119,7 @@
             <tbody>
               <tr>
                 <td colspan="2" style="font-weight: bold; padding-bottom: 15px; color: #EF4E50">
-                  PARÁMETROS DE CONSULTA
+                  <%= t('members_outcome.params_title') %>
                 </td>
               </tr>
               <tr>
@@ -130,51 +130,51 @@
                   </td>
               </tr>
               <tr>
-                <th>Fecha y hora:</th>
+                <th><%= t('members_outcome.datetime') %></th>
                 <td><%= @myQuery.created_at.in_time_zone("America/Mexico_City").strftime("%d/%m/%Y %H:%M") %></td>
               </tr>
               <% if @myQuery.firstname.present? || @myQuery.lastname1.present? || @myQuery.lastname2.present? %>
                 <tr>
-                  <th>Nombre(s):</th>
+                  <th><%= t('members_outcome.first_names') %></th>
                   <td><%= @myQuery.firstname %></td>
                 </tr>
                 <tr>
-                  <th>Apellido Paterno:</th>
+                  <th><%= t('members_outcome.summary_paternal') %></th>
                   <td><%= @myQuery.lastname1 %></td>
                 </tr>
                 <tr>
-                  <th>Apellido Materno:</th>
+                  <th><%= t('members_outcome.summary_maternal') %></th>
                   <td><%= @myQuery.lastname2 %></td>
                 </tr>
               <% else %>
                 <tr>
-                  <th>Nombre consultado:</th>
-                  <td><%= @myQuery.query_label.presence || "Sin especificar" %></td>
+                  <th><%= t('members_outcome.queried_name') %></th>
+                  <td><%= @myQuery.query_label.presence || t('members_outcome.labels.unspecified') %></td>
                 </tr>
               <% end %>
 
       <tr>
-        <th>Registros analizados:</th>
+        <th><%= t('members_outcome.analyzed_records') %></th>
         <td><%= number_with_delimiter(@myQuery.search) %></td>
       </tr>
       <tr>
-      <th>Última actualización:</th>
+      <th><%= t('members_outcome.last_update') %></th>
         <td>
-          <%= @last_updated_at ? @last_updated_at.in_time_zone("America/Mexico_City").strftime("%d/%m/%Y %H:%M") : "No disponible" %>
+          <%= @last_updated_at ? @last_updated_at.in_time_zone("America/Mexico_City").strftime("%d/%m/%Y %H:%M") : t('members_outcome.no_date') %>
         </td>
       </tr>
 
       <% name_mode = @myQuery.firstname.blank? && @myQuery.lastname1.blank? && @myQuery.lastname2.blank? %>
       <% unless name_mode || @myQuery.homo_score.blank? %>
         <tr>
-          <th>Probabilidad de homónimos:</th>
+          <th><%= t('members_outcome.homonym_probability') %></th>
           <td>
             <% homonimo_label =
               case @myQuery.homo_score
-              when 0...2 then "Baja"
-              when 2...5 then "Media"
-              when 5..10 then "Alta"
-              else "Muy alta"
+              when 0...2 then t('members_outcome.homonym.low')
+              when 2...5 then t('members_outcome.homonym.medium')
+              when 5..10 then t('members_outcome.homonym.high')
+              else t('members_outcome.homonym.very_high')
               end
             %>
             <%= homonimo_label %>
@@ -185,31 +185,31 @@
           <td colspan="2" style="padding-top: 10px;">
             <% estimacion =
               case @myQuery.homo_score
-              when 0...2 then "sólo 1"
-              when 2...3 then "más de 2"
-              when 3...4 then "más de 3"
-              when 4...5 then "más de 4"
-              when 5...6 then "más de 5"
-              when 6...7 then "más de 6"
-              when 7...8 then "más de 7"
-              when 8...9 then "más de 8"
-              when 9...10 then "más de 9"
-              when 10...20 then "más de 10"
-              when 20...30 then "más de 20"
-              when 30...40 then "más de 30"
-              when 40...50 then "más de 40"
-              when 50...60 then "más de 50"
-              when 60...70 then "más de 60"
-              when 70...80 then "más de 70"
-              when 80...90 then "más de 80"
-              when 90...100 then "más de 90"
-              when 100...200 then "más de 100"
-              when 200...500 then "más de 200"
-              when 500...1000 then "más de 500"
-              else "más de 1000"
+              when 0...2 then t('members_outcome.estimate.only_one')
+              when 2...3 then t('members_outcome.estimate.more_than', n: 2)
+              when 3...4 then t('members_outcome.estimate.more_than', n: 3)
+              when 4...5 then t('members_outcome.estimate.more_than', n: 4)
+              when 5...6 then t('members_outcome.estimate.more_than', n: 5)
+              when 6...7 then t('members_outcome.estimate.more_than', n: 6)
+              when 7...8 then t('members_outcome.estimate.more_than', n: 7)
+              when 8...9 then t('members_outcome.estimate.more_than', n: 8)
+              when 9...10 then t('members_outcome.estimate.more_than', n: 9)
+              when 10...20 then t('members_outcome.estimate.more_than', n: 10)
+              when 20...30 then t('members_outcome.estimate.more_than', n: 20)
+              when 30...40 then t('members_outcome.estimate.more_than', n: 30)
+              when 40...50 then t('members_outcome.estimate.more_than', n: 40)
+              when 50...60 then t('members_outcome.estimate.more_than', n: 50)
+              when 60...70 then t('members_outcome.estimate.more_than', n: 60)
+              when 70...80 then t('members_outcome.estimate.more_than', n: 70)
+              when 80...90 then t('members_outcome.estimate.more_than', n: 80)
+              when 90...100 then t('members_outcome.estimate.more_than', n: 90)
+              when 100...200 then t('members_outcome.estimate.more_than', n: 100)
+              when 200...500 then t('members_outcome.estimate.more_than', n: 200)
+              when 500...1000 then t('members_outcome.estimate.more_than', n: 500)
+              else t('members_outcome.estimate.more_than', n: 1000)
               end
             %>
-            Se estima que hay <%= estimacion %> mexicano(s) adulto(s) con el nombre y apellidos consultados o alguna de sus variantes.
+            <%= t('members_outcome.estimate.sentence', estimate: estimacion) %>
           </td>
         </tr>
       <% end %>
@@ -222,7 +222,7 @@
 <div class="col s12 m10 l8">
   <div style="margin-bottom: 10px;">
     <a class="modal-trigger btn-flat" href="#aviso-legal-modal" style="color: #EF4E50; font-size: 17px; font-weight: bold; text-transform: none; padding-left: 28px;">
-      AVISO LEGAL
+      <%= t('members_outcome.legal_notice') %>
     </a>
   </div>
     <div id="outcome-card" class="card z-depth-1" style="background-color: white; margin-bottom: 30px; height:100%">
@@ -232,20 +232,20 @@
         <tbody>
           <tr style="border-bottom: none;">
             <td colspan="2" style="font-weight: bold; padding-bottom: 15px; color: #EF4E50;">
-              RESULTADOS
+              <%= t('members_outcome.results_title') %>
             </td>
           </tr>
 
     <% if @myQuery.outcome.blank? %>
       <tr style="border-bottom: none;">
         <td colspan="2" style="font-weight: bold">
-          No identificamos registros de personas señaladas o personas expuestas que coincidan con los parámetros de consulta.
+          <%= t('members_outcome.no_records') %>
         </td>
       </tr>
     <% else %>
       <tr style="border-bottom: none;">
         <td colspan="2" style="font-weight: bold">
-          Se identificó<%= @myQuery.outcome.size > 1 ? 'n' : '' %> <%= @myQuery.outcome.size %> registro<%= @myQuery.outcome.size > 1 ? 's' : '' %> que coincide con los parámetros de consulta, según se detalla a continuación.
+          <%= t('members_outcome.identified', count: @myQuery.outcome.size) %>
         </td>
       </tr>
       <% registros = @keyMembers.first(10) %>
@@ -255,18 +255,18 @@
         <%
           persona_tipo = (member.involved == false) ? "Persona expuesta" : "Persona señalada"
           definiciones_tipo = {
-            "Persona señalada" => "Persona respecto de la cual existen menciones documentadas de colaboración, pertenencia o liderazgo que la vinculan directa o indirectamente con actividades las ilícitas de una organización criminal. El señalamiento puede derivar tanto de investigaciones formales como de testimonios o fuentes plausibles.",
-            "Persona expuesta" => "Persona para la cual NO tenemos registrado un señalamiento directo de participación en actividades del crimen organizado, pero cuya posición, relaciones, actividades profesionales o entorno la colocan en un nivel relevante de riesgo reputacional o de integridad."
+            "Persona señalada" => t('members_outcome.definitions.flagged'),
+            "Persona expuesta" => t('members_outcome.definitions.exposed')
           }
 
           definiciones_role = {
-            "Líder" => "Persona identificada como figura de dirección, mando o toma de decisiones estratégicas dentro de una organización criminal. Ejerce control operativo, financiero o territorial, coordina estructuras subordinadas y participa en la definición de actividades ilícitas. Puede ser reconocida por autoridades, medios o investigaciones como cabecilla, dirigente o responsable principal de la estructura delictiva.",
-            "Miembro" => "Persona señalada como integrante operativo de una organización criminal, sin que necesariamente ejerza funciones de liderazgo. Puede desempeñar roles logísticos, financieros, de seguridad, reclutamiento, transporte, enlace o ejecución.",
-            "Socio" => "Persona que, bajo una actividad empresarial o profesional aparentemente lícita, mantiene vínculos documentados con una organización criminal o sus integrantes. Puede fungir como facilitador financiero, prestanombres, proveedor estratégico o intermediario comercial. La categoría implica señalamiento de colaboración funcional desde estructuras formales o privadas que sirven como cobertura o soporte indirecto.",
-            "Autoridad vinculada" => "Servidor público respecto del cual existen señalamientos de colaboración, protección, encubrimiento o beneficio indebido en favor de una organización criminal. Implica un señalamiento explícito de connivencia o participación, no únicamente un riesgo derivado del cargo.",
-            "Servicios lícitos" => "Persona que desarrolla actividades profesionales o comerciales legítimas, pero cuya operación la coloca en contacto recurrente con personas señaladas. La exposición surge de la interacción contractual o funcional (servicios legales, financieros, inmobiliarios, logísticos, etc.). No existe imputación de colaboración, pero sí un riesgo reputacional o de integridad derivado del vínculo operativo.",
-            "Familiar/allegado" => "Persona con relación de parentesco o de cercanía significativa con individuos señalados. La exposición deriva del vínculo afectivo, patrimonial o de convivencia, no de una actividad ilícita atribuida. La categoría reconoce el riesgo potencial de influencia, presión o utilización indirecta, sin que exista un señalamiento público de participación en actividades delictivas.",
-            "Autoridad expuesta" => "Servidor público cuya relación jeráquica con una autoridad vinculada, o bien cuya jurisdicción territorial o función institucional, lo coloca en interacción probable con organizaciones criminales. No existe señalamiento de colaboración; la exposición se deriva del riesgo del entorno, no de conducta atribuida."
+            "Líder" => t('members_outcome.definitions.leader'),
+            "Miembro" => t('members_outcome.definitions.member'),
+            "Socio" => t('members_outcome.definitions.partner'),
+            "Autoridad vinculada" => t('members_outcome.definitions.authority_linked'),
+            "Servicios lícitos" => t('members_outcome.definitions.lawful_services'),
+            "Familiar/allegado" => t('members_outcome.definitions.relative'),
+            "Autoridad expuesta" => t('members_outcome.definitions.authority_exposed')
           }
         %>
 
@@ -278,9 +278,9 @@
         <tr class="white-text" style="background-color: #33333C;">
           <td colspan="2" style="padding-top: 15px;" class="center-align">
             <% if registros.size == 1 %>
-              REGISTRO ÚNICO
+              <%= t('members_outcome.record_single') %>
             <% else %>
-              <%= ["PRIMER", "SEGUNDO", "TERCER"][index] %> REGISTRO
+              <%= [t('members_outcome.ordinals.first'), t('members_outcome.ordinals.second'), t('members_outcome.ordinals.third')][index] %> <%= t('members_outcome.record') %>
             <% end %>
           </td>
         </tr>
@@ -302,26 +302,26 @@
         <%# Aquí termina el if-false.  %>
 
         <tr style="border-top: 2px solid #33333C;">
-          <th style="font-weight: bold; padding-top: 10px;">Nombre(s):</th>
+          <th style="font-weight: bold; padding-top: 10px;"><%= t('members_outcome.first_names') %></th>
           <td><%= member.firstname %></td>
         </tr>
         <tr>
-          <th style="font-weight: bold;">Apellido paterno:</th>
+          <th style="font-weight: bold;"><%= t('members_outcome.member_paternal') %></th>
           <td><%= member.lastname1 %></td>
         </tr>
         <tr>
-          <th style="font-weight: bold;">Apellido materno:</th>
+          <th style="font-weight: bold;"><%= t('members_outcome.member_maternal') %></th>
           <td><%= member.lastname2 %></td>
         </tr>
         <% if member.alias.present? && member.alias.any? %>
           <tr>
-            <th style="font-weight: bold;">Alias:</th>
+            <th style="font-weight: bold;"><%= t('members_outcome.alias') %></th>
             <td><%= member.alias.join(", ") %></td>
           </tr>
         <% end %>
         <% if member.birth_text.present? %>
           <tr>
-            <th style="font-weight: bold;">Fecha de nacimiento:</th>
+            <th style="font-weight: bold;"><%= t('members_outcome.birth_date') %></th>
             <td>
               <% if member.birthday? %>
                 <%= member.birth_text %>
@@ -332,25 +332,25 @@
           </tr>
         <% end %>
         <tr>
-          <th style="font-weight: bold;">Género:</th>
+          <th style="font-weight: bold;"><%= t('members_outcome.gender') %></th>
           <td style="font-weight: 300;">
-            <%= member.genero_texto %>
+            <%= outcome_label(member.genero_texto) %>
           </td>
         </tr>
 
         <% if member.ofac_designation? || member.ofac_ent_num.present? %>
           <tr style="border-top: 2px solid #33333C;">
-            <th style="font-weight: bold;">Designación OFAC:</th>
+            <th style="font-weight: bold;"><%= t('members_outcome.ofac_designation') %></th>
             <td>
               <% if member.ofac_designation? %>
-                <span class="marked-text">Persona incluida en listado OFAC.</span>
+                <span class="marked-text"><%= t('members_outcome.ofac_listed') %></span>
               <% else %>
-                Registro relacionado con OFAC.
+                <%= t('members_outcome.ofac_related') %>
               <% end %>
 
               <% if member.ofac_ent_num.present? %>
                 <br>
-                <span style="font-weight: 500;">Folio OFAC:</span>
+                <span style="font-weight: 500;"><%= t('members_outcome.ofac_folio') %></span>
                 <%= member.ofac_ent_num %>
               <% end %>
             </td>
@@ -359,7 +359,7 @@
         
         <% if member.fake_identities.any? %>
           <tr>
-            <th style="font-weight: bold;">Identidades falsas/alternativas:</th>
+            <th style="font-weight: bold;"><%= t('members_outcome.fake_identities') %></th>
               <td>
                 <ul style="margin: 0; list-style-type: none; padding-left: 0; font-weight: 300;">
                   <% member.fake_identities.each do |ide|  %>
@@ -377,31 +377,31 @@
                 <% member.titles.each do |title| %>
                   <li style="border: none; margin: 0; padding: 0;">
                     <div class="collapsible-header" style="background-color: transparent; border: none; padding: 15px 5px !important; margin: 0; font-weight: bold; color: #ef4e50;">
-                      Cédula profesional  <i class="material-icons toggle-icon" style="margin-right: 10px;">add</i>
+                      <%= t('members_outcome.professional_license') %>  <i class="material-icons toggle-icon" style="margin-right: 10px;">add</i>
                     </div>
                     <div class="collapsible-body" style="padding: 0; margin: 0;">
                       <table style="margin: 0; border: none; width: 100%; table-layout: fixed;">
                         <colgroup><col style="width: 35%;"><col style="width: 65%;"></colgroup>
                         <tbody>
                           <tr>
-                            <th style="font-weight: bold;">Número:</th>
+                            <th style="font-weight: bold;"><%= t('members_outcome.number') %></th>
                             <td><%= title.legacy_id %></td>
                           </tr>
                           <tr>
-                            <th style="font-weight: bold;">Tipo:</th>
+                            <th style="font-weight: bold;"><%= t('members_outcome.type') %></th>
                             <td><%= title.type %></td>
                           </tr>
                           <tr>
-                            <th style="font-weight: bold;">Profesión:</th>
+                            <th style="font-weight: bold;"><%= t('members_outcome.profession') %></th>
                             <td><%= title.profesion.titleize %></td>
                           </tr>
                           <tr>
-                            <th style="font-weight: bold;">Institución:</th>
+                            <th style="font-weight: bold;"><%= t('members_outcome.institution') %></th>
                             <td><%= title.organization.name %></td>
                           </tr>
                           <tr>
-                            <th style="font-weight: bold;">Año de expedición:</th>
-                            <td><%= title.year&.name || "Sin especificar" %></td>
+                            <th style="font-weight: bold;"><%= t('members_outcome.issue_year') %></th>
+                            <td><%= title.year&.name || t('members_outcome.labels.unspecified') %></td>
                           </tr>
                         </tbody>
                       </table>
@@ -431,31 +431,31 @@
                         </tr>
                         <tr>
                         <tr>
-                          <th style="font-weight: bold;">Nacionalidad:</th>
+                          <th style="font-weight: bold;"><%= t('members_outcome.nationality') %></th>
                           <td style="font-weight: 300;"><%= Curp.formato(member.curp.nacionalidad) %></td>
                         </tr>
                         <tr>
-                          <th style="font-weight: bold;">Entidad de nacimiento:</th>
+                          <th style="font-weight: bold;"><%= t('members_outcome.birth_state') %></th>
                           <td style="font-weight: 300;"><%= Curp.formato(member.curp.entidad_nacimiento) %></td>
                         </tr>
                         <tr>
-                          <th style="font-weight: bold;">Documento probatorio:</th>
+                          <th style="font-weight: bold;"><%= t('members_outcome.proof_document') %></th>
                           <td style="font-weight: 300;"><%= Curp.formato(member.curp.documento_probatorio) %></td>
                         </tr>
                         <tr>
-                          <th style="font-weight: bold;">Año de registro:</th>
+                          <th style="font-weight: bold;"><%= t('members_outcome.registry_year') %></th>
                           <td style="font-weight: 300;"><%= member.curp.anio_registro %></td>
                         </tr>
                         <tr>
-                          <th style="font-weight: bold;">Número de acta:</th>
+                          <th style="font-weight: bold;"><%= t('members_outcome.act_number') %></th>
                           <td style="font-weight: 300;"><%= member.curp.numero_acta %></td>
                         </tr>
                         <tr>
-                          <th style="font-weight: bold;">Entidad de registro:</th>
+                          <th style="font-weight: bold;"><%= t('members_outcome.registry_state') %></th>
                           <td style="font-weight: 300;"><%= Curp.formato(member.curp.entidad_registro) %></td>
                         </tr>
                         <tr>
-                          <th style="font-weight: bold;">Municipio de registro:</th>
+                          <th style="font-weight: bold;"><%= t('members_outcome.registry_municipality') %></th>
                           <td style="font-weight: 300;"><%= Curp.formato(member.curp.municipio_registro) %></td>
                         </tr>
                       </tbody>
@@ -471,25 +471,25 @@
           <th style="font-weight: bold;">
               <a href="#member-def-modal"
                  class="modal-trigger member-def-trigger paletton-red-text"
-                 data-title="<%= persona_tipo %>"
+                 data-title="<%= outcome_label(persona_tipo) %>"
                  data-body="<%= definiciones_tipo[persona_tipo] %>"
                  style="margin-right: 10px;">
                 <i class="material-icons" style="vertical-align: middle;">info</i>
               </a>
-            Clasificación:
+            <%= t('members_outcome.classification') %>
           </th>
           <td>
             <span style="display: inline-block; margin-right: 20px;">
               <i class="material-icons" style="vertical-align: middle;">
                 <%= member.involved == false ? 'check_box_outline_blank' : 'check_box' %>
               </i>
-              <span style="vertical-align: middle;">Persona señalada</span>
+              <span style="vertical-align: middle;"><%= t('members_outcome.labels.flagged') %></span>
             </span>
             <span style="display: inline-block;">
               <i class="material-icons" style="vertical-align: middle;">
                 <%= member.involved == false ? 'check_box' : 'check_box_outline_blank' %>
               </i>
-              <span style="vertical-align: middle;">Persona expuesta</span>
+              <span style="vertical-align: middle;"><%= t('members_outcome.labels.exposed') %></span>
             </span>
           </td>
         </tr>
@@ -514,7 +514,7 @@
         %>
         
         <% role_name = member.role&.name.to_s.strip %>
-        <% fmt_role = ->(s) { v = s.to_s.strip; v.blank? ? nil : (v.casecmp("Regidor").zero? ? "Regidor/funcionario municipal" : v) } %>
+        <% fmt_role = ->(s) { v = s.to_s.strip; v.blank? ? nil : (v.casecmp("Regidor").zero? ? t('members_outcome.labels.municipal_official') : v) } %>
         <% org       = member.organization %>
         <% county    = org&.county %>
         <% state     = county&.state %>
@@ -525,19 +525,19 @@
               <% if cr.present? && definiciones_role[cr].present? %>
                 <a href="#member-def-modal"
                    class="modal-trigger member-def-trigger paletton-red-text"
-                   data-title="<%= cr %>"
+                   data-title="<%= outcome_label(cr) %>"
                    data-body="<%= definiciones_role[cr] %>"
                    style="margin-right: 10px;">
                   <i class="material-icons" style="vertical-align: middle;">info</i>
                 </a>
               <% end %>
-              <span>Rol o vínculo con el crimen organizado:</span>
+              <span><%= t('members_outcome.role_in_crime') %></span>
             </th>
             <td>
               <% cr = member.criminal_role.to_s.strip.presence %>
 
               <%# Base: solo criminal_role %>
-              <%= cr || "Sin definir" %>
+              <%= cr ? outcome_label(cr) : t('members_outcome.labels.undefined') %>
 
               <%# Caso especial: Servicios lícitos %>
               <% if cr == "Servicios lícitos" %>
@@ -560,12 +560,12 @@
               <%# Caso especial: Autoridad expuesta (solo Regidor sin appointments) %>
               <% if cr == "Autoridad expuesta" && member.appointments.empty? && member.role&.name.to_s.strip == "Regidor" %>
                 <br>
-                Regidor/funcionario municipal
+                <%= t('members_outcome.labels.municipal_official') %>
                 <% if member.organization_id.present? && member.criminal_link_id.present? && member.organization_id != member.criminal_link_id %>
                   <% muni = member.organization&.county&.name.to_s.strip %>
                   <% st   = member.organization&.county&.state&.shortname.to_s.strip %>
                   <% if muni.present? && st.present? %>
-                    en <%= muni %>, <%= st %>
+                    <%= t('members_outcome.in_place', place: "#{muni}, #{st}") %>
                   <% end %>
                 <% end %>
               <% end %>
@@ -588,8 +588,8 @@
 
         <% else %>
           <tr style="border-top: 2px solid #33333C;">
-            <th style="font-weight: bold;">Organización:</th>
-            <td><%= cartel&.name || "Sin definir" %></td>
+            <th style="font-weight: bold;"><%= t('members_outcome.org_label') %></th>
+            <td><%= cartel&.name || t('members_outcome.labels.undefined') %></td>
           </tr>
           <tr>
           <% cartel_designado = nil %>
@@ -601,28 +601,28 @@
           <% elsif (ancestro_designado = designated_ancestor_for(cartel)).present? %>
             <% cartel_designado = ancestro_designado %>
             <% cartel_fuente = cartel_designado.name %>
-            <% cartel_fuente_tipo = "subordinada a" %>
+            <% cartel_fuente_tipo = t('members_outcome.relation.subordinate_to') %>
           <% elsif cartel&.allies.present? %>
             <% aliadas_designadas = Organization.where(id: cartel.allies).select(&:designation) %>
             <% if aliadas_designadas.any? %>
               <% cartel_designado = aliadas_designadas.first %>
               <% cartel_fuente = cartel_designado.name %>
-              <% cartel_fuente_tipo = "aliada a" %>
+              <% cartel_fuente_tipo = t('members_outcome.relation.allied_to') %>
             <% end %>
           <% end %>
 
             <tr>
-              <th style="font-weight: bold;">Designación del Departamento de Estado:</th>
+              <th style="font-weight: bold;"><%= t('members_outcome.state_designation') %></th>
                 <td>
               <% if cartel_designado.present? && cartel_fuente.nil? %>
-                <span class="marked-text">Cártel designado como terrorista.</span><br>
+                <span class="marked-text"><%= t('members_outcome.designated_terrorist') %></span><br>
                 <%= cartel_designado.designation_date.strftime("%d/%m/%Y") %>
               <% elsif cartel_designado.present? && cartel_fuente_tipo.present? %>
-                Organización <%= cartel_fuente_tipo %> <%= cartel_fuente %><br>
-                <span class="marked-text">Cártel designado como terrorista.</span><br>
+                <%= t('members_outcome.linked_org', type: cartel_fuente_tipo, name: cartel_fuente) %><br>
+                <span class="marked-text"><%= t('members_outcome.designated_terrorist') %></span><br>
                 <span style="padding: 2px 4px !important;"><%= cartel_designado.designation_date.strftime("%d/%m/%Y") %></span> 
               <% else %>
-                Organización sin vínculos de alianza o subordinación a cárteles designados como terroristas.
+                <%= t('members_outcome.not_linked_designated') %>
               <% end %>
             </td>
           </tr>
@@ -631,28 +631,28 @@
               <% if cr.present? && definiciones_role[cr].present? %>
                 <a href="#member-def-modal"
                    class="modal-trigger member-def-trigger paletton-red-text"
-                   data-title="<%= cr %>"
+                   data-title="<%= outcome_label(cr) %>"
                    data-body="<%= definiciones_role[cr] %>"
                    style="margin-right: 10px;">
                   <i class="material-icons" style="vertical-align: middle;">info</i>
                 </a>
               <% end %>
-              <span>Rol o vínculo con la organización:</span>
+              <span><%= t('members_outcome.role_in_org') %></span>
             </th>
             <td>
               <% cr = member.criminal_role.to_s.strip.presence %>
-              <%= cr || "Sin definir" %>
+              <%= cr ? outcome_label(cr) : t('members_outcome.labels.undefined') %>
 
               <%# Caso especial (involved=true): Autoridad vinculada + Regidor sin appointments %>
               <% if cr == "Autoridad vinculada" && member.appointments.empty? && member.role&.name.to_s.strip == "Regidor" %>
 
                 <br>
-                Regidor/funcionario municipal
+                <%= t('members_outcome.labels.municipal_official') %>
                 <% if member.organization_id.present? && member.criminal_link_id.present? && member.organization_id != member.criminal_link_id %>
                   <% muni = member.organization&.county&.name.to_s.strip %>
                   <% st   = member.organization&.county&.state&.shortname.to_s.strip %>
                   <% if muni.present? && st.present? %>
-                    en <%= muni %>, <%= st %>
+                    <%= t('members_outcome.in_place', place: "#{muni}, #{st}") %>
                   <% end %>
                 <% end %>
               <% end %>
@@ -692,7 +692,7 @@
         <tr>
           <% if relaciones.any? %>
               <th>
-                <span style="font-weight: bold;">Probables vínculos de <%= member.firstname %>:</span>  
+                <span style="font-weight: bold;"><%= t('members_outcome.probable_links', name: member.firstname) %></span>  
               </th>
               <td>
                 <ul style="font-weight: 100;">
@@ -717,13 +717,13 @@
                         otro&.organization&.name.to_s.strip
                       end
                     %>
-                    <% otro_org_name = "organización criminal por definir." if otro_org_name == "Por definir" %>
+                    <% otro_org_name = t('members_outcome.criminal_org_tbd') if otro_org_name == "Por definir" %>
                     <% parts = [] %>
                     <% parts << otro_group if otro_group.present? %>
                     <% parts << otro_org_name if otro_org_name.present? %>
 
                     <li>
-                      -<%= rel_label.to_s.strip %> de
+                      -<%= rel_label.to_s.strip %> <%= t('members_outcome.of') %>
                       <%= [otro&.firstname, otro&.lastname1, otro&.lastname2].map { |x| x.to_s.strip }.reject(&:blank?).join(" ") %>,
                       <%= parts.join(", ") %>
                     </li>
@@ -733,8 +733,8 @@
               </td>
           <% else %>
           <tr style="border-top: 2px solid #33333C;">
-            <th style="font-weight: bold;">Organización:</th>
-            <td><%= cartel&.name || "Sin definir" %></td>
+            <th style="font-weight: bold;"><%= t('members_outcome.org_label') %></th>
+            <td><%= cartel&.name || t('members_outcome.labels.undefined') %></td>
           </tr>
           <tr>
           <% cartel_designado = nil %>
@@ -746,13 +746,13 @@
           <% elsif (ancestro_designado = designated_ancestor_for(cartel)).present? %>
             <% cartel_designado = ancestro_designado %>
             <% cartel_fuente = cartel_designado.name %>
-            <% cartel_fuente_tipo = "subordinada a" %>
+            <% cartel_fuente_tipo = t('members_outcome.relation.subordinate_to') %>
           <% elsif cartel&.allies.present? %>
             <% aliadas_designadas = Organization.where(id: cartel.allies).select(&:designation) %>
             <% if aliadas_designadas.any? %>
               <% cartel_designado = aliadas_designadas.first %>
               <% cartel_fuente = cartel_designado.name %>
-              <% cartel_fuente_tipo = "aliada a" %>
+              <% cartel_fuente_tipo = t('members_outcome.relation.allied_to') %>
             <% end %>
           <% end %>
           <% end %>
@@ -760,17 +760,17 @@
 
           <% if !relaciones.any? && cartel&.name.present? && cartel.name != "Por definir" %>
             <tr>
-              <th style="font-weight: bold;">Designación del Departamento de Estado:</th>
+              <th style="font-weight: bold;"><%= t('members_outcome.state_designation') %></th>
               <td>
                 <% if cartel_designado.present? && cartel_fuente.nil? %>
-                  <span class="marked-text">Cártel designado como terrorista.</span><br>
+                  <span class="marked-text"><%= t('members_outcome.designated_terrorist') %></span><br>
                   <%= cartel_designado.designation_date.strftime("%d/%m/%Y") %>
                 <% elsif cartel_designado.present? && cartel_fuente_tipo.present? %>
-                  Organización <%= cartel_fuente_tipo %> <%= cartel_fuente %><br>
-                  <span class="marked-text">Cártel designado como terrorista.</span><br>
+                  <%= t('members_outcome.linked_org', type: cartel_fuente_tipo, name: cartel_fuente) %><br>
+                  <span class="marked-text"><%= t('members_outcome.designated_terrorist') %></span><br>
                   <span style="padding: 2px 4px !important;"><%= cartel_designado.designation_date.strftime("%d/%m/%Y") %></span>
                 <% else %>
-                  Organización sin vínculos de alianza o subordinación a cárteles designados como terroristas.
+                  <%= t('members_outcome.not_linked_designated') %>
                 <% end %>
               </td>
             </tr>
@@ -806,13 +806,13 @@
                 elsif (ancestro_designado = designated_ancestor_for(relacion_cartel)).present?
                   relacion_cartel_designado = ancestro_designado
                   relacion_fuente = relacion_cartel_designado.name
-                  relacion_fuente_tipo = "subordinada a"
+                  relacion_fuente_tipo = t('members_outcome.relation.subordinate_to')
                 elsif relacion_cartel&.allies.present?
                 aliadas_designadas = Organization.where(id: relacion_cartel.allies).select(&:designation)
                 if aliadas_designadas.any?
                   relacion_cartel_designado = aliadas_designadas.first
                   relacion_fuente = relacion_cartel_designado.name
-                  relacion_fuente_tipo = "aliada a"
+                  relacion_fuente_tipo = t('members_outcome.relation.allied_to')
                 end
               else
                 relacion_cartel_designado = nil
@@ -824,17 +824,17 @@
 
           <% if relaciones.any? && relacion_unica_nombre.present? %>
             <tr>
-              <th style="font-weight: bold;">Designación del Departamento de Estado:</th>
+              <th style="font-weight: bold;"><%= t('members_outcome.state_designation') %></th>
               <td>
                 <% if relacion_cartel_designado.present? && relacion_fuente.nil? %>
-                  <span class="marked-text">Cártel designado como terrorista.</span><br>
+                  <span class="marked-text"><%= t('members_outcome.designated_terrorist') %></span><br>
                   <%= relacion_cartel_designado.designation_date.strftime("%d/%m/%Y") %>
                 <% elsif relacion_cartel_designado.present? && relacion_fuente_tipo.present? %>
                   Organización <%= relacion_fuente_tipo %> <%= relacion_fuente %><br>
-                  <span class="marked-text">Cártel designado como terrorista.</span><br>
+                  <span class="marked-text"><%= t('members_outcome.designated_terrorist') %></span><br>
                   <span style="padding: 2px 4px !important;"><%= relacion_cartel_designado.designation_date.strftime("%d/%m/%Y") %></span>
                 <% else %>
-                  Organización sin vínculos de alianza o subordinación a cárteles designados como terroristas.
+                  <%= t('members_outcome.not_linked_designated') %>
                 <% end %>
               </td>
             </tr>
@@ -872,14 +872,14 @@
         <% appts_dedup = dedup_appointments_for_view(appts) %>
         <% if appts_dedup.any? %>
           <tr style="border-top: 2px solid #33333C;">
-            <th style="font-weight: bold;">Nombramientos / Cargos:</th>
+            <th style="font-weight: bold;"><%= t('members_outcome.appointments') %></th>
             <td>
               <ul style="margin: 0; list-style-type: none; padding-left: 0; font-weight: 300;">
                 <% appts_dedup
                      .sort_by { |(_a, s, e)| [s || Date.new(1,1,1), e || Date.new(9999,12,31)] }
                      .each do |appt, s, e| %>
                   <li style="margin-bottom: 6px;">
-                    <%= fmt_role.call(appt.role&.name) || "Cargo" %><% if appt.organization.present? %>, <%= appt.organization.name %><% end %>
+                    <%= fmt_role.call(appt.role&.name) || t('members_outcome.labels.position') %><% if appt.organization.present? %>, <%= appt.organization.name %><% end %>
                     <% if s.present? || e.present? %>
                       <br>
                       <%= appt_span_label(s, e) %>
@@ -895,7 +895,7 @@
             <td colspan="2" style="padding: 0;">
             <div style="display: flex; align-items: stretch;">
             <div style="width: 50%; padding: 15px 5px; vertical-align: top; font-weight: bold;">
-              <div class="grayText hits-title">Actividad/menciones</div>
+              <div class="grayText hits-title"><%= t('members_outcome.activity_mentions') %></div>
               <ul style="margin: 0; list-style-type: none; padding-left: 0; font-weight: 300;">
                 
                 <% # --- Hits en dos bloques: primero member, luego relaciones (solo si expuesta + tiene relaciones) --- %>
@@ -927,7 +927,7 @@
                 %>
 
                   <% if related_hits.any? %>
-                    <li class="mentions-subtitle">Directas</li>
+                    <li class="mentions-subtitle"><%= t('members_outcome.direct') %></li>
                   <% end %>
 
                   <% base_hits.each do |hit| %>
@@ -947,7 +947,7 @@
                           <%= image_tag "pdf_icon.png", style: "width: 20px; height: 20px; vertical-align: middle;" %>
                         </a>
                       <% elsif hit_text_matches_member?(hit, hit_owner[hit.id]) %>
-                        <a href="<%= hit_text_path(hit_id: hit.id, member_id: hit_owner[hit.id].id) %>" title="Ver texto del hit" style="text-decoration: none; color: inherit;">
+                        <a href="<%= hit_text_path(hit_id: hit.id, member_id: hit_owner[hit.id].id) %>" title="<%= t('members_outcome.view_hit_text') %>" style="text-decoration: none; color: inherit;">
                           <i class="material-icons" style="font-size: 20px; vertical-align: middle;">text_snippet</i>
                         </a>
                       <% end %>
@@ -971,7 +971,7 @@
                     <li class="hits-separator" style="margin: 10px 0 8px 0;">
                       <span style="display:block; border-top: 1px solid #e0e0e0;"></span>
                     </li>
-                    <li class="mentions-subtitle mentions-subtitle--spaced">De personas vinculadas</li>
+                    <li class="mentions-subtitle mentions-subtitle--spaced"><%= t('members_outcome.related_people') %></li>
 
                     <% related_hits.each do |hit| %>
                     <!-- aquí va EXACTAMENTE el mismo <li> que ya tienes para imprimir un hit -->
@@ -991,7 +991,7 @@
                           <%= image_tag "pdf_icon.png", style: "width: 20px; height: 20px; vertical-align: middle;" %>
                         </a>
                       <% elsif hit_text_matches_member?(hit, hit_owner[hit.id]) %>
-                        <a href="<%= hit_text_path(hit_id: hit.id, member_id: hit_owner[hit.id].id) %>" title="Ver texto del hit" style="text-decoration: none; color: inherit;">
+                        <a href="<%= hit_text_path(hit_id: hit.id, member_id: hit_owner[hit.id].id) %>" title="<%= t('members_outcome.view_hit_text') %>" style="text-decoration: none; color: inherit;">
                           <i class="material-icons" style="font-size: 20px; vertical-align: middle;">text_snippet</i>
                         </a>
                       <% end %>
@@ -1024,90 +1024,90 @@
           
               <div id="aviso-legal-modal" class="modal" style="max-height: 65%; max-width: 80%; padding: 22px;">
                 <div class="modal-content" style="overflow-y: auto; font-size: 14px; line-height: 1.7; color: #333;">
-                  <p class="center-align"><strong>AVISO LEGAL</strong></p>
+                  <p class="center-align"><strong><%= t('members_outcome.legal_notice') %></strong></p>
 
 
-      <p><strong>I. Fundamentación Jurídica</strong></p>
+      <p><strong><%= t('members_outcome.legal.s1_title') %></strong></p>
       <p>
-        Lantia Intelligence informa que toda la información contenida, presentada o utilizada en esta herramienta —así como en los productos derivados de ella— proviene de fuentes de acceso público, en conformidad con lo dispuesto por las leyes mexicanas en materia de protección de datos y acceso a la información. De manera particular, este tratamiento se ampara en los siguientes preceptos:
+        <%= t('members_outcome.legal.s1_p1') %>
       </p>
       <li>
-        Artículo 10, fracción IV de la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP), que establece que no será necesario el consentimiento del titular para el tratamiento de sus datos personales cuando los mismos se encuentren en fuentes de acceso público.
+        <%= t('members_outcome.legal.s1_li1') %>
       </li>
       <li>
-        Artículo 113 de la Ley General de Transparencia y Acceso a la Información Pública (LGTAIP), que dispone que cualquier persona podrá acceder y utilizar la información pública sin necesidad de acreditar interés alguno ni justificar su utilización.
+        <%= t('members_outcome.legal.s1_li2') %>
       </li>
       <li>
-        Asimismo, la fracción X del artículo 3 de la LFPDPPP define como fuentes de acceso público los directorios, registros y bases de datos disponibles abiertamente a cualquier persona, así como medios de comunicación impresos o electrónicos, sitios web oficiales y redes sociales, entre otros.
+        <%= t('members_outcome.legal.s1_li3') %>
       </li>
       <p>
-        Con base en esta normativa, el tratamiento, procesamiento, análisis y presentación de la información recabada por Lantia Intelligence no requiere consentimiento previo de los titulares, ya que se limita al uso de información disponible libremente al público general.       
+        <%= t('members_outcome.legal.s1_p2') %>
       </p>
       <br>
-      <p><strong>II. Naturaleza de la Información y Carácter de los Resultados</strong></p>
+      <p><strong><%= t('members_outcome.legal.s2_title') %></strong></p>
       <p>
-        Los contenidos generados por esta herramienta tienen un carácter exclusivamente informativo y referencial. Los resultados que se presentan corresponden a una evaluación de tipo reputacional, construida mediante metodologías analíticas desarrolladas por Lantia Intelligence, con base en la recolección, procesamiento y análisis de información proveniente de fuentes públicas.
+        <%= t('members_outcome.legal.s2_p1') %>
 
-        Dicha evaluación no implica, ni puede interpretarse bajo ninguna circunstancia, como una aseveración sobre la legalidad, responsabilidad penal, civil, administrativa o de cualquier otro tipo de las personas físicas o morales mencionadas. Tampoco representa una conclusión definitiva sobre su conducta, honorabilidad, confiabilidad o desempeño.
+        <%= t('members_outcome.legal.s2_p2') %>
 
-        En ningún momento estos resultados deben considerarse como evidencia legal, ni como sustento para emitir juicios jurídicos o administrativos. Cualquier interpretación que así lo sugiera contraviene el propósito y el alcance de esta herramienta.
+        <%= t('members_outcome.legal.s2_p3') %>
       </p>
       <br>
-      <p><strong>III. Finalidad de Uso</strong></p>
+      <p><strong><%= t('members_outcome.legal.s3_title') %></strong></p>
       <p>
-        La información que aquí se ofrece tiene como propósito apoyar procesos internos de análisis, evaluación de riesgos, toma de decisiones o planeación estratégica por parte de los usuarios autorizados. Queda a discreción exclusiva del usuario el uso específico que desee dar a los datos y resultados generados por la herramienta. Lantia Intelligence no asume responsabilidad alguna por las decisiones, interpretaciones, acciones u omisiones que los usuarios puedan derivar del uso de la información aquí contenida, ni por las consecuencias directas o indirectas de su aplicación en contextos específicos.
+        <%= t('members_outcome.legal.s3_p1') %>
       </p>
       <br>
-      <p><strong>IV. Restricción de Divulgación</strong></p>
+      <p><strong><%= t('members_outcome.legal.s4_title') %></strong></p>
       <p>
-        Los contenidos generados por esta herramienta son de uso exclusivo para el usuario autorizado, y están destinados únicamente a procesos internos de evaluación y análisis. Está expresamente prohibida la reproducción, publicación, distribución, cesión, transferencia o divulgación a terceros de la información obtenida mediante esta plataforma o de cualquiera de sus componentes, salvo que medie autorización expresa y por escrito de Lantia Intelligence. Esta restricción incluye cualquier forma de comunicación, ya sea impresa, digital, verbal, audiovisual o a través de medios electrónicos, redes sociales o plataformas públicas o privadas. La divulgación no autorizada de la información contenida en este sistema puede constituir una violación a los términos de uso, así como a normativas legales aplicables en materia de propiedad intelectual, confidencialidad o protección de datos.
+        <%= t('members_outcome.legal.s4_p1') %>
       </p>
       <br>
-      <p><strong>V. Metodología y Limitaciones</strong></p>
+      <p><strong><%= t('members_outcome.legal.s5_title') %></strong></p>
       <p>
-        Lantia Intelligence emplea procesos metodológicos estandarizados para la recopilación, validación, análisis y presentación de información. Dichos procesos han sido diseñados para garantizar la mayor calidad, consistencia y confiabilidad posibles, dentro de los parámetros razonables de un entorno de análisis de fuentes abiertas.
+        <%= t('members_outcome.legal.s5_p1') %>
 
-        No obstante, se reconoce que el trabajo con grandes volúmenes de información pública está sujeto a posibles errores u omisiones, tanto en las fuentes originales como en las etapas de procesamiento y análisis llevadas a cabo por Lantia Intelligence.
+        <%= t('members_outcome.legal.s5_p2') %>
 
-        Entre las posibles limitaciones se encuentran:
+        <%= t('members_outcome.legal.s5_intro') %>
 
-        A) Información inexacta, desactualizada o incompleta en los registros públicos o medios consultados.
+        <%= t('members_outcome.legal.s5_a') %>
 
-        B) Homonimias o errores en la identificación de nombres, cargos o relaciones.
+        <%= t('members_outcome.legal.s5_b') %>
 
-        C) Sesgos editoriales o limitaciones técnicas en las plataformas de origen.
+        <%= t('members_outcome.legal.s5_c') %>
 
-        D) Fallos humanos en la recolección, validación o registro de los datos.
+        <%= t('members_outcome.legal.s5_d') %>
 
-        Lantia Intelligence realiza esfuerzos sistemáticos para detectar, corregir y minimizar este tipo de contingencias, pero no garantiza la absoluta precisión, exhaustividad o vigencia de toda la información presentada.
+        <%= t('members_outcome.legal.s5_p3') %>
       </p>
       <br>
-      <p><strong>VI. Principio de Presunción de Inocencia</strong></p>
+      <p><strong><%= t('members_outcome.legal.s6_title') %></strong></p>
       <p>
-        Lantia Intelligence reconoce y respeta el principio de presunción de inocencia, conforme a lo establecido en la Constitución Política de los Estados Unidos Mexicanos (artículo 20, apartado B, fracción I), así como en instrumentos internacionales de derechos humanos.
+        <%= t('members_outcome.legal.s6_p1') %>
 
-        Por ello, toda mención de personas físicas presuntamente involucradas en hechos delictivos o controversias legales debe entenderse sin perjuicio de su derecho a la defensa, al debido proceso y a que no se les considere culpables mientras no exista una resolución firme en su contra emitida por autoridad competente.
+        <%= t('members_outcome.legal.s6_p2') %>
 
-        Ningún resultado emitido por esta herramienta debe interpretarse como una condena, acusación formal o señalamiento legal, sino únicamente como un registro de hechos públicos que podrían tener implicaciones en términos de imagen, percepción pública o evaluación de riesgos.
+        <%= t('members_outcome.legal.s6_p3') %>
       </p>
       <br>
-      <p><strong>VII. Aceptación del Usuario</strong></p>
+      <p><strong><%= t('members_outcome.legal.s7_title') %></strong></p>
       <p>
-        El uso de esta herramienta implica la aceptación expresa por parte del usuario de los términos aquí descritos. Al acceder a los contenidos, consultar resultados o utilizar la información generada, el usuario declara que comprende el alcance, limitaciones, carácter no vinculante y uso restringido de los datos presentados.
+        <%= t('members_outcome.legal.s7_p1') %>
 
-        Asimismo, el usuario se compromete a:
+        <%= t('members_outcome.legal.s7_intro') %>
 
-        A) No divulgar los contenidos fuera del ámbito autorizado.
+        <%= t('members_outcome.legal.s7_a') %>
 
-        B) No utilizar la información como base para emitir afirmaciones públicas sobre personas u organizaciones.
+        <%= t('members_outcome.legal.s7_b') %>
 
-        C) Emplear los datos exclusivamente para propósitos internos y conforme a los principios de confidencialidad y ética profesional.
+        <%= t('members_outcome.legal.s7_c') %>
 
-        Cualquier uso indebido de la información podrá dar lugar a sanciones contractuales o responsabilidades legales conforme a lo dispuesto por las leyes aplicables.          
+        <%= t('members_outcome.legal.s7_p2') %>
       </p>
       </div>
       <div class="modal-footer">
-        <a href="#!" class="modal-close btn-flat" style="color: #EF4E50;">Cerrar</a>
+        <a href="#!" class="modal-close btn-flat" style="color: #EF4E50;"><%= t('members_outcome.close') %></a>
       </div>
     </div>
 
@@ -1117,7 +1117,7 @@
         <p id="member-def-modal-body" style="margin-bottom: 0;"></p>
       </div>
       <div class="modal-footer">
-        <a href="#!" class="modal-close btn-flat" style="color: #EF4E50;">Cerrar</a>
+        <a href="#!" class="modal-close btn-flat" style="color: #EF4E50;"><%= t('members_outcome.close') %></a>
       </div>
     </div>
 
@@ -1151,7 +1151,7 @@
             series: [{
               data: data,
               joinBy: 'full_code',
-              name: 'Actividad',
+              name: '<%= t('members_outcome.activity_series') %>',
               borderColor: '#fff',
               nullColor: '#cfd8dc',
               dataLabels: { enabled: false }
@@ -1196,7 +1196,7 @@
             series: [{
               data: data,
               joinBy: 'code',
-              name: 'Actividad',
+              name: '<%= t('members_outcome.activity_series') %>',
               borderColor: '#fff',
               nullColor: '#cfd8dc',
               dataLabels: { enabled: false }

@@ -2,14 +2,14 @@
   <div class="col s11 offset-s1">
     <div id="operation-state-shell" class="input-field short-row">
       <select id="operation-state-selector" class="admins-select browser-default" name="query[state_id]">
-        <option value="" selected>Todas</option>
+        <option value="" selected><%= t('shared.filters.all_feminine') %></option>
         <% @states.each do |state|%>
           <option value="<%= state.id %>"><%= state.name%></option>
         <% end %>
       </select>
     </div>
     <div class="label-row">
-      <label class="white-text" for="operation-state-selector">ESTADO</label>
+      <label class="white-text" for="operation-state-selector"><%= t('organizations.location.state') %></label>
     </div>
   </div>
   <div class="col s11 offset-s1">
@@ -18,7 +18,7 @@
       </select>
     </div>
     <div class="label-row">
-      <label class="white-text" for="operation-county-selector">MUNICIPIO</label>
+      <label class="white-text" for="operation-county-selector"><%= t('organizations.location.municipality') %></label>
     </div>
   </div>
 </div>

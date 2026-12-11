@@ -482,7 +482,7 @@
             name: '<%= place[:shortname] %>',
             lat: <%= place[:latitude] %>,
             lon: <%= place[:longitude] %>,
-            value: '<%= place[:victimLevel] %>',
+            value: '<%= j frontpage_level_label(place[:victimLevel]) %>',
             <% if place[:victimLevel] == "1 a 10" %>
               color: '#ffeb3b',
             <% elsif place[:victimLevel] == "11 a 20" %>
@@ -601,15 +601,15 @@
       <div class="tall-field dark-nav">
         <%= render "shared/lantialogo" %>
         <ul id="nav-mobile" class="right">
-          <li><a class="big-font navtitle" href="#hero">INICIO</a></li>
-          <li><a class="big-font navtitle" href="#us-section">NOSOTROS</a></li>
+          <li><a class="big-font navtitle" href="#hero"><%= t('org_frontpage.nav_home') %></a></li>
+          <li><a class="big-font navtitle" href="#us-section"><%= t('org_frontpage.nav_about') %></a></li>
           <%# <li><a class="big-font" href="collapsible.html">PRENSA</a></li> %>
-          <li><a class="big-font navtitle" href="#data-section">DATOS</a></li>
-          <li><a class="big-font navtitle" href="#service-section">SERVICIOS</a></li>
+          <li><a class="big-font navtitle" href="#data-section"><%= t('org_frontpage.nav_data') %></a></li>
+          <li><a class="big-font navtitle" href="#service-section"><%= t('org_frontpage.nav_services') %></a></li>
           <% if session[:user_id] %>
-            <li><a class="big-font login-button reset-values" href="/">PLATAFORMA DE DATOS</a></li>
+            <li><a class="big-font login-button reset-values" href="/"><%= t('org_frontpage.nav_platform') %></a></li>
           <% else %>
-            <li><a class="big-font login-button reset-values" href="/password">INICIA SESIÓN</a></li>
+            <li><a class="big-font login-button reset-values" href="/password"><%= t('org_frontpage.nav_login') %></a></li>
           <% end %>
         </ul>
       </div>
@@ -621,9 +621,9 @@
         <%= render "shared/lantialogo" %>
         <ul id="nav-mobile" class="right">
           <% if session[:user_id] %>
-            <li><a class="big-font login-button" href="/">PLATAFORMA DE DATOS</a></li>
+            <li><a class="big-font login-button" href="/"><%= t('org_frontpage.nav_platform') %></a></li>
           <% else %>
-            <li><a class="big-font login-button" href="/password">INICIA SESIÓN</a></li>
+            <li><a class="big-font login-button" href="/password"><%= t('org_frontpage.nav_login') %></a></li>
           <% end %>
         </ul>
       </div>
@@ -633,10 +633,10 @@
         <div class="container">
           <div class="col l7 m12 s12 offset-l5 front-opacity">
             <p></p>
-            <a href="https://youtu.be/sb1UB1-jqnA"><img id="front-promo" src="/assets/homevideo.jpg" alt="Video"></a>
-            <h5 >BIENVENIDO A</h5>
+            <a href="https://youtu.be/sb1UB1-jqnA"><img id="front-promo" src="/assets/homevideo.jpg" alt="<%= t('org_frontpage.video_alt') %>"></a>
+            <h5 ><%= t('org_frontpage.welcome') %></h5>
             <h3 class="h5-no-margin">LANTIA INTELLIGENCE</h3>
-            <p>Plataforma de datos y análisis sobre seguridad, crimen organizado y conflictividad social. La solución para mitigar riesgos e informar la toma de decisiones.</p>
+            <p><%= t('org_frontpage.intro') %></p>
           </div>
         </div>
       </div>
@@ -644,19 +644,19 @@
     </main> 
     <div id="us-section" class="front-section">
       <div class="row center-row">
-        <h4 class="white-text">NOSOTROS</h4>
+        <h4 class="white-text"><%= t('org_frontpage.nav_about') %></h4>
       </div>  
       <div class="row">
         <div class="col s8 m6 offset-s2 offset-m3">
-          <p class="white-text">Lantia Intelligence es una plataforma digital de datos sobre violencia, crimen organizado y conflictividad social en México. Desarrollada por el equipo de Lantia Consultores, que tiene más de diez años de experiencia en el análisis y recopilación de datos en México, Lantia Intelligence ofrece un repertorio amplio de información precisa, actualizada y útil para el desarrollo e implementación de políticas y estrategias de seguridad.</p>
+          <p class="white-text"><%= t('org_frontpage.about_body') %></p>
         </div>
       </div>
       <div id="us-image" class="row">
         <div class="col l5 m7 s12 white">
           <div class="card z-depth-0">
             <div class="card-content">
-              <span class="card-title">EN AÑOS RECIENTES EL CRIMEN ORGANIZADO HA CREADO DESAFÍOS SIN PRECEDENTES PARA LA CIUDADANÍA, LAS EMPRESAS Y LAS AUTORIDADES EN VARIAS REGIONES DEL PAÍS.</span>
-              <span>En ausencia de una estrategia eficaz y oportuna para hacer frente a estos desafíos, las crisis de inseguridad y violencia han deteriorado la calidad de vida de la población y han tenido un impacto negativo sobre las inversiones y la actividad económica. Estas crisis han dado lugar a escenarios de ingobernabilidad en los lugares en los que ha coincidido con conflictos políticos y sociales más amplios.<br><br>Lantia Intelligence busca contribuir a entender y aliviar la crisis de seguridad en México con la recopilación minuciosa de datos, análisis rigurosos con metodologías novedosas y probadas, y el diseño de políticas y estrategias efectivas para clientes en los sectores público y privado.<br><br>Lantia Intelligence se especializa en el diseño de soluciones innovadoras en los ámbitos de la inseguridad, la violencia y los riesgos sociales —particularmente aquéllos derivados de la presencia de organizaciones criminales y conflictos sociales. Nuestros productos combinan la investigación a profundidad, técnicas de análisis cualitativo y cuantitativo, y la adaptación de las mejores prácticas locales e internacionales.<br><br>Somos pioneros en el desarrollo de bases de datos sobre actividades del crimen organizado, violencia, conflictividad social y riesgos de seguridad en México.</span>
+              <span class="card-title"><%= t('org_frontpage.about_title') %></span>
+              <span><%= t('org_frontpage.about_p1') %><br><br><%= t('org_frontpage.about_p2') %><br><br><%= t('org_frontpage.about_p3') %><br><br><%= t('org_frontpage.about_p4') %></span>
             </div>
           </div>
         </div>
@@ -664,13 +664,13 @@
     </div>
     <div id="data-section" class="front-section">
       <div class="row center-row">
-        <h4 class="white-text">DATOS</h4>
+        <h4 class="white-text"><%= t('org_frontpage.nav_data') %></h4>
       </div>
       <div class="row">
         <div class="col s12 m6">
           <div class="card">
             <div class="card-content">
-              <h6>VÍCTIMAS LETALES DEL CRIMEN ORGANIZADO</h6>
+              <h6><%= t('org_frontpage.victims_title') %></h6>
             </div>
             <div class="card-image">
               <div class="b-container" style="height:400px;">
@@ -684,7 +684,7 @@
         <div class="col s12 m6">
           <div class="card">
             <div class="card-content">
-              <h6>VÍCTIMAS LETALES DEL CRIMEN ORGANIZADO</h6>
+              <h6><%= t('org_frontpage.victims_title') %></h6>
             </div>
             <div class="card-image">
               <div class="b-container" style="height:400px;">
@@ -698,7 +698,7 @@
         <div class="col s12 m6">
           <div class="card">
             <div class="card-content">
-              <h6>VÍCTIMAS LETALES DEL CRIMEN ORGANIZADO</h6>
+              <h6><%= t('org_frontpage.victims_title') %></h6>
             </div>
             <div class="card-image">
               <div class="b-container" style="height:400px;">
@@ -712,7 +712,7 @@
         <div class="col s12 m6">
           <div class="card">
             <div class="card-content">
-              <h6>VÍCTIMAS LETALES DEL CRIMEN ORGANIZADO</h6>
+              <h6><%= t('org_frontpage.victims_title') %></h6>
             </div>
             <div class="card-image">
               <div class="b-container" style="height:400px;">
@@ -727,31 +727,31 @@
     </div> 
     <div id="service-section" class="front-section">
         <div class="row center-row">
-          <h4 class="white-text">SERVICIOS</h4>
+          <h4 class="white-text"><%= t('org_frontpage.nav_services') %></h4>
         </div>
         <div class="row">
           <div class="center-section s6 m4 l3">
                 <div class="card white">
                   <div class="card-content grey-text text-darken-3">
-                      <span class="card-title">SUSCRIPCIÓN INSTITUCIONAL</span>
-                    <p>Licencias que se adaptan a las necesidades de empresas e instituciones académicas.</p>
+                      <span class="card-title"><%= t('org_frontpage.subscription_title') %></span>
+                    <p><%= t('org_frontpage.subscription_desc') %></p>
                   </div>
                   <div class="card-action">
-                    <h6>ACTUALIZACIONES EN TU CORREO</h6>
-                    <p><i class="small material-icons red-text text-darken-1">chevron_right</i>Briefing Semanal</p>
-                    <p><i class="small  material-icons red-text text-darken-1">chevron_right</i>Reporte de Violencia del Crimen Organizado</p>
-                    <p><i class="small material-icons red-text text-darken-1">chevron_right</i>Reporte de Riesgo Social</p>
-                    <p><i class="small material-icons red-text text-darken-1">chevron_right</i>Prospectiva de Seguridad</p>
+                    <h6><%= t('org_frontpage.updates_title') %></h6>
+                    <p><i class="small material-icons red-text text-darken-1">chevron_right</i><%= t('org_frontpage.updates_briefing') %></p>
+                    <p><i class="small  material-icons red-text text-darken-1">chevron_right</i><%= t('org_frontpage.updates_violence') %></p>
+                    <p><i class="small material-icons red-text text-darken-1">chevron_right</i><%= t('org_frontpage.updates_social_risk') %></p>
+                    <p><i class="small material-icons red-text text-darken-1">chevron_right</i><%= t('org_frontpage.updates_outlook') %></p>
                 </div>
                   <div class="card-action">
-                    <h6>PLATAFORMA DE DATOS</h6>
-                    <p><i class="small material-icons red-text text-darken-1">chevron_right</i>Víctimas Letales del Crimen Organizado (mensual, estatal y municipal)</p>
-                    <p><i class="small  material-icons red-text text-darken-1">chevron_right</i>Organizaciones Criminales (presencia estatal y municipal, y fichas por organización)</p>
-                    <p><i class="small material-icons red-text text-darken-1">chevron_right</i>Índice de Riesgo por Crimen Organizado (estatal y 200 municipios con cobertura)</p>
-                    <p><i class="small material-icons red-text text-darken-1">chevron_right</i>Índice de Conflictividad (estatal)</p>
-                    <p><i class="small material-icons red-text text-darken-1">chevron_right</i>Arrestos Vinculados con Crimen Organizado</p>
-                    <p><i class="small material-icons red-text text-darken-1">chevron_right</i>Archivo Lantia</p>
-                    <p><i class="small material-icons red-text text-darken-1">chevron_right</i>Tabulados y herramientas de filtro, análisis y descarga de datos</p>
+                    <h6><%= t('org_frontpage.platform_title') %></h6>
+                    <p><i class="small material-icons red-text text-darken-1">chevron_right</i><%= t('org_frontpage.platform_victims') %></p>
+                    <p><i class="small  material-icons red-text text-darken-1">chevron_right</i><%= t('org_frontpage.platform_orgs') %></p>
+                    <p><i class="small material-icons red-text text-darken-1">chevron_right</i><%= t('org_frontpage.platform_risk') %></p>
+                    <p><i class="small material-icons red-text text-darken-1">chevron_right</i><%= t('org_frontpage.platform_conflict') %></p>
+                    <p><i class="small material-icons red-text text-darken-1">chevron_right</i><%= t('org_frontpage.platform_arrests') %></p>
+                    <p><i class="small material-icons red-text text-darken-1">chevron_right</i><%= t('org_frontpage.platform_archive') %></p>
+                    <p><i class="small material-icons red-text text-darken-1">chevron_right</i><%= t('org_frontpage.platform_tables') %></p>
                   </div>
                 </div>
            </div>

@@ -53,11 +53,11 @@
 </style>
 
 <div class="b-container">
-  <h5>Administración de organizaciones</h5>
+  <h5><%= t('organizations.admin.title') %></h5>
 
   <!-- NUEVA ORGANIZACIÓN -->
   <div class="admin-box" style="margin-bottom:16px;">
-    <h6 style="margin-top:0;">Nueva organización</h6>
+    <h6 style="margin-top:0;"><%= t('organizations.admin.new_title') %></h6>
 
     <form action="/organizations/admin_create" method="post">
       <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
@@ -65,7 +65,7 @@
       <div class="row" style="margin-bottom:0;">
         <div class="input-field col s6">
           <input name="organization[name]" type="text" required>
-          <label>Nombre</label>
+          <label><%= t('organizations.admin.name') %></label>
         </div>
 
         <div class="input-field col s3">
@@ -90,11 +90,11 @@
           </label>
         </div>
       </div>
-      <button class="btn waves-effect" type="submit">Crear</button>
+      <button class="btn waves-effect" type="submit"><%= t('organizations.admin.create') %></button>
     </form>
   </div>
 
-  <p class="grey-text">Ajusta el <code>search_level</code> (0–9) de cada organización.</p>
+  <p class="grey-text"><%= t('organizations.admin.hint_before') %> <code>search_level</code> <%= t('organizations.admin.hint_after') %></p>
 
   <!-- TABLA -->
   <div class="admin-box" style="padding:12px;">
@@ -102,7 +102,7 @@
       <thead>
         <tr>
           <th>ID</th>
-          <th>Organización</th>
+          <th><%= t('organizations.admin.organization') %></th>
           <th>subscription_started_at</th>
           <th>search_panel</th>
           <th>data_access</th>
@@ -124,8 +124,8 @@
                 <span style="color:#c62828; font-weight:800;">✗</span>
               <% end %>
             </td>
-            <td><%= org.search_panel ? "Sí" : "No" %></td>
-            <td><%= org.data_access.nil? ? "—" : (org.data_access ? "Sí" : "No") %></td>
+            <td><%= org.search_panel ? t('shared.yes') : t('shared.no') %></td>
+            <td><%= org.data_access.nil? ? "—" : (org.data_access ? t('shared.yes') : t('shared.no')) %></td>
 
 
             <td style="max-width:180px;">
@@ -144,7 +144,7 @@
             </td>
 
             <td>
-                <button class="btn waves-effect" type="submit">Guardar</button>
+                <button class="btn waves-effect" type="submit"><%= t('organizations.admin.save') %></button>
               </form>
             </td>
           </tr>

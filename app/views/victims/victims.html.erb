@@ -16,15 +16,15 @@
 								<div class="row">
 									<div cass="col s12">
 										<ul class="tabs paletton-red-tabs">
-											<li class="tab col s6"><a class="paletton-red-text" href="#victim_freq_params">ANÁLISIS</a></li>
-											<li class="tab col s6"><a class="paletton-red-text" href="#victim_freq_filters">FILTROS</a></li>
+											<li class="tab col s6"><a class="paletton-red-text" href="#victim_freq_params"><%= t('victims.tabs.analysis') %></a></li>
+											<li class="tab col s6"><a class="paletton-red-text" href="#victim_freq_filters"><%= t('victims.tabs.filters') %></a></li>
 										</ul>
 									</div>
 								</div>
 								<div class="row">
 									<div class="col s9">
 										<div class="tall-row valign-wrapper">
-											<a href="/victims/new_query" class="reset-values waves-effect waves-light btn-small paletton-grey z-depth-0 p11 bold preloader-trigger">Restablecer</a>
+											<a href="/victims/new_query" class="reset-values waves-effect waves-light btn-small paletton-grey z-depth-0 p11 bold preloader-trigger"><%= t('victims.reset') %></a>
 										</div>
 									</div>
 									<%= render "shared/sendmagicbutton" %>
@@ -33,7 +33,7 @@
 									<div class="row">
 										<div class="col s12">
 											<div class="query-header-box valign-wrapper white-text">
-												<i class="material-icons small">today</i><p5 class="query-header">Temporal</p5>
+												<i class="material-icons small">today</i><p5 class="query-header"><%= t('victims.sections.temporal') %></p5>
 											</div>
 											<div id="victim_freq_timeframe_selector">
 										    	<% @timeFrames.each do |query| %>
@@ -54,7 +54,7 @@
 									<div id="geo_query_box" class="row">
 										<div class="col s12">
 										    <div class="query-header-box valign-wrapper white-text">
-												<i class="material-icons small">map</i><p5 class="query-header">Geográfico</p5>
+												<i class="material-icons small">map</i><p5 class="query-header"><%= t('victims.sections.geographic') %></p5>
 											</div>
 											<div id="victim_freq_placeframe_selector">
 										    	<% @placeFrames.each do |query| %>
@@ -78,7 +78,7 @@
 									<div id="gender_query_box" class="row">
 										<div class="col s12">
 										    <div class="query-header-box valign-wrapper white-text">
-												<i class="material-icons small">wc</i><p5 class="query-header">Género</p5>
+												<i class="material-icons small">wc</i><p5 class="query-header"><%= t('victims.sections.gender') %></p5>
 											</div>
 											<div id="victim_freq_genderframe_selector">
 										    	<% @genderFrames.each do |query| %>
@@ -104,7 +104,7 @@
 												<li class="hide">
 													<div class="collapsible-header paletton-grey white-text">
 														<i class="material-icons tiny">today</i>
-														AÑOS
+														<%= t('victims.filter_headers.years') %>
 													</div>
 													<div id="year_filter_box" class="collapsible-body paletton-grey">
 														<div class="row">
@@ -137,7 +137,7 @@
 												>
 													<div class="collapsible-header paletton-grey white-text">
 														<i class="material-icons tiny">map</i>
-														ESTADOS
+														<%= t('victims.filter_headers.states') %>
 													</div>
 													<div id="state_filter_box" class="collapsible-body paletton-grey">
 														<div class="row">
@@ -174,7 +174,7 @@
 												>
 													<div class="collapsible-header paletton-grey white-text">
 														<i class="material-icons tiny">map</i>
-														Z. METRO.
+														<%= t('victims.filter_headers.metro_zones') %>
 													</div>
 													<div id="city_filter_box" class="collapsible-body paletton-grey">
 														<div class="row">
@@ -207,7 +207,7 @@
 												>
 													<div class="collapsible-header paletton-grey white-text">
 														<i class="material-icons tiny">map</i>
-														MUNICIPIOS
+														<%= t('victims.filter_headers.municipalities') %>
 													</div>	
 													<div id="county_filter_box" class="collapsible-body paletton-grey">
 														<div class="row">
@@ -240,7 +240,7 @@
 												>
 													<div class="collapsible-header paletton-grey white-text">
 														<i class="material-icons tiny">wc</i>
-														GÉNERO
+														<%= t('victims.filter_headers.gender') %>
 													</div>	
 													<div id="city_filter_box" class="collapsible-body paletton-grey">
 														<div class="row">
@@ -257,7 +257,7 @@
 																						checked
 																					<% end %>
 																				/>
-																				<span class="white-text"><%= option["caption"] %></span>
+																				<span class="white-text"><%= victim_label(option["caption"]) %></span>
 																			</label>
 																		</p>
 																	</div>
@@ -290,7 +290,7 @@
 						<a id="victims-info-modal-trigger" class="modal-trigger" href="#victims-info-modal"><i class="small material-icons paletton-red-text right-min-margin">info</i></a>
 					</div>
 					<div class="info-box inline-block">
-						<h6 class="h5-no-margin p20">Víctimas letales del crimen organizado</h6>
+						<h6 class="h5-no-margin p20"><%= t('victims.title') %></h6>
 						<%= render "shared/freqdates" %>
 					</div>
 				</div>
@@ -319,7 +319,7 @@
 							</table>
 							<% if @countyWise && session[:checkedCounties] == "states" %>
 								<div class="left-medium-margin top-min-margin">
-									<p class="p12">*Incluye los municipios en los que se registraron menos de cinco víctimas durante el periodo de cobertura.</p>
+									<p class="p12"><%= t('victims.notes.small_counties') %></p>
 								</div>
 							<% end %>
 						</div>
@@ -360,28 +360,28 @@
 													<% else %>
 														<% placeKey = place[:code] %>
 													<% end %>
-													<p>Incidentes</p>
+													<p><%= t('victims.incidents') %></p>
 													<div class="col l3 m6 s6">
 														<div class="two-liner-p valign-wrapper">
-															<p class="p12 center-align">Masacre</p>
+															<p class="p12 center-align"><%= t('victims.charts.massacre') %></p>
 														</div>
 														<div id="<%= placeKey %>-massacres-chart" class="center"></div>
 													</div>
 													<div class="col l3 m6 s6">
 														<div class="two-liner-p valign-wrapper">
-															<p class="p12 center-align">Enfrentamiento</p>
+															<p class="p12 center-align"><%= t('victims.charts.clash') %></p>
 														</div>
 														<div id="<%= placeKey %>-shootings_authorities-chart" class="center"></div>
 													</div>
 													<div class="col l3 m6 s6">
 														<div class="two-liner-p valign-wrapper">
-															<p class="p12 center-align">Fosa clandestina</p>
+															<p class="p12 center-align"><%= t('victims.charts.mass_grave') %></p>
 														</div>
 														<div id="<%= placeKey %>-mass_graves-chart" class="center"></div>
 													</div>
 													<div class="col l3 m6 s6">
 														<div class="two-liner-p valign-wrapper">
-															<p class="p12 center-align">Tipo de lugar*</p>
+															<p class="p12 center-align"><%= t('victims.charts.place_type') %></p>
 														</div>
 														<div id="<%= placeKey %>-victims-type-chart" class="center"></div>
 													</div>
@@ -412,13 +412,13 @@
 												<% end %>
 											</div>
 											<h6>
-												<%= place[:name]%>
+												<%= victim_label(place[:name]) %>
 											<br> 
 												<span class="slim"><%= number_with_delimiter(place[:place_total]) %> 
 													<% if place[:place_total] == 1 %>
-														víctima
+														<%= t('victims.victim_singular') %>
 													<% else %>
-														víctimas
+														<%= t('victims.victim_plural') %>
 													<% end %>
 												</span>
 											</h6>
@@ -432,19 +432,19 @@
 												<div id="<%= placeKey %>-victims-trend-chart"></div>
 												<div id="<%= placeKey%>-profile-tab">
 													<div class="col s5">
-														<p class="center-align">Género*</p>
+														<p class="center-align"><%= t('victims.charts.gender') %></p>
 														<div id="<%= placeKey %>-victims-gender-chart" class="center"></div>
 													</div>
 													<div class="col s7">
-														<p class="center-align">Edad*</p>
+														<p class="center-align"><%= t('victims.charts.age') %></p>
 														<div id="<%= placeKey %>-victims-age-chart" class="center"></div>
 													</div>
 													<div class="col s12">
-														<p class="center-align">Elementos de seguridad asesinados</p>
+														<p class="center-align"><%= t('victims.charts.security_forces') %></p>
 														<div id="<%= placeKey %>-victims-police-chart" class="center"></div>
 													</div>
 													<div class="col s12">
-														<p class="p11">* Las observaciones sin información no se consideran en estos porcentajes.</p>
+														<p class="p11"><%= t('victims.notes.no_data') %></p>
 													</div>
 												</div>
 											<% end %>
@@ -477,9 +477,9 @@
 		<div>
 		</div class="row">
 			<div class="col s12">
-				<h6>Víctimas letales del crimen organizado</h6>
+				<h6><%= t('victims.title') %></h6>
 				<br>
-				<p>Se refiere a todas las defunciones ocurridas en incidentes que, de acuerdo a la información reportada, presentan características que corresponden a las que son habituales en los enfrentamientos, agresiones y ejecuciones que involucran al crimen organizado (tales como el tipo de arma o vehículos utilizados, o el método para ultimar a la víctima).</p>
+				<p><%= t('victims.definition') %></p>
 				<br>
 			</div>
 		</div>
@@ -493,9 +493,9 @@
 	<div id="email-modal" class="modal">
 		<div class="modal-content">
 			<%= image_tag "optimized_logo.jpg", :class => "modal-logo"%>
-			<p class="p20 slim">Enviamos el archivo a <span class="cyan-text bold text-darken-2"><%= @user.mail %></span>. El procesamiento del correo puede tardar algunos minutos.</p>
+			<p class="p20 slim"><%= t('victims.email.sent_before') %> <span class="cyan-text bold text-darken-2"><%= @user.mail %></span><%= t('victims.email.sent_after') %></p>
 			<% if User.find(session[:user_id]).promo && User.find(session[:user_id]).downloads > 0 %>
-				<p class="p20 slim">Las descargas para membresías promocionales están limitadas. Para contratar una membresía institucional y descargar más datos escríbenos a <a href="mailto:contacto@lantiaintelligence.com"><span class="cyan-text bold text-darken-2">contacto@lantiaintelligence.com.</span></a></p>
+				<p class="p20 slim"><%= t('victims.email.promo_before') %> <a href="mailto:contacto@lantiaintelligence.com"><span class="cyan-text bold text-darken-2">contacto@lantiaintelligence.com.</span></a></p>
 			<% end %>
 		</div>
 		<div class="modal-footer">
