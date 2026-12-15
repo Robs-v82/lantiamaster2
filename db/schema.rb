@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_12_08_120000) do
+ActiveRecord::Schema.define(version: 2026_12_15_100000) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
@@ -609,6 +609,19 @@ ActiveRecord::Schema.define(version: 2026_12_08_120000) do
     t.index ["member_b_id"], name: "index_member_relationships_on_member_b_id"
   end
 
+  create_table "member_statuses", force: :cascade do |t|
+    t.bigint "member_id", null: false
+    t.bigint "hit_id", null: false
+    t.string "situation", null: false
+    t.date "occurred_on"
+    t.text "notes"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["hit_id"], name: "index_member_statuses_on_hit_id"
+    t.index ["member_id", "hit_id", "situation"], name: "index_member_statuses_uniqueness", unique: true
+    t.index ["member_id"], name: "index_member_statuses_on_member_id"
+  end
+
   create_table "members", force: :cascade do |t|
     t.string "firstname"
     t.string "lastname1"
@@ -638,6 +651,10 @@ ActiveRecord::Schema.define(version: 2026_12_08_120000) do
     t.integer "age_mentioned"
     t.date "age_reference_date"
     t.bigint "age_source_hit_id"
+    t.string "activity"
+    t.string "situation"
+    t.date "situation_changed_at"
+    t.index ["activity"], name: "index_members_on_activity"
     t.index ["age_source_hit_id"], name: "index_members_on_age_source_hit_id"
     t.index ["arrest_id"], name: "index_members_on_arrest_id"
     t.index ["criminal_role"], name: "index_members_on_criminal_role"
@@ -645,6 +662,7 @@ ActiveRecord::Schema.define(version: 2026_12_08_120000) do
     t.index ["member_id"], name: "index_members_on_member_id"
     t.index ["organization_id"], name: "index_members_on_organization_id"
     t.index ["role_id"], name: "index_members_on_role_id"
+    t.index ["situation"], name: "index_members_on_situation"
   end
 
   create_table "members_notes", id: false, force: :cascade do |t|
@@ -732,6 +750,7 @@ ActiveRecord::Schema.define(version: 2026_12_08_120000) do
     t.bigint "criminal_link_id"
     t.boolean "data_access"
     t.datetime "subscription_started_at"
+    t.boolean "leadership_check"
     t.index ["county_id"], name: "index_organizations_on_county_id"
     t.index ["criminal_link_id"], name: "index_organizations_on_criminal_link_id"
   end
@@ -1063,6 +1082,8 @@ ActiveRecord::Schema.define(version: 2026_12_08_120000) do
   add_foreign_key "lrvl_videos", "users", on_delete: :cascade
   add_foreign_key "member_relationships", "members", column: "member_a_id"
   add_foreign_key "member_relationships", "members", column: "member_b_id"
+  add_foreign_key "member_statuses", "hits"
+  add_foreign_key "member_statuses", "members"
   add_foreign_key "members", "arrests"
   add_foreign_key "members", "detentions"
   add_foreign_key "members", "hits", column: "age_source_hit_id"

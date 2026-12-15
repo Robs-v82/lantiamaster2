@@ -18,6 +18,13 @@ class Member < ApplicationRecord
 	has_many :fake_identities, dependent: :destroy
 	has_many :titles, dependent: :destroy
 	has_one :curp, dependent: :destroy
+	has_many :member_statuses, dependent: :destroy
+
+	# Estatus: actividad (activo/inactivo) y situación (liberado, detenido, etc.)
+	ACTIVITIES = %w[activo inactivo].freeze
+	SITUATIONS = %w[liberado en_libertad detenido extraditado expulsado abatido fallecido].freeze
+	validates :activity, inclusion: { in: ACTIVITIES }, allow_nil: true
+	validates :situation, inclusion: { in: SITUATIONS }, allow_nil: true
 
 	# Género para mostrar: Masculino / Femenino; cualquier otro valor se muestra como "Sin especificar"
 	def genero_texto
