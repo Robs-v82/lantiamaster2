@@ -290,6 +290,43 @@ span.highcharts-title {
 	padding: 0 !important;
 }
 
+/* El buscador flota sus columnas: se limpia para que el dropdown no quede encimado */
+#autocomplete-box::after {
+	content: "";
+	display: table;
+	clear: both;
+}
+#new-entry-list {
+	clear: both;
+	width: 100%;
+}
+#org-entry-list {
+	width: 100%;
+}
+#org-table {
+	width: 100% !important;
+}
+/* La regla display:block de la tabla hace que thead/tbody encojan; como tabla, ocupa el ancho del contenedor */
+#org-entry-list #org-table {
+	display: table !important;
+}
+/* Hover igual al del dropdown y al panel de estados: sombreado y placa roja a la izquierda */
+#org-entry-list #org-table tbody tr {
+	transition: background-color 0.15s ease;
+}
+#org-entry-list #org-table tbody tr:hover {
+	background-color: #f7f7fa !important;
+}
+#org-entry-list #org-table tbody tr:hover > td:first-child {
+	box-shadow: inset 3px 0 0 #EF4E50;
+}
+/* Mismo tamaño de letra y altura de fila que las filas del panel de estados y del dropdown */
+#org-entry-list #org-table th,
+#org-entry-list #org-table td {
+	font-size: 14px;
+	line-height: 1.2;
+}
+
 .checkbox-scroll .s6 {
 	padding: 0px 9px 9px !important;
 }
@@ -1211,3 +1248,326 @@ li.indicator {
 .chartjs-render-monitor {
 	font-size: 18px !important;
 }
+
+/* org-show-refresh:start
+   Estilo ligero de organizations/show. Para revertir: quitar la clase "org-show-refresh"
+   del div.entry en app/views/organizations/show.html.erb; el bloque queda inactivo.
+   Para eliminarlo del todo: borrar el bloque completo, desde su marca de inicio hasta su marca de fin. */
+.org-show-refresh #tree-entry-content {
+  background: #fff;
+  box-shadow: none;
+  padding: 4px 0;
+  display: flow-root;
+}
+.org-show-refresh #tree-entry-content .collapsible {
+  box-shadow: none;
+  border: none;
+  margin: 0;
+}
+.org-show-refresh #tree-entry-content .collapsible > li {
+  border-bottom: 1px solid #e6e6e6;
+  margin: 0;
+}
+.org-show-refresh #tree-entry-content .collapsible > li:last-child {
+  border-bottom: none;
+}
+.org-show-refresh #tree-entry-content .collapsible-header {
+  padding: 14px 36px 14px 12px;
+  position: relative;
+  border: none;
+  background: transparent;
+}
+.org-show-refresh #tree-entry-content .collapsible-header:hover {
+  background-color: #f4f4f4;
+}
+.org-show-refresh #tree-entry-content .collapsible-header h6 {
+  font-weight: 400;
+}
+.org-show-refresh #tree-entry-content .collapsible-header:has(+ .collapsible-body)::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid #9e9e9e;
+  border-bottom: 2px solid #9e9e9e;
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 0.2s;
+}
+.org-show-refresh #tree-entry-content li.active > .collapsible-header::after {
+  transform: translateY(-30%) rotate(-135deg);
+}
+.org-show-refresh .chip.white {
+  background-color: #f1f1f1 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+}
+.org-show-refresh .chip .material-icons {
+  font-size: 18px;
+}
+.org-show-refresh .org-terrorist-tag {
+  display: inline-block;
+  background-color: #FFF59D !important;
+  border-left: 3px solid #F2C200 !important;
+  padding: 2px 8px !important;
+  margin-left: 0 !important;
+  font-weight: 400 !important;
+}
+.org-show-refresh .org-activities p {
+  font-size: 15px;
+}
+.org-show-refresh #tree-entry-content li.no-body > .collapsible-header::after {
+  display: none;
+}
+.org-show-refresh #tree-entry-content li.no-body > .collapsible-header {
+  cursor: default;
+}
+.org-show-refresh .org-activities {
+  display: flow-root;
+  margin: 0;
+}
+.org-show-refresh #tree-entry-content .collapsible-body {
+  height: auto !important;
+  overflow: visible !important;
+}
+.org-show-refresh #tree-entry-content .collapsible,
+.org-show-refresh #tree-entry-content .collapsible > li:last-child {
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+.org-show-refresh #geo-entry-content .full-height {
+  height: auto !important;
+  min-height: 600px;
+}
+#org-paginator .page-btn {
+  box-shadow: none;
+}
+
+/* Cuerpo de los colapsables: sin borde inferior ni sombra (Materialize los pone por defecto) */
+.org-show-refresh #tree-entry-content .collapsible-body {
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+/* org-show-refresh:end */
+
+/* org-autocomplete:start */
+@keyframes org-ac-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+#new-entry-list .org-autocomplete {
+  background: #fff;
+  border: 1px solid #e4e4ea;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  margin-top: 6px;
+  animation: org-ac-in 0.2s ease-out;
+}
+#new-entry-list .org-ac-state {
+  padding: 10px 16px;
+  font-size: 12px;
+  color: #8a8a96;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid #f0f0f4;
+}
+#new-entry-list .org-ac-item {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  line-height: 1.2;
+  font-size: 14px;
+  border-bottom: 1px solid #f0f0f4;
+  color: #454157;
+  text-decoration: none;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+#new-entry-list .org-ac-item:last-child {
+  border-bottom: 0;
+}
+#new-entry-list .org-ac-item:hover,
+#new-entry-list .org-ac-item.is-active {
+  background: #f7f7fa;
+  box-shadow: inset 3px 0 0 #EF4E50;
+  color: #454157;
+}
+#new-entry-list .org-ac-dot {
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 12px;
+}
+#new-entry-list .org-ac-body {
+  flex: 1;
+  min-width: 0;
+}
+#new-entry-list .org-ac-name {
+  font-size: 14px;
+  line-height: 1.2;
+}
+#new-entry-list .org-ac-name mark {
+  background: #FFF59D;
+  color: inherit;
+  padding: 0 2px;
+}
+#new-entry-list .org-ac-alias {
+  display: block;
+  font-size: 12px;
+  color: #8a8a96;
+  margin-top: 2px;
+}
+#new-entry-list .org-ac-type {
+  flex: 0 0 110px;
+  margin-left: 12px;
+  font-size: 14px;
+  color: #454157;
+  white-space: nowrap;
+}
+/* org-autocomplete:end */
+
+/* state-panel:start */
+#state-panel {
+  background: #fff;
+  border: 1px solid #e4e4ea;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  animation: org-ac-in 0.2s ease-out;
+  margin-bottom: 8px;
+}
+/* Buscador del estado: copia del buscador general (#autocomplete-box) */
+#state-panel-box {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px 8px;
+}
+#state-panel-box .col {
+  float: none !important;
+  padding: 0 !important;
+}
+#state-panel-box .col.s1 {
+  flex: 0 0 auto;
+  width: auto;
+  margin-right: 12px;
+}
+#state-panel-box .col.s9 {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+#state-panel-icon {
+  margin-top: 5px;
+}
+#state-panel-filter {
+  border: 1px solid #EF4E50 !important;
+  border-radius: 2px;
+  height: 26px !important;
+}
+#state-panel-filter:focus {
+  box-shadow: none !important;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+}
+#state-panel .state-panel-header {
+  display: flex;
+  align-items: center;
+  clear: both;
+  flex-wrap: nowrap;
+  padding: 10px 16px;
+  background: #fafafc;
+  border-top: 1px solid #f0f0f4;
+  border-bottom: 1px solid #f0f0f4;
+}
+#state-panel .state-panel-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 600;
+  color: #454157;
+}
+#state-panel .state-panel-count {
+  font-size: 12px;
+  color: #8a8a96;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+#state-panel .state-panel-view {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  margin-left: auto;
+  height: 30px;
+  line-height: 30px;
+  padding: 0 14px;
+  border-radius: 0;
+  box-shadow: none;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  transition: opacity 0.15s ease;
+}
+#state-panel .state-panel-view:hover {
+  opacity: 0.85;
+}
+#state-panel .state-panel-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  line-height: 1;
+  color: #8a8a96;
+  margin-left: 10px;
+  transition: color 0.15s ease;
+}
+#state-panel .state-panel-close i {
+  line-height: 1;
+  vertical-align: middle;
+}
+#state-panel .state-panel-close:hover {
+  color: #EF4E50;
+}
+#state-panel .state-panel-body {
+  max-height: 320px;
+  overflow-y: auto;
+}
+#state-panel .state-panel-row {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  line-height: 1.2;
+  border-bottom: 1px solid #f0f0f4;
+  color: #454157;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+#state-panel .state-panel-row:last-child {
+  border-bottom: 0;
+}
+#state-panel a.state-panel-row:hover {
+  background: #f7f7fa;
+  box-shadow: inset 3px 0 0 #EF4E50;
+  color: #454157;
+}
+#state-panel .state-panel-dot {
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 12px;
+}
+#state-panel .state-panel-name {
+  flex: 1;
+  min-width: 0;
+}
+#state-panel .state-panel-type {
+  flex: 0 0 110px;
+  margin-left: 12px;
+  color: #454157;
+  white-space: nowrap;
+}
+#state-panel .state-panel-empty {
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #8a8a96;
+}
+/* state-panel:end */

@@ -146,6 +146,16 @@ en:
     coalition_header: 'COALITION'
     no_municipal_data: 'Municipal presence information for %{org} is not yet available for %{state}.'
     no_municipal_data_short: '*Municipal presence information is not yet available for %{state}.'
+    autocomplete:
+      empty: 'No results for this search.'
+      searching: 'Searching…'
+      error: 'Error searching organizations.'
+      total: '%{count} results'
+    state_panel:
+      view: 'View state'
+      filter: 'Filter organizations…'
+      close: 'Close'
+      no_matches: 'No matches.'
     no_results: 'The search did not return any results.'
     names:
       sinaloa: 'Sinaloa Cartel'
@@ -286,6 +296,26 @@ en:
       allies: 'Allies'
       subordinate_to: 'Subordinate to '
       activities: 'Criminal activities'
+      leadership: 'Leadership'
+      since: 'since'
+      ofac_designated: 'OFAC Designated (SDN)'
+      terrorist_designated: 'Designated as a terrorist organization by the U.S. Department of State'
+      terrorist_direct: 'Designated terrorist by the U.S. (FTO)'
+      terrorist_inherited: 'Designated terrorist by the U.S. (FTO)'
+      government_signal_recent: 'Signs of recent government protection'
+      government_signal_historic: 'Signs of historical government protection'
+      ofac_folio: 'OFAC Entity No.:'
+      activity:
+        activo: 'Active'
+        inactivo: 'Inactive'
+      situation:
+        liberado: 'Released'
+        en_libertad: 'Not arrested'
+        detenido: 'Detained'
+        extraditado: 'Extradited'
+        expulsado: 'Expelled'
+        abatido: 'Killed'
+        fallecido: 'Deceased'
     modal:
       presence_title: 'Reported presence of criminal organizations'
       presence_intro: 'It refers to the reported territorial presence of groups with an established identity and structure that take part in one or more of the following activities:'
@@ -510,6 +540,38 @@ en:
     cartel:
       name: 'Cartel'
       description: 'Confederation of mafias and gangs with regional or national presence. The groups that make it up operate independently but in a coordinated way —subject to the strategic decisions of a limited number of individuals or leaderships— with the aim of achieving economies of scale and successfully confronting external rivals.'
+    armed_wing:
+      name: 'Armed wing'
+      description: 'Group of professional violence specialists for cartels or mafias. It may be part of the criminal organization’s structure or a reserve force made up of hitmen loaned or voluntarily ceded by the mafias or gangs that make up the organization.'
+    cell:
+      name: 'Cell'
+      description: 'Mafia that operates as a franchise of a cartel, which grants it the right to carry out certain criminal activities in a specific area as its representative.'
+    split:
+      name: 'Split'
+      description: 'Breakaway, rupture or fragment of another criminal organization —mostly former cartels— that operates as an independent mafia or gang, or subordinate to another organization.'
+    street_gang:
+      name: 'Street gang'
+      description: 'Group of individuals who adopt a collective identity to generate a sense of internal belonging and an external reputation through criminal activities. Their presence is limited to prisons, neighborhoods or streets in a specific population.'
+  org_activity:
+    terrorism: 'Acts of terrorism'
+    prison_self_governance: 'Prison self-governance'
+    smuggling: 'Smuggling'
+    illegal_logging: 'Illegal logging'
+    extortion: 'Extortion'
+    fraud: 'Fraud'
+    money_laundering: 'Money laundering'
+    fuel_theft: 'Fuel theft'
+    retail_drug_dealing: 'Retail drug dealing'
+    drug_trafficking: 'Drug trafficking'
+    piracy: 'Piracy'
+    home_burglary: 'Home burglary'
+    commercial_robbery: 'Commercial robbery'
+    train_robbery: 'Train robbery'
+    cargo_hijacking: 'Cargo hijacking'
+    vehicle_theft: 'Vehicle theft'
+    human_trafficking: 'Human trafficking'
+    arms_trafficking: 'Arms trafficking'
+    vandalism: 'Vandalism'
   users_index:
     title: 'Lantia Intelligence | Platform'
     banner: 'Data Platform'

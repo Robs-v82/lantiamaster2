@@ -99,14 +99,110 @@
 				<% end %>			
 			<% end %>
 		];
+		// Todas las zonas del mapa. Las que tienen presencia reciben valor 1; las demás quedan sin valor (null),
+		// para que muestren su nombre al pasar el cursor con un resaltado muy ligero.
+		function withAllZones(geojson, presentData, key, signals) {
+			var present = {};
+			presentData.forEach(function (d) { present[d[key]] = true; });
+			return geojson.features.map(function (feature) {
+				var row = {};
+				row[key] = feature.properties[key];
+				row.name = feature.properties.name;
+				if (present[row[key]] || (signals && signals[row[key]] === 'recent')) {
+					row.value = 1;
+				} else {
+					row.value = null;
+					row.states = { hover: { color: '#d9d9d9' } };
+				}
+				return row;
+			});
+		}
+
+		// Indicios de protección gubernamental (calculados en el controlador)
+		var govSignalLabels = { recent: '<%= j t('organizations.show.government_signal_recent') %>', historic: '<%= j t('organizations.show.government_signal_historic') %>' };
+		var governmentSignals = <%= raw @governmentSignals.to_json %>;
+		function govSignalIcon(level) {
+			var fill = level === 'recent' ? '#EF4E50' : '#ffffff';
+			var mark = level === 'recent' ? '#ffffff' : '#EF4E50';
+			return '<svg width="14" height="13" viewBox="0 0 14 13" style="display:block;overflow:visible">' +
+				'<path d="M7 0.5L13.5 12.5H0.5Z" fill="' + fill + '" stroke="#EF4E50" stroke-width="1.5" stroke-linejoin="round"/>' +
+				'<path d="M7 4.6V8.6" stroke="' + mark + '" stroke-width="1.8"/>' +
+				'<circle cx="7" cy="10.4" r="0.95" fill="' + mark + '"/></svg>';
+		}
+		function govCentroid(feature) {
+			var sx = 0, sy = 0, n = 0;
+			(function walk(c) {
+				if (typeof c[0] === 'number') { sx += c[0]; sy += c[1]; n++; }
+				else { c.forEach(walk); }
+			})(feature.geometry.coordinates);
+			return [sx / n, sy / n];
+		}
+		// Símbolo de leyenda: el mismo triángulo de los marcadores, como imagen
+		function govSignalSymbol(level) {
+			return 'url(data:image/svg+xml,' + encodeURIComponent(govSignalIcon(level)) + ')';
+		}
+		// Crea el mapa con los marcadores de indicios. Si hay indicios, agrega debajo de la leyenda de
+		// presencia las entradas de indicios, posicionadas con las coordenadas que Highcharts calcula para su leyenda.
+		function mapChartWithSignals(containerId, geojson, signals, key, options) {
+			var levels = {};
+			var points = geojson.features.filter(function (f) { return signals[f.properties[key]]; }).map(function (f) {
+				var level = signals[f.properties[key]];
+				levels[level] = true;
+				var c = govCentroid(f);
+				return { name: f.properties.name, x: c[0], y: c[1], svg: govSignalIcon(level) };
+			});
+			var legendLevels = ['recent', 'historic'].filter(function (level) { return levels[level]; });
+			if (points.length) {
+				options.series = (options.series || []).concat([{
+					type: 'mappoint',
+					showInLegend: false,
+					enableMouseTracking: true,
+					marker: { enabled: false },
+					tooltip: { headerFormat: '', pointFormat: '<b>{point.name}</b>' },
+					data: points,
+					dataLabels: {
+						enabled: true,
+						useHTML: true,
+						allowOverlap: true,
+						align: 'center',
+						verticalAlign: 'middle',
+						formatter: function () { return (this.point || this).options.svg; },
+						style: { pointerEvents: 'none' }
+					}
+				}]);
+			}
+			var chart = Highcharts.mapChart(containerId, options);
+			if (legendLevels.length) {
+				addGovSignalLegend(chart, legendLevels);
+			}
+			return chart;
+		}
+		function addGovSignalLegend(chart, levelList) {
+			var legend = chart.legend;
+			chart.container.style.overflow = 'visible';
+			chart.container.style.marginBottom = (levelList.length * 20 + 10) + 'px';
+			var box = document.createElement('div');
+			box.className = 'gov-signal-legend';
+			box.style.cssText = 'position:absolute;pointer-events:none;font-family:Montserrat,sans-serif;font-size:11px;text-transform:uppercase;color:#454157;line-height:20px;';
+			levelList.forEach(function (level) {
+				var row = document.createElement('div');
+				row.style.cssText = 'display:flex;align-items:center;height:20px;';
+				row.innerHTML = '<span style="display:inline-flex;margin-right:10px;">' + govSignalIcon(level) + '</span><span>' + govSignalLabels[level] + '</span>';
+				box.appendChild(row);
+			});
+			box.style.left = (legend.group.translateX + legend.padding) + 'px';
+			box.style.top = (legend.group.translateY + legend.legendHeight - 2) + 'px';
+			chart.container.appendChild(box);
+		}
+
 		Highcharts.getJSON(
 			<% if @racketStates.length != 1 %>
 				'/maps/national_map.json',
 			<% else %>
-				'/maps/<%= State.find(@racketStates.last.id).code %>.geojson',
+				'/maps/<%= @racketStates.last.code %>.geojson',
 			<% end %>
 			function (geojson) {
-				Highcharts.mapChart('general-map', {
+				mapChartWithSignals('general-map', geojson, <% if @racketStates.length != 1 %>governmentSignals.states, 'code'<% else %>governmentSignals.municipal, 'full_code'<% end %>, {
 			        chart: {
 			            map: geojson,
 			            height: 380,
@@ -114,7 +210,7 @@
 				            fontFamily: 'Montserrat'
 				        },
 			        },
-			        legend: false,
+			        legend: { enabled: true, align: 'left', verticalAlign: 'bottom', layout: 'vertical', itemMarginTop: 2, itemMarginBottom: 2, symbolRadius: 0, itemStyle: { fontSize: '11px', fontWeight: '400', color: '#454157', textTransform: 'uppercase' } },
 			        title: false, 
 			        credits: false,
 			        mapNavigation: {
@@ -126,6 +222,7 @@
 					colorAxis: {
 			            	dataClasses: [{
 				                to: 1000000000,
+				                name: '<%= j t('organizations.presence') %>',
 				                color: "<%= @coalitionColor %>"
 				            }]
 					},
@@ -136,6 +233,7 @@
 				        			events: {
 				        				<% if session[:membership] > 3 %>
 					        				click: function() {
+										if (this.value === null) { return; }
 					        					$('.geo-distribution-display').hide();
 					        					$('#'+this.code+'-org-map').show();
 				        				}
@@ -146,7 +244,8 @@
 				        },
 				    <% end %>
 			        series: [{
-			            data: data,
+			            nullInteraction: true,
+			            data: withAllZones(geojson, data, <% if @racketStates.length != 1 %>'code'<% else %>'full_code'<% end %>, <% if @racketStates.length != 1 %>governmentSignals.states<% else %>governmentSignals.municipal<% end %>),
 			            <% if @racketStates.length != 1 %>
 			            	joinBy: 'code',
 			            <% else %>
@@ -158,7 +257,7 @@
 			            nullColor: '#e0e0e0',
 			            states: {
 			                hover: {
-			                    color: '#ffffff',
+			                    brightness: -0.25,
 				                borderColor: '#424242'
 			                }
 			            },
@@ -169,8 +268,8 @@
 			            <% end %>
 			            tooltip: {
 			            	borderWidth: 0,
-			            	headerFormat: '<span style="font-size:14px; color:#454157">{point.key}</span><br>',
-			            	pointFormat: false,
+			            	headerFormat: '',
+			            	pointFormatter: function () { return '<b>' + this.name + '</b>'; }, nullFormat: '<b>{point.name}</b>',
 			            	style: {
 			            		pointerEvents: 'auto'
 			            	},
@@ -197,12 +296,12 @@
 						var containerId = '<%= state.code %>-inner-org-map';
 						if (!document.getElementById(containerId)) return;
 
-						Highcharts.mapChart('<%= state.code %>-inner-org-map', {
+						mapChartWithSignals('<%= state.code %>-inner-org-map', geojson, governmentSignals.municipal, 'full_code', {
 					        chart: {
 					            map: geojson,
 					            height: 380,
 					        },
-					        legend: false,
+					        legend: { enabled: true, align: 'left', verticalAlign: 'bottom', layout: 'horizontal', symbolRadius: 0, itemStyle: { fontSize: '11px', fontWeight: '400', color: '#454157', textTransform: 'uppercase' } },
 					        title: false, 
 					        credits: false,
 					        mapNavigation: {
@@ -214,11 +313,13 @@
 							colorAxis: {
 					            	dataClasses: [{
 						                to: 1000000000,
+				                name: '<%= j t('organizations.presence') %>',
 						                color: "<%= @coalitionColor %>"
 						            }]
 							},
 					        series: [{
-					            data: <%= state.shortname %>Data,
+					            nullInteraction: true,
+					            data: withAllZones(geojson, <%= state.shortname %>Data, 'full_code', governmentSignals.municipal),
 					            joinBy: 'full_code',
 				            	name: '<%= t('organizations.series') %>',
 					            borderColor: 'white',
@@ -226,14 +327,14 @@
 					            nullColor: '#e0e0e0',
 					            states: {
 					                hover: {
-					                    color: '#ffffff',
+					                    brightness: -0.25,
 						                borderColor: '#424242'
 					                }
 					            },
 					            tooltip: {
 					            	borderWidth: 0,
-					            	headerFormat: '<span style="font-size:14px; color:#454157">{point.key}</span><br>',
-					            	pointFormat: false,
+					            	headerFormat: '',
+					            	pointFormatter: function () { return '<b>' + this.name + '</b>'; }, nullFormat: '<b>{point.name}</b>',
 					            	style: {
 					            		pointerEvents: 'auto'
 					            	},
@@ -252,9 +353,9 @@
 <% end %>
 <div class="row">
 	<%= render "shared/organizationsdashboard"%>
-	<div class="entry col l9 m7 s12">
+	<div class="entry col l9 m7 s12 org-show-refresh">
 		<div class="row">
-			<div class="col l5 s12">
+			<div class="col l6 s12">
 				<div class="row">
 					<div class="left-extra-margin">
 						<%= render "shared/showfilter"%>
@@ -292,6 +393,9 @@
 										</span>	
 									</div>
 								<% end %>
+								<% if @terroristDesignation && @terroristDesignation[:direct] %>
+									<p style="margin: 8px 0 0 0;"><span class="org-terrorist-tag" style="background-color: #FFF59D; padding: 0 4px; margin-left: -4px; font-weight: 400;" title="<%= t('organizations.show.terrorist_designated') %>"><%= t('organizations.show.terrorist_direct') %></span></p>
+								<% end %>
 							</div>
 						</div>
 					</div>
@@ -320,7 +424,7 @@
 									<% @aliasSections[0][:records].each do |record| %>
 										<% if @aliasSections[0][:links] == true%>
 											<% if record.is_a? (Integer) %>
-												<p><a href="/organizations/show/<%= record %>"><%= Organization.find(record).name%></a></p>
+												<p><a href="/organizations/show/<%= record %>"><%= @orgNameById[record]%></a></p>
 											<% else%>
 												<p><a href="/organizations/show/<%= record.id %>"><%= record.name %></a></p>
 											<%end %>
@@ -332,9 +436,14 @@
 							</li>
 						<% end %>
 						<% unless @singleSections[0].nil? %>
-							<li>
+							<li class="no-body">
 								<div class="collapsible-header">
+									<div>
 									<h6 class="valign-wrapper"><a href="/organizations/show/<%= @singleSections[0][:record].id %>"><%= @singleSections[0][:title] %><%= @singleSections[0][:record].name%></a></h6>
+									<% if @terroristDesignation && !@terroristDesignation[:direct] %>
+										<h6 style="margin-top: 4px;"><span class="org-terrorist-tag" style="background-color: #FFF59D; padding: 0 4px; margin-left: -4px; font-weight: 400;" title="<%= t('organizations.show.terrorist_designated') %>"><%= t('organizations.show.terrorist_inherited') %></span></h6>
+									<% end %>
+									</div>
 								</div>
 								<div class="collapsible-body">
 									
@@ -342,15 +451,15 @@
 							</li>
 						<% end %>
 						<% @treeSections.each do |section| %>
-							<li>
+							<li<%= ' class="no-body"'.html_safe if section[:records].blank? %>>
 								<div class="collapsible-header">
-									<h6><%= section[:title] %></h6>
+									<h6><%= section[:title] %> (<%= section[:records].size %>)</h6>
 								</div>
 								<div class="collapsible-body">
 									<% section[:records].each do |record| %>
 										<% if section[:links] == true%>
 											<% if record.is_a? (Integer) %>
-												<p class="valign-wrapper"><a href="/organizations/show/<%= record %>"><%= Organization.find(record).name%></a></p>
+												<p class="valign-wrapper"><a href="/organizations/show/<%= record %>"><%= @orgNameById[record]%></a></p>
 											<% else%>
 												<a href="/organizations/show/<%= record.id %>"><p class="valign-wrapper"><%= record.name %></a></p>
 											<%end %>
@@ -361,24 +470,57 @@
 								</div>
 							</li>
 						<% end %>
-						<li class="active">
+						<% if @leaders.any? %>
+							<li>
+								<div class="collapsible-header">
+									<h6><%= t('organizations.show.leadership') %></h6>
+								</div>
+								<div class="collapsible-body">
+									<% @leaders.each_with_index do |leader, idx| %>
+										<% line1 = [[leader.firstname, leader.lastname1, leader.lastname2].compact.join(" "), (leader.alias.present? ? leader.alias.join(", ") : nil)].compact.join(" · ").truncate(80, omission: "…") %>
+										<% line2 = [
+											(leader.activity.present? ? t("organizations.show.activity.#{leader.activity}", default: leader.activity.to_s.capitalize) : nil),
+											(leader.situation.present? ? t("organizations.show.situation.#{leader.situation}", default: leader.situation.to_s.humanize) : nil),
+											((leader.situation.present? && leader.situation_changed_at.present?) ? "#{t('organizations.show.since')} #{leader.situation_changed_at.strftime('%d/%m/%Y')}" : nil)
+										].compact.join(" · ") %>
+										<% if idx > 0 %>
+											<hr style="border: 0; border-top: 1px dashed #dcdcdc; margin: 8px 0;">
+										<% end %>
+										<p style="margin: 0; line-height: 1.5;"><strong><%= line1 %></strong></p>
+										<% if line2.present? %>
+											<p style="margin: 0; line-height: 1.5;"><%= line2 %></p>
+										<% end %>
+										<% if leader.ofac_designation? %>
+											<p style="margin: 0; line-height: 1.5;">
+												<span style="background-color: #FFF59D; padding: 0 4px; margin-left: -4px; font-weight: 500;"><%= t('organizations.show.ofac_designated') %></span>
+												<% if leader.ofac_ent_num.present? %>
+													· <%= t('organizations.show.ofac_folio') %> <%= leader.ofac_ent_num %>
+												<% end %>
+											</p>
+										<% end %>
+									<% end %>
+								</div>
+							</li>
+						<% end %>
+						<li>
 							<div class="collapsible-header">
 								<h6><%= t('organizations.show.activities') %></h6>
 							</div>
 							<div class="collapsible-body">
-								<% @myActivities.each do |activity| %>
-									<% unless activity.shortname.nil? %>
-										<p><i class="material-icons right-extra-margin">check</i><%= activity.shortname %></p>
-									<% else %>
-										<p><i class="material-icons right-extra-margin">check</i><%= activity.name %></p>
+								<div class="row org-activities">
+									<% activities_sorted(@sectorActivities).each do |activity| %>
+										<% checked = @myActivityIds.include?(activity.id) %>
+										<div class="col s6">
+											<p class="valign-wrapper<%= ' grey-text' unless checked %>"><i class="material-icons right-extra-margin"><%= checked ? 'check_box' : 'check_box_outline_blank' %></i><%= activity_label(activity) %></p>
+										</div>
 									<% end %>
-								<% end %>
+								</div>
 							</div>
 						</li>
 					</ul>
 				</div>
 			</div>
-		<div id="geo-entry-content" class="col l7 m12 s12">
+		<div id="geo-entry-content" class="col l6 m12 s12">
 			<div class="card full-height z-depth-0">
 				<div class="row">
 					<div class="col s12">
@@ -416,11 +558,13 @@
 								<% end %>
 							<% end %>
 							<div class="col s12">
+								<div class="geo-distribution-display">
 								<div id="general-map" class="geo-distribution-display">
+								</div>
 								</div>
 								<% unless @racketStates == 1 %>
 									<% @racketStates.each do |state| %>
-										<% if @racketCounties.where.not(:name=>"Sin definir").pluck(:state_id).include? state.id %>
+										<% if @racketCountyStateIds.include? state.id %>
 											<div id="<%= state.code %>-org-map" class="geo-distribution-display second-map">
 												<div id="<%= state.code %>-inner-org-map"></div>
 											</div>

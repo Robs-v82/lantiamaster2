@@ -247,11 +247,8 @@ class OrganizationsController < ApplicationController
       @checkedCoalitions = session[:organization_selection][1]
       myStates = State.where(id: @checkedStates).to_a
       @cartels = Organization
-        .joins("JOIN organizations_towns ot ON ot.organization_id = organizations.id
-                JOIN towns t ON t.id = ot.town_id
-                JOIN counties c ON c.id = t.county_id")
-        .where(active: true, mainleague_id: @checkedTypes.map(&:id), "c.state_id": @checkedStates)
-        .distinct
+        .where(active: true, mainleague_id: @checkedTypes.map(&:id))
+        .where("organizations.id IN (SELECT ot.organization_id FROM organizations_towns ot JOIN towns t ON t.id = ot.town_id JOIN counties c ON c.id = t.county_id WHERE c.state_id IN (?))", @checkedStates)
         .to_a
       @cartels = @cartels.sort_by{|cartel| cartel.name}
       byType = [[],[],[]]
@@ -303,6 +300,7 @@ class OrganizationsController < ApplicationController
         myPlaces = myStates
       end
 
+      @orgInfoByName = Organization.where(active: true).pluck(:name, :id, :league).each_with_object({}) { |(name, id, league), info| info[name] = { id: id, league: league } }
       if myPlaces == State.all && @checkedCoalitions == coalition_keys && @checkedTypes.count == 3
         @placeArr = Cookie.where(:category=>"organizations").last.data[0][:placeData].uniq
       else
@@ -331,7 +329,7 @@ class OrganizationsController < ApplicationController
           placeRackets = orgs_by_place[place.id] || []
           myRackets = []
           placeRackets.each{|racket|
-            racketHash = { name: racket.name }
+            racketHash = { id: racket.id, name: racket.name }
             cartelIn = false
             @checkedCoalitions.each{|coalition|
               if racket.coalition == coalition["name"]
@@ -617,13 +615,16 @@ class OrganizationsController < ApplicationController
       @cartels.flatten!
       @cartels = @cartels.sort_by{|cartel| cartel.name}
       @colorArr = []
+      # Cachés para no repetir consultas dentro de los bucles de coaliciones
+      coalitionLeaders = Hash.new { |cache, name| cache[name] = Organization.where(:name => name).last }
+      subordinateIdsByLeader = Hash.new { |cache, leaderId| cache[leaderId] = Organization.where(parent_id: leaderId).pluck(:id).to_set }
       @alliedCartels = []
       @cartels.each {|cartel|
         cartelIn = false
         session[:organization_selection][1].each{|coalition|
-          leader = Organization.where(:name=>coalition["name"]).last
+          leader = coalitionLeaders[coalition["name"]]
           if leader
-             if cartel.name == leader.name or leader.subordinates.include? cartel or leader.allies.include? cartel.id
+             if cartel.name == leader.name or subordinateIdsByLeader[leader.id].include?(cartel.id) or leader.allies.include? cartel.id
               @colorArr.push(coalition["material_color"])
               cartelIn = true 
             end
@@ -642,8 +643,38 @@ class OrganizationsController < ApplicationController
       # PROPER SHOW STUFF
       session[:map] = true
       @myOrganization = Organization.find(params[:id])
-      @racketStates = @myOrganization.states.uniq
-      @racketCounties = @myOrganization.counties
+# Indicios de protección gubernamental: members de la organización de gobierno (estatal o municipal)
+# que tienen como vínculo criminal a esta organización. "reciente" si algún hit es de los últimos 36 meses.
+@governmentSignals = { states: {}, municipal: {} }
+signalCutoff = Date.today - 36.months
+govMembers = Member.where(criminal_link_id: @myOrganization.id).includes(organization: :county).select { |member| member.organization && member.organization.name.start_with?("Gobierno") }
+if govMembers.any?
+  lastHitDates = Hit.joins(:members).where(members: { id: govMembers.map(&:id) }).group("members.id").maximum(:date)
+  govMembers.each do |member|
+    lastHit = lastHitDates[member.id]
+    next if lastHit.nil?
+    govOrg = member.organization
+    if govOrg.name.start_with?("Gobierno Municipal de ") && govOrg.county
+      bucket = :municipal
+      zoneKey = govOrg.county.full_code
+    elsif govOrg.name.start_with?("Gobierno de ")
+      state = State.find_by(name: govOrg.name.delete_prefix("Gobierno de "))
+      next if state.nil?
+      bucket = :states
+      zoneKey = state.code
+    else
+      next
+    end
+    level = lastHit >= signalCutoff ? "recent" : "historic"
+    previous = @governmentSignals[bucket][zoneKey]
+    @governmentSignals[bucket][zoneKey] = (previous == "recent" || level == "recent") ? "recent" : "historic"
+  end
+end
+
+      @racketStates = @myOrganization.states.uniq.to_a
+      @racketCounties = @myOrganization.counties.to_a
+      # Equivale a where.not(name: "Sin definir").pluck(:state_id), pero calculado una sola vez
+      @racketCountyStateIds = @racketCounties.select { |county| county.name && county.name != "Sin definir" }.map(&:state_id).to_set
 
       # HEADER
       @headerTitle = @myOrganization.name
@@ -668,7 +699,24 @@ class OrganizationsController < ApplicationController
         end
       end
       @myActivities = @myOrganization.divisions.where.not(:name=>"General").uniq
-        
+      @sectorActivities = Sector.where(:scian2=>"98").last.divisions.where.not(:name=>"General").to_a
+      @myActivityIds = @myActivities.map(&:id)
+
+      # Designación como organización terrorista: directa, o heredada de una organización ancestra designada
+      @terroristDesignation = nil
+      if @myOrganization.designation
+        @terroristDesignation = { org: @myOrganization, direct: true }
+      elsif (ancestorDesignated = helpers.designated_ancestor_for(@myOrganization)).present?
+        @terroristDesignation = { org: ancestorDesignated, direct: false }
+      end
+
+      # Liderazgo: solo para administradores, si la organización tiene leadership_check = true y al menos un líder identificado
+      @leaders = []
+      if @myOrganization.leadership_check == true && admin_user?
+        leaderRoleId = Role.find_by(name: "Líder")&.id
+        @leaders = @myOrganization.members.where("role_id = ? OR criminal_role = ?", leaderRoleId, "Líder").order(:lastname1, :firstname).to_a
+      end
+
       @treeSections = []
       unless @myOrganization.subordinates.empty? 
         subordinatesSection = {
@@ -695,6 +743,10 @@ class OrganizationsController < ApplicationController
         @treeSections.push(alliesSection)
       end
 
+      # Nombres de organizaciones referenciadas por id, cargados en una sola consulta
+      integerRecords = (@aliasSections + @treeSections).flat_map { |section| section[:records] }.select { |record| record.is_a?(Integer) }
+      @orgNameById = Organization.where(id: integerRecords).pluck(:id, :name).to_h
+
       @singleSections = []
       if @myOrganization.parent
             parentSection = {
@@ -704,10 +756,11 @@ class OrganizationsController < ApplicationController
         @singleSections.push(parentSection)
       end
       
-      @leads = @myOrganization.leads.sort_by{|lead| lead.event.event_date}
+      @leads = @myOrganization.leads.includes(event: { town: :county }).sort_by{|lead| lead.event.event_date}
       @leads.reverse!
       @leadArr = []
       myCounter = 0
+      pseudoTownByCounty = {}
       @leads.each{|lead|
         leadHash = {}
         leadHash[:myObject] = lead 
@@ -725,7 +778,7 @@ class OrganizationsController < ApplicationController
         else
           myCounty = lead.event.town.county
           leadHash[:geo] = true
-          pseudoTown = myCounty.towns.where(:name=>"Sin definir").last
+          pseudoTown = (pseudoTownByCounty[myCounty.id] ||= myCounty.towns.where(:name=>"Sin definir").last)
           leadHash[:lat] = pseudoTown.latitude
           leadHash[:lng] = pseudoTown.longitude 
         end
@@ -740,9 +793,9 @@ class OrganizationsController < ApplicationController
       @allCoalitions = coalition_keys
       cartelIn = false
       @allCoalitions.each{|coalition|
-        leader = Organization.where(:name=>coalition["name"]).last
+        leader = coalitionLeaders[coalition["name"]]
         if leader
-          if @myOrganization.name == leader.name or leader.subordinates.include? @myOrganization or leader.allies.include? @myOrganization.id
+          if @myOrganization.name == leader.name or subordinateIdsByLeader[leader.id].include?(@myOrganization.id) or leader.allies.include? @myOrganization.id
             cartelIn = true
             @coalitionColor = coalition["color"]
           end
@@ -858,11 +911,20 @@ class OrganizationsController < ApplicationController
   end
 
   def get_cartels
+    term = helpers.search_normalize(params[:myString])
     myCartels = Sector.where(:scian2=>98).last.organizations.where(:active=>true).uniq
-    matches = myCartels.select{|cartel| helpers.bob_decode(cartel.name).downcase.include? helpers.bob_decode(params[:myString]).downcase}    
-    if matches.count >= 1 && matches.count <= 10 
-      render json: matches
+    matches = []
+    myCartels.sort_by { |cartel| cartel.name.to_s }.each do |cartel|
+      names = [cartel.name, cartel.acronym, *Array(cartel.alias)].reject(&:blank?)
+      next unless names.any? { |n| helpers.search_normalize(n).include?(term) }
+      matches << {
+        id: cartel.id,
+        name: cartel.name,
+        type: helpers.league_label(cartel.league),
+        color: cartel.color
+      }
     end
+    render json: { total: matches.size, items: matches.first(10) }
   end
 
   def load_organizations

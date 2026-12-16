@@ -352,6 +352,16 @@ es:
     coalition_header: 'COALICIÓN'
     no_municipal_data: 'Información de presencia por municipio de %{org} todavía no disponible para %{state}.'
     no_municipal_data_short: '*Información de presencia por municipio todavía no disponible para %{state}.'
+    autocomplete:
+      empty: 'Sin resultados para esta búsqueda.'
+      searching: 'Buscando…'
+      error: 'Error al buscar organizaciones.'
+      total: '%{count} resultados'
+    state_panel:
+      view: 'Ver estado'
+      filter: 'Filtrar organizaciones…'
+      close: 'Cerrar'
+      no_matches: 'Sin coincidencias.'
     no_results: 'La búsqueda no generó ningún resultado.'
     names:
       sinaloa: 'Cártel de Sinaloa'
@@ -492,6 +502,26 @@ es:
       allies: 'Aliados'
       subordinate_to: 'Subordinada a '
       activities: 'Giros delictivos'
+      leadership: 'Liderazgo'
+      since: 'desde'
+      ofac_designated: 'Designada por OFAC (SDN)'
+      terrorist_designated: 'Designada como organización terrorista por el Departamento de Estado de EE.UU.'
+      terrorist_direct: 'Designada terrorista por EE.UU. (FTO)'
+      terrorist_inherited: 'Designada terrorista por EE.UU. (FTO)'
+      government_signal_recent: 'Indicios de protección gubernamental reciente'
+      government_signal_historic: 'Indicios de protección gubernamental histórica'
+      ofac_folio: 'Folio OFAC:'
+      activity:
+        activo: 'Activo'
+        inactivo: 'Inactivo'
+      situation:
+        liberado: 'Liberado'
+        en_libertad: 'En libertad'
+        detenido: 'Detenido'
+        extraditado: 'Extraditado'
+        expulsado: 'Expulsado'
+        abatido: 'Abatido'
+        fallecido: 'Fallecido'
     modal:
       presence_title: 'Presencia reportada de organizaciones criminales'
       presence_intro: 'Se refiere a la presencia territorial reportada de grupos con una identidad y estructura establecidas, que participen en una o varias de las siguientes actividades:'
@@ -716,6 +746,18 @@ es:
     cartel:
       name: 'Cártel'
       description: 'Confederación de mafias y bandas con presencia regional o nacional. Los grupos que la conforman operan de forma independiente, pero coordinada —y sujetas a las decisiones estratégicas de un número limitado de individuos o liderazgos— con el objetivo de generar economías de escala y enfrentar exitosamente a rivales externos.'
+    armed_wing:
+      name: 'Brazo armado'
+      description: 'Grupo de profesionales de la violencia de cárteles o mafias. Puede ser parte de la estructura de la organización criminal o un cuerpos de reserva conformado por sicarios otorgados, o cedidos voluntariamente por las mafias o bandas que componen la organización.'
+    cell:
+      name: 'Célula'
+      description: 'Mafia que funciona como franquicia de un cártel, que le concede el derecho para llevar a cabo ciertas actividades delictivas en una zona determinada como su representante.'
+    split:
+      name: 'Escisión'
+      description: 'Bifurcación, rompimiento o fragmento de otra organización criminal —en su mayoría pertenecían a antiguos cárteles—, que opera como mafia o banda independiente, o subordinada a otra organización.'
+    street_gang:
+      name: 'Pandilla'
+      description: 'Grupo de individuos que adoptan una identidad colectiva para generar un sentido de pertenencia interna y una reputación externa por medio de actividades delictivas. Su presencia se limita a centros penitenciarios, barrios o calles en una población en específico.'
   users_index:
     title: 'Lantia Intelligence | Plataforma'
     banner: 'Plataforma de Datos'

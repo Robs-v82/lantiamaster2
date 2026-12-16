@@ -18,6 +18,72 @@
 	        	var mapHeight = $(window).height()/2
 	        }; 
 
+				var placeLists = <%= raw @placeArr.map { |place| { key: (@checkedStates.length != 1 ? place[:code] : place[:full_code]), name: place[:name], freq: place[:freq], rackets: place[:rackets].map { |r| info = (@orgInfoByName[r[:name]] || {}); { id: info[:id], name: r[:name], color: r[:color], type: league_label(info[:league]) } } } }.to_json %>;
+				var spLabels = {
+					one: '<%= t('organizations.org_word', count: 1) %>',
+					other: '<%= t('organizations.org_word', count: 2) %>',
+					noMatches: '<%= t('organizations.state_panel.no_matches') %>',
+					filter: '<%= t('organizations.state_panel.filter') %>'
+				};
+				var placesByKey = {};
+				placeLists.forEach(function (place) { placesByKey[place.key] = place; });
+				var spPinned = null;
+				var spHovered = null;
+
+				function spNormalize(text) {
+					return (text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+				}
+
+				function spRender(place, filterText) {
+					var $body = $('#state-panel .state-panel-body').empty();
+					var needle = spNormalize(filterText);
+					var rows = place.rackets.filter(function (racket) {
+						return !needle || spNormalize(racket.name).indexOf(needle) !== -1;
+					});
+					if (!rows.length) {
+						$('<div class="state-panel-empty"></div>').text(spLabels.noMatches).appendTo($body);
+						return;
+					}
+					rows.forEach(function (racket) {
+						var $row = $(racket.id ? '<a class="state-panel-row preloader-trigger"></a>' : '<div class="state-panel-row"></div>');
+						if (racket.id) $row.attr('href', '/organizations/show/' + racket.id);
+						$row.append($('<span class="state-panel-dot"></span>').css('background-color', racket.color || '#454157'));
+						$row.append($('<span class="state-panel-name"></span>').text(racket.name));
+						$row.append($('<span class="state-panel-type"></span>').text(racket.type || ''));
+						$body.append($row);
+					});
+				}
+
+				function spRefresh() {
+					if ($('#autocomplete-input').val() && $('#autocomplete-input').val().trim()) return;
+					var key = spHovered || spPinned;
+					var place = key ? placesByKey[key] : null;
+					if (!place) {
+						$('#state-panel').hide();
+						$('#autocomplete-box').show();
+						$('#org-entry-list').show();
+						return;
+					}
+					$('#autocomplete-box').hide();
+					$('#org-entry-list').hide();
+					var $panel = $('#state-panel').show();
+					$panel.toggleClass('is-pinned', spPinned === key);
+					$panel.find('.state-panel-title').text(place.name);
+					$panel.find('.state-panel-count').text(place.freq + ' ' + (place.freq === 1 ? spLabels.one : spLabels.other));
+					$panel.find('.state-panel-close').css('visibility', spPinned === key ? 'visible' : 'hidden');
+					$panel.find('.state-panel-view').attr('href', 'organizations_query/' + key);
+					spRender(place, $('#state-panel-filter').val());
+				}
+				window.spRefresh = spRefresh;
+
+				$('#state-panel-filter').on('input', function () { spRefresh(); });
+
+				$('#state-panel .state-panel-close').on('click', function (event) {
+					event.preventDefault();
+					spPinned = null;
+					spRefresh();
+				});
+
 				var data = [
 					<% @placeArr.each do |place| %>
 						{
@@ -26,7 +92,7 @@
 							<% else %>
 								full_code:'<%= place[:full_code] %>',
 							<% end %>
-							value:<%= place[:coalition] %>, rackets:'<% place[:rackets][0..@racketLimit].each do |racket|%><span style="color:<%= racket[:color]%>; font-size:12px">- <%= racket[:name][0..32] %><% if racket[:name].length > 33 %>...<% end %><span><br><br><% end %><% if place[:rackets].length > @racketLimit %><span style="font-size:12px">...</span><% end %>',
+							value:<%= place[:coalition] %>,
 							freq:<%= place[:freq]%>, 
 							<% if place[:freq] == 1 %>
 								string:'<%= t('organizations.org_word', count: 1) %>'
@@ -88,25 +154,31 @@
 				            	color: '#454157'	
 				            }]
 				        },
-				        <% if @checkedStates.length != 1 %>
-					        plotOptions: {
+				        					        plotOptions: {
 					        	series: {
-					        		className: "preloader-trigger",
 					        		point: {
 					        			events: {
-					        				<% if session[:membership] > 3 %>
-						        				click: function() {
-						        					$('#preloader').removeClass('preloader-disappear')
-						        					var urlString = 'organizations_query/'+this.code;
-						        					window.location = urlString;
-						        				}
-					        				<% end %>
+					        				mouseOver: function() {
+					        					var key = this.code || this.full_code;
+					        					spHovered = placesByKey[key] ? key : null;
+					        					spRefresh();
+					        				},
+					        				mouseOut: function() {
+					        					spHovered = null;
+					        					spRefresh();
+					        				},
+					        				click: function() {
+					        					var key = this.code || this.full_code;
+					        					if (!placesByKey[key]) return;
+					        					spPinned = (spPinned === key) ? null : key;
+					        					spRefresh();
+					        				}
 					        			}
 					        		}
 					        	}
 					        },
-					    <% end %>
-				        series: [{
+
+series: [{
 				            data: data,
 				            <% if @checkedStates.length != 1 %>
 				            	joinBy: 'code',
@@ -123,13 +195,10 @@
 					                borderColor: '#424242'
 				                }
 				            },
-				            <% if @checkedStates.length != 1 && session[:membership] > 3 %>
-				            	cursor: 'pointer',
-				            <% end %>
+				            cursor: 'pointer',
 				            tooltip: {
 				            	borderWidth: 0,
-				            	headerFormat: '<span style="font-size:14px; color:#A09EAB">{point.key}</span><br>',
-				            	pointFormat: '<div style="padding-bottom:14px"><span style="color:#A09EAB; font-size:14px">{point.freq} {point.string}:</span></div><br><div>{point.rackets}</div>',
+				            	pointFormatter: function () { return '<span style="font-size:14px; color:#454157">' + this.name + '</span><br><span style="font-size:12px; color:#A09EAB">' + this.options.freq + ' ' + this.options.string + '</span>'; },
 				            	style: {
 				            		pointerEvents: 'auto'
 				            	},
@@ -261,7 +330,7 @@
 								</div>
 								<div class="col l5 m12">
 									<% if session[:membership] > 2 %>
-										<div id="autocomplete-box" class="col s12">
+										<div id="autocomplete-box" class="col s12" data-empty="<%= t('organizations.autocomplete.empty') %>" data-searching="<%= t('organizations.autocomplete.searching') %>" data-error="<%= t('organizations.autocomplete.error') %>" data-total="<%= t('organizations.autocomplete.total') %>">
 											<div class="col s1">
 												<i id="autocomplete-icon" class="material-icons paletton-red-text">search</i>
 											</div>
@@ -272,12 +341,31 @@
 									<% end %>
 									<div id="new-entry-list">
 									</div>
-									<div id="org-entry-list" class="org-entry-display">
-										<table id="org-table" class="highlight">
+									<div id="state-panel" class="state-panel" style="display:none">
+										<div id="state-panel-box" class="state-panel-box">
+											<div class="col s1">
+												<i id="state-panel-icon" class="material-icons paletton-red-text">search</i>
+											</div>
+											<div class="col s9">
+												<input id="state-panel-filter" type="text" placeholder="<%= t('organizations.state_panel.filter') %>">
+											</div>
+										</div>
+										<div class="state-panel-header">
+											<span class="state-panel-title"></span>
+											<span class="state-panel-count"></span>
+											<% if @checkedStates.length != 1 && session[:membership] > 3 %>
+												<a href="#" class="state-panel-view btn-small paletton-red white-text"><%= t('organizations.state_panel.view') %></a>
+											<% end %>
+											<a href="#" class="state-panel-close" title="<%= t('organizations.state_panel.close') %>"><i class="material-icons">close</i></a>
+										</div>
+										<div class="state-panel-body"></div>
+									</div>
+<div id="org-entry-list" class="org-entry-display">
+										<table id="org-table" class="highlight" style="width:100%">
 											<thead>
 												<tr class="center-align">
-													<th class="center-align" style="width:80%"><%= t('organizations.table.name') %></th>
-													<th class="center-align" style="width:20%"><%= t('organizations.table.type') %></th>
+													<th class="left-align" style="width:80%"><%= t('organizations.table.name') %></th>
+													<th class="left-align" style="width:20%"><%= t('organizations.table.type') %></th>
 												</tr>
 											</thead>
 											<tbody>
@@ -342,7 +430,7 @@
 										<br>
 										<% unless @n <= @page_scope %>
 											<div id="org-paginator" class="center">
-												<a id="back-two-pages" class="btn-small page-btn bold center-align white paletton-grey-text p18" style="display:none"><</a>
+												<a id="back-two-pages" class="btn-small page-btn bold center-align white paletton-grey-text p18" style="display:none"><i class="material-icons">chevron_left</i></a>
 												<% (1..@numberOfPages+1).each do |x| %>
 													<a id="page-<%= x%>-marker" class="btn-small page-btn page-number-button bold center-align
 														<% if x == 1 %>
@@ -357,7 +445,7 @@
 													data="<%= x %>" dataPlus="<%= @numberOfPages+1 %>" ><%= x %></a>
 												<% end %>
 												<% unless @numberOfPages < 2 %>
-													<a id="forward-two-pages" class="btn-small white page-btn bold center-align paletton-grey-text p18">></a>
+													<a id="forward-two-pages" class="btn-small white page-btn bold center-align paletton-grey-text p18"><i class="material-icons">chevron_right</i></a>
 												<% end %>
 											</div>
 										<% end %>

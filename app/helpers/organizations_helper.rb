@@ -137,28 +137,78 @@ module OrganizationsHelper
     key ? t(key) : level
   end
 
-  # Ligas principales (Banda, Mafia, Cártel): en inglés se usa la traducción; en español el dato guardado
+  # Ligas y subligas (nombre guardado en la base) -> clave de traducción en org_league (es/en)
   LEAGUE_KEYS = {
     "Banda" => "gang",
     "Mafia" => "mafia",
     "Cártel" => "cartel",
+    "Brazo armado" => "armed_wing",
+    "Célula" => "cell",
+    "Escisión" => "split",
+    "Pandilla" => "street_gang",
   }.freeze
 
   def league_name(league)
     return nil unless league
     key = LEAGUE_KEYS[league.name]
-    key && I18n.locale == :en ? t("org_league.#{key}.name") : league.name
+    key ? t("org_league.#{key}.name") : league.name
   end
 
   def league_description(league)
     return nil unless league
     key = LEAGUE_KEYS[league.name]
-    key && I18n.locale == :en ? t("org_league.#{key}.description") : league.description
+    key ? t("org_league.#{key}.description") : league.description
   end
 
   # Tipo de organización guardado como texto (columna league)
   def league_label(text)
     key = LEAGUE_KEYS[text.to_s]
-    key && I18n.locale == :en ? t("org_league.#{key}.name") : text
+    key ? t("org_league.#{key}.name") : text
   end
+
+  # Texto para búsquedas sin acentos ni distinción de mayúsculas (ñ -> n)
+  def search_normalize(text)
+    text.to_s.unicode_normalize(:nfd).gsub(/\p{Mn}/, '').downcase
+  end
+
+# Actividades criminales: etiqueta (nombre corto o nombre) y orden alfabético según el idioma
+# Actividades criminales (nombre en la base -> clave en org_activity de en.yml)
+ACTIVITY_KEYS = {
+  "Actos de terrorismo" => "terrorism",
+  "Autogobierno penitenciario" => "prison_self_governance",
+  "Contrabando de mercancías" => "smuggling",
+  "Delitos contra fauna-flora silvestre" => "illegal_logging",
+  "Extorsión" => "extortion",
+  "Fraude" => "fraud",
+  "Lavado de dinero" => "money_laundering",
+  "Mercado Ilícito de Hidrocarburos" => "fuel_theft",
+  "Narcomenudeo" => "retail_drug_dealing",
+  "Narcotráfico" => "drug_trafficking",
+  "Piratería" => "piracy",
+  "Robo a casa habitación" => "home_burglary",
+  "Robo a comercio" => "commercial_robbery",
+  "Robo de ferrocarril" => "train_robbery",
+  "Robo de transportistas" => "cargo_hijacking",
+  "Robo de vehículo" => "vehicle_theft",
+  "Trata y tráfico de personas" => "human_trafficking",
+  "Tráfico de armas" => "arms_trafficking",
+  "Vandalismo" => "vandalism",
+}.freeze
+
+def activity_label(division)
+  key = ACTIVITY_KEYS[division.name]
+  return t("org_activity.#{key}") if key && I18n.locale == :en
+  division.shortname.presence || division.name
+end
+
+def activities_sorted(divisions)
+  divisions.sort_by { |d| activity_sort_key(activity_label(d)) }
+end
+
+def activity_sort_key(text)
+  base = text.to_s.unicode_normalize(:nfd).downcase
+  base = base.gsub("ñ", "nn") if I18n.locale == :es # ñ se ordena entre "nm" y "no"
+  base.gsub(/p{Mn}/, "")
+end
+
 end

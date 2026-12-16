@@ -51,8 +51,11 @@ module ApplicationHelper
 
 	def get_specific_quarters(years, unit)
 		myQuarters = []
+		# Años y trimestres en una sola consulta, y trimestres con leads en una sola consulta
+		yearsById = Year.where(id: years.map { |y| y["id"] }).includes(:quarters).index_by(&:id)
+		quartersWithLeads = unit == "leads" ? Lead.joins(event: :month).distinct.pluck("months.quarter_id").to_set : nil
 		years.each{|thisYear|
-			year = Year.find(thisYear["id"])
+			year = yearsById[thisYear["id"]]
 			year.quarters.sort.each {|quarter|
 			if  unit == "victims"
 				unless quarter.victims.empty?
@@ -63,7 +66,7 @@ module ApplicationHelper
 					myQuarters.push(quarter)
 				end
 			elsif unit == "leads"
-				unless quarter.leads.empty?
+				if quartersWithLeads.include?(quarter.id)
 					myQuarters.push(quarter)
 				end		
 			end

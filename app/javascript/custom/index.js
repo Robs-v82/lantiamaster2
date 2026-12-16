@@ -41,41 +41,122 @@ function vanish() {
 	}
 	slideVanish()
 
-	// AUTOCOMPLETE - Search organizations
-	function searchOrganizations() {
-		var searchTerm = $('#autocomplete-input').val().trim();
-		if (!searchTerm || searchTerm.length === 0) {
-			searchTerm = 'Xp987jy';
-		}
+	// AUTOCOMPLETE - Búsqueda de organizaciones (sin acentos; nombre, siglas y nombres alternos)
+	var autocompleteTimer = null;
+	var autocompleteRequest = null;
+	var autocompleteItems = [];
+	var autocompleteActive = -1;
 
-		$.ajax({
+	function acNormalize(text) {
+		return (text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+	}
+
+	// Devuelve el texto con la coincidencia resaltada (ignora acentos)
+	function acHighlight(text, term) {
+		var source = text || '';
+		var normalized = '';
+		var positions = [];
+		for (var i = 0; i < source.length; i++) {
+			var base = acNormalize(source.charAt(i));
+			for (var j = 0; j < base.length; j++) {
+				normalized += base.charAt(j);
+				positions.push(i);
+			}
+		}
+		var needle = acNormalize(term);
+		var at = needle.length ? normalized.indexOf(needle) : -1;
+		if (at === -1) {
+			return document.createTextNode(source);
+		}
+		var start = positions[at];
+		var end = positions[at + needle.length - 1] + 1;
+		var wrapper = document.createElement('span');
+		wrapper.appendChild(document.createTextNode(source.slice(0, start)));
+		var mark = document.createElement('mark');
+		mark.textContent = source.slice(start, end);
+		wrapper.appendChild(mark);
+		wrapper.appendChild(document.createTextNode(source.slice(end)));
+		return wrapper;
+	}
+
+	function acShowState(message) {
+		$('#new-entry-list').empty();
+		$('<div class="org-ac-state"></div>').text(message).appendTo('#new-entry-list');
+		$('#org-entry-list').hide();
+		$('#state-panel').hide();
+	}
+
+	function acSetActive(index) {
+		var $items = $('#new-entry-list .org-ac-item');
+		if (!$items.length) return;
+		autocompleteActive = (index + $items.length) % $items.length;
+		$items.removeClass('is-active').eq(autocompleteActive).addClass('is-active');
+	}
+
+	function acRender(response, term) {
+		var labels = $('#autocomplete-box').data();
+		var $box = $('#new-entry-list').empty();
+		var $panel = $('<div class="org-autocomplete"></div>');
+		autocompleteItems = response.items;
+		autocompleteActive = -1;
+		$('#org-entry-list').hide();
+		$('#state-panel').hide();
+
+		$('<div class="org-ac-state"></div>')
+			.text(String(labels.total).replace('%{count}', response.total))
+			.appendTo($panel);
+
+		autocompleteItems.forEach(function(org, index) {
+			var $link = $('<a class="org-ac-item preloader-trigger"></a>')
+				.attr('href', '/organizations/show/' + org.id)
+				.attr('data-index', index)
+				.on('mouseenter', function() { acSetActive(index); });
+			var $body = $('<span class="org-ac-body"></span>');
+			$body.append($('<span class="org-ac-name"></span>').append(acHighlight(org.name, term)));
+			$link.append(
+				$('<span class="org-ac-dot"></span>').css('background-color', org.color || '#9e9e9e'),
+				$body,
+				$('<span class="org-ac-type"></span>').text(org.type || '')
+			);
+			$panel.append($link);
+		});
+		$box.append($panel);
+	}
+
+	function searchOrganizations() {
+		var term = $('#autocomplete-input').val().trim();
+		var labels = $('#autocomplete-box').data();
+		if (autocompleteRequest) {
+			autocompleteRequest.abort();
+			autocompleteRequest = null;
+		}
+		if (!term) {
+			$('#new-entry-list').empty();
+			autocompleteItems = [];
+			if (window.spRefresh) { window.spRefresh(); } else { $('#org-entry-list').show(); }
+			return;
+		}
+		acShowState(labels.searching);
+		autocompleteRequest = $.ajax({
 			type: 'GET',
 			dataType: 'json',
-			url: '/organizations/get_cartels/' + encodeURIComponent(searchTerm),
-			data: $(this).serialize(),
+			url: '/organizations/get_cartels/' + encodeURIComponent(term),
 			success: function(response) {
-				if (response && Array.isArray(response) && response.length > 0) {
-					$('#org-entry-list').hide();
-					var startHTML = '<div id="org-entry-list" class="org-entry-display"><table id="org-table" class="highlight"><tbody>';
-					var myRows = '';
-					for (var i = 0; i < response.length; i++) {
-						var org = response[i];
-						myRows += '<tr><td><a class="preloader-trigger" href="/organizations/show/' + org.id + '">' + org.name + '</a></td></tr>';
-					}
-					var endHTML = '</tbody></table></div>';
-					var newHTML = startHTML + myRows + endHTML;
-					$('#new-entry-list').html(newHTML);
-				} else {
-					$('#new-entry-list').html('');
-					$('#org-entry-list').show();
+				autocompleteRequest = null;
+				if (!response || !response.items || response.items.length === 0) {
+					acShowState(labels.empty);
+					return;
 				}
+				acRender(response, term);
 			},
-			error: function(xhr, status, error) {
-				console.error('Error searching organizations:', error);
-				$('#new-entry-list').html('<p class="error-message">Error al buscar organizaciones</p>');
+			error: function(xhr, status) {
+				autocompleteRequest = null;
+				if (status === 'abort') return;
+				console.error('Error searching organizations:', status);
+				acShowState(labels.error);
 			}
 		});
-	}	
+	}
 
 	// TEST JQUERY	
 	$("#jquery-test").click(function(){
@@ -251,6 +332,7 @@ function vanish() {
 	// MAPS NAVIGATION
 	$('#back-to-general-map').click(function() {
 		$('.geo-distribution-display').hide();
+		$('#general-map').parent().show();
 		$('#general-map').show();
 		return false
 	})
@@ -282,9 +364,29 @@ function vanish() {
 		tabInit()
 	});
 
-	// ORGANIZATION AUTOCOMPLETE - Search on keyup
-	$('#autocomplete-input').on('keyup', function() {
-		searchOrganizations();
+	// ORGANIZATION AUTOCOMPLETE - Búsqueda con espera, teclado y Escape
+	$('#autocomplete-input').on('keyup', function(event) {
+		if (['ArrowDown', 'ArrowUp', 'Enter', 'Escape'].indexOf(event.key) !== -1) return;
+		clearTimeout(autocompleteTimer);
+		autocompleteTimer = setTimeout(searchOrganizations, 250);
+	});
+
+	$('#autocomplete-input').on('keydown', function(event) {
+		var $items = $('#new-entry-list .org-ac-item');
+		if (event.key === 'ArrowDown') {
+			event.preventDefault();
+			acSetActive(autocompleteActive + 1);
+		} else if (event.key === 'ArrowUp') {
+			event.preventDefault();
+			acSetActive(autocompleteActive - 1);
+		} else if (event.key === 'Enter' && autocompleteActive >= 0 && $items.length) {
+			event.preventDefault();
+			window.location.href = $items.eq(autocompleteActive).attr('href');
+		} else if (event.key === 'Escape') {
+			clearTimeout(autocompleteTimer);
+			$('#autocomplete-input').val('');
+			searchOrganizations();
+		}
 	});
 
 	// PAGES
