@@ -699,10 +699,10 @@
                   <% relaciones.each do |rel| %>
                     <% if rel.member_a_id == member.id %>
                       <% otro = rel.member_b %>
-                      <% rel_label = rel.role_a_gender %>
+                      <% rel_label = link_label(rel.role_a_gender) %>
                     <% else %>
                       <% otro = rel.member_a %>
-                      <% rel_label = rel.role_b_gender %>
+                      <% rel_label = link_label(rel.role_b_gender) %>
                     <% end %>
 
                     <%# Preferir criminal_role para describir a la contraparte (fallback a la función existente si estuviera definida) %>
@@ -719,7 +719,7 @@
                     %>
                     <% otro_org_name = t('members_outcome.criminal_org_tbd') if otro_org_name == "Por definir" %>
                     <% parts = [] %>
-                    <% parts << otro_group if otro_group.present? %>
+                    <% parts << outcome_label(otro_group) if otro_group.present? %>
                     <% parts << otro_org_name if otro_org_name.present? %>
 
                     <li>

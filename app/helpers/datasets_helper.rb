@@ -82,6 +82,42 @@ module DatasetsHelper
 		"Sin definir" => "members_outcome.labels.undefined",
 	}.freeze
 
+	# Vínculos entre members: el texto guardado está en español (masculino y femenino); en inglés se traduce con members_outcome.link_types
+	LINK_TYPE_KEYS = {
+		"Padre" => "father", "Madre" => "mother",
+		"Hijo" => "son", "Hija" => "daughter",
+		"Abuelo" => "grandfather", "Abuela" => "grandmother",
+		"Nieto" => "grandson", "Nieta" => "granddaughter",
+		"Tio" => "uncle", "Tia" => "aunt",
+		"Sobrino" => "nephew", "Sobrina" => "niece",
+		"Primo" => "cousin", "Prima" => "cousin",
+		"Hermano" => "brother", "Hermana" => "sister",
+		"Esposo" => "husband", "Esposa" => "wife",
+		"Conyuge" => "spouse", "Pareja" => "partner",
+		"Socio" => "partner", "Socia" => "partner",
+		"Suegro" => "father_in_law", "Suegra" => "mother_in_law",
+		"Yerno" => "son_in_law", "Nuera" => "daughter_in_law",
+		"Cuñado" => "brother_in_law", "Cuñada" => "sister_in_law",
+		"Padrino" => "godfather", "Madrina" => "godmother",
+		"Ahijado" => "godson", "Ahijada" => "goddaughter",
+		"Compadre" => "compadre", "Comadre" => "comadre",
+		"Abogado" => "lawyer", "Abogada" => "lawyer",
+		"Defendido" => "client", "Defendida" => "client",
+		"Jefe" => "boss", "Jefa" => "boss",
+		"Colaborador" => "collaborator", "Colaboradora" => "collaborator",
+		"Asociado" => "associate", "Asociada" => "associate",
+		"Allegado" => "close_associate", "Allegada" => "close_associate",
+		"Compañero" => "companion", "Compañera" => "companion",
+		"Enlace" => "liaison",
+		"Amigo" => "friend", "Amiga" => "friend",
+	}.freeze
+
+	def link_label(text)
+		key = LINK_TYPE_KEYS[text.to_s.strip]
+		return text unless key && I18n.locale == :en
+		t("members_outcome.link_types.#{key}")
+	end
+
 	def outcome_label(text)
 		key = OUTCOME_LABEL_KEYS[text.to_s]
 		key ? t(key) : text
