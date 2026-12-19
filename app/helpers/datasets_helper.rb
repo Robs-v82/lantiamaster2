@@ -61,6 +61,7 @@ module DatasetsHelper
 		when "sin suscripción" then I18n.t('members_search.levels.none')
 		when "prueba" then I18n.t('members_search.levels.trial')
 		when "pruebas" then I18n.t('members_search.levels.trials')
+		when "ilimitada" then I18n.t('members_search.levels.unlimited')
 		else level
 		end
 	end

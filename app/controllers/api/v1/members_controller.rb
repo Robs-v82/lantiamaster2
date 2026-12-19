@@ -13,9 +13,9 @@ def search
   suscription = set_suscription(current_api_user)
   ensure_trial_status!(current_api_user)
   info = consultas_en_periodo(current_api_user)
-  remaining = [suscription[:points] - info[:total_org], 0].max
+  remaining = suscription[:unlimited] ? nil : [suscription[:points] - info[:total_org], 0].max
 
-  if info[:total_org] >= suscription[:points]
+  if !suscription[:unlimited] && info[:total_org] >= suscription[:points]
     return render_api_error(
       status: :too_many_requests,
       code: "rate_limit_exceeded",

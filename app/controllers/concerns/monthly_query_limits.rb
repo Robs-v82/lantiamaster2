@@ -9,7 +9,7 @@ module MonthlyQueryLimits
     level = org.search_level.to_i
     start_at = org.subscription_started_at || Time.current
 
-    if level.between?(1, 5) || level == 9
+    if level.between?(1, 5) || level == 9 || level == 10
       inicio = start_at
       fin    = start_at + 1.year
 
@@ -79,6 +79,7 @@ module MonthlyQueryLimits
     when 7 then { level: "pruebas", points: 500, period: :two_weeks, renewable: false }
     when 8 then { level: "pruebas", points: 300, period: :week, renewable: false }
     when 9 then { level: "F", points: 100, period: :year }
+    when 10 then { level: "ilimitada", points: nil, period: :year, unlimited: true }
     else
       { level: "sin suscripción", points: 0, period: :none }
     end
@@ -87,6 +88,8 @@ module MonthlyQueryLimits
   def enforce_query_limit!(user) # (si quieres, luego lo renombramos)
     suscription = set_suscription(user)
     info = consultas_en_periodo(user)
+
+    return true if suscription[:unlimited]
 
     if info[:total_org] >= suscription[:points]
       session[:plan_limit_error] = true

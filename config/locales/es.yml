@@ -337,6 +337,10 @@ es:
       none: "sin suscripción"
       trial: "prueba"
       trials: "pruebas"
+      unlimited: "ilimitada"
+    kpi:
+      you: "Tus consultas"
+    unlimited_until: "%{organization} tiene consultas ilimitadas hasta el %{date}."
     errors:
       password: "Lo sentimos. El correo o la contraseña no corresponden a ningún usuario registrado."
       plan_limit_1: "Has rebasado el límite de consultas de tu plan."

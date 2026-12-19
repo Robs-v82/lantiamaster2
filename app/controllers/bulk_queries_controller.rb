@@ -153,9 +153,9 @@ class BulkQueriesController < ApplicationController
       )
       suscription = set_suscription(user)
       info = consultas_en_periodo(user)
-      remaining = suscription[:points] - info[:total_org]
+      remaining = suscription[:unlimited] ? nil : suscription[:points] - info[:total_org]
 
-      if effective_queries.size > remaining
+      if !suscription[:unlimited] && effective_queries.size > remaining
         return render json: {
           success: false,
           message: "No tienes consultas suficientes. Necesitas #{effective_queries.size} pero solo tienes #{remaining} disponibles. Escribe a contacto@lantiaintelligence.com para contratar más consultas.",
@@ -337,7 +337,7 @@ class BulkQueriesController < ApplicationController
       queries_without_matches = queries_results.count { |r| r[:result_count] == 0 }
       dataset_last_updated = Member.maximum(:updated_at)
       total_members = Member.joins(:hits).distinct.count
-      final_remaining = suscription[:points] - (info[:total_org] + effective_queries.size)
+      final_remaining = suscription[:unlimited] ? nil : suscription[:points] - (info[:total_org] + effective_queries.size)
 
       summary = {
         total_csv_rows: csv_rows.size,

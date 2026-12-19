@@ -169,7 +169,7 @@
       plotOptions: { pie: { allowPointSelect: true, cursor: 'pointer', dataLabels: { enabled: false }, showInLegend: true, innerSize: '40%', states: { inactive: { opacity: 1 } } } },
       series: [{
         data: [
-          { name: '<%= j t('members_search.chart.available') %>', y: <%= @suscription[:points] - @queries_info[:total] %>, color: '#E0E0E3', showInLegend: true },
+          { name: '<%= j t('members_search.chart.available') %>', y: <%= @suscription[:unlimited] ? 0 : @suscription[:points] - @queries_info[:total] %>, color: '#E0E0E3', showInLegend: true },
           { name: '<%= j t('members_search.chart.you') %>', y: <%= @queries_info[:usuario] %>, color: '#00B894', showInLegend: true },
           { name: '<%= j t('members_search.chart.other_users', organization: @user.member.organization.name) %>', y: <%= @queries_info[:organizacion] %>, color: '#0984E3', showInLegend: true }
         ],
@@ -627,12 +627,25 @@
                 <td>
                   <p><%= t('members_search.subscription') %> <span style="font-weight: 800;"><%= subscription_level_label(@suscription[:level]) %></span></p>
                   <br>
+                  <% if @suscription[:unlimited] %>
+                  <p>
+                    <%= t('members_search.unlimited_until', organization: @user.member.organization.name, date: l(@period_end.to_date, format: :day_month_year)) %>
+                  </p>
+                  <% else %>
                   <p>
                     <%= t('members_search.available_queries', organization: User.find(session[:user_id]).member.organization.name, count: @suscription[:points] - @queries_info[:total], date: l(@period_end.to_date, format: :day_month_year)) %>
                   </p>
+                  <% end %>
                 </td>
                 <td>
+                  <% if @suscription[:unlimited] %>
+                  <div style="max-width:200px; margin:0 auto; border:1px solid #E0E0E3; border-radius:0; padding:10px; text-align:center;">
+                    <div style="font-size:12px; color:#454157;"><%= t('members_search.kpi.you') %></div>
+                    <div style="font-size:26px; font-weight:800; color:#00B894;"><%= @queries_info[:usuario] %></div>
+                  </div>
+                  <% else %>
                   <div id="grafico-uso-consultas" style="height: 200px; max-width: 200px; margin: 0 auto;"></div>
+                  <% end %>
                 </td>
               </tr>
             </tbody>

@@ -131,6 +131,10 @@ en:
       none: "no subscription"
       trial: "trial"
       trials: "trials"
+      unlimited: "unlimited"
+    kpi:
+      you: "Your queries"
+    unlimited_until: "%{organization} has unlimited queries until %{date}."
     errors:
       password: "Sorry. The email or password does not match any registered user."
       plan_limit_1: "You have exceeded your plan's query limit."
