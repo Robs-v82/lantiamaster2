@@ -51,6 +51,17 @@ class UserMailer < ApplicationMailer
 	  # Si tu HTML muestra un solo vencimiento (@expires_at), usa el más estricto:
 	  @expires_at = [@verify_deadline, @reset_deadline].min
 
+	  # Usuarios de organizaciones solo-panel: correo con documentación adjunta
+	  if user.panel_only_access?
+	    attachments["Lantia_Compliance_Documentacion.pdf"] = {
+	      mime_type: "application/pdf",
+	      content: compliance_pdf_content
+	    }
+	    return mail to: user.mail,
+	                subject: "Activa tu cuenta y revisa la documentación – Lantia Intelligence",
+	                template_name: "welcome_activation_panel"
+	  end
+
 	  mail to: user.mail, subject: "Activa tu cuenta – Lantia Intelligence"
 	end
 
@@ -74,6 +85,19 @@ class UserMailer < ApplicationMailer
 	    subject: "Actualización de suscripción | Lantia Intelligence"
 	  )
 	end
-  
+
+	private
+
+	# PDF vigente de la documentación, generado con el mismo template que DocsController#compliance
+	def compliance_pdf_content
+	  html = ApplicationController.render(template: "docs/compliance", layout: "compliance_pdf", formats: [:html])
+	  WickedPdf.new.pdf_from_string(
+	    html,
+	    page_size: "A4",
+	    margin: { top: 15, bottom: 18, left: 12, right: 12 },
+	    footer: { center: "Lantia Compliance · Documentación · Página [page] de [topage]", font_size: 8 }
+	  )
+	end
+
 end
 

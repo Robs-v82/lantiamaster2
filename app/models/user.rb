@@ -94,6 +94,13 @@ class User < ApplicationRecord
     Access::MembershipGate.current_expiration(self)
   end
 
+  # Usuario cuya organización solo tiene acceso al panel de búsqueda (search_panel sin data_access)
+  def panel_only_access?
+    org = member&.organization
+    return false if org.nil?
+    org.search_panel == true && org.data_access != true
+  end
+
   def rotate_session_version!
     update_column(:session_version, SecureRandom.hex(16))
   end 
