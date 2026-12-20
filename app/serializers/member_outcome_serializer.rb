@@ -16,19 +16,66 @@ class MemberOutcomeSerializer
       exact_match: exact_match_payload,
       alias: (@m.alias || []),
       birthday: birthday_payload,
+      gender: @m.genero_texto,
       fake_identities: @m.fake_identities.map { |fi| { firstname: fi.firstname, lastname1: fi.lastname1, lastname2: fi.lastname2 } },
+      curp: MembersOutcomeData.curp_data(@m),
+      ofac: MembersOutcomeData.ofac_data(@m),
       titles: titles_payload,
       classification: { involved: @m.involved },
       rolegroup: @rolegroup,
+      role_in_org: role_in_org_payload,
+      role_in_crime: role_in_crime_payload,
       cartel: cartel_payload,
       cartel_designation: cartel_designation_payload,
+      state_designation: state_designation_payload,
+      probable_links: MembersOutcomeData.probable_links(@m),
       notes: @m.notes.map(&:story),
       appointments: appointments_payload,
-      hits: hits_payload
+      hits: hits_payload,
+      related_hits: related_hits_payload
     }
   end
 
   private
+
+  def role_in_org_payload
+    return nil unless @m.involved != false
+    data = MembersOutcomeData.role_in_org(@m)
+    { label: data[:label], lines: data[:lines] }
+  end
+
+  def role_in_crime_payload
+    return nil unless @m.involved == false
+    data = MembersOutcomeData.role_in_crime(@m)
+    { label: data[:label], lines: data[:lines] }
+  end
+
+  # Fila "Designación del Departamento de Estado" tal como la muestra la ficha (nil si no aplica)
+  def state_designation_payload
+    d = MembersOutcomeData.state_designation(@m)
+    return nil if d.nil?
+
+    {
+      organization: d[:organization],
+      status: d[:status],
+      source: d[:source],
+      relation: d[:relation],
+      name: d[:name],
+      date: d[:date]&.strftime("%Y-%m-%d")
+    }
+  end
+
+  def related_hits_payload
+    MembersOutcomeData.related_hits(@m).map do |hit, owner|
+      {
+        member: owner&.fullname,
+        date: hit.date&.strftime("%Y-%m-%d"),
+        link: hit.link.presence,
+        county: hit.town&.county&.name.presence,
+        state_shortname: hit.town&.county&.state&.shortname.presence
+      }
+    end
+  end
 
   def birthday_payload
     return nil if @m.birth_text.nil?
@@ -61,20 +108,14 @@ class MemberOutcomeSerializer
   end
 
   def cartel_designation_payload
-    c = cartel
-    return { status: "no_cartel" } unless c
-
-    if c.designation
-      { status: "designated", source: "self", name: c.name, date: c.designation_date&.strftime("%Y-%m-%d") }
-    elsif c.parent&.designation
-      { status: "designated", source: "parent", name: c.parent.name, date: c.parent.designation_date&.strftime("%Y-%m-%d"), relation: "subordinada a" }
-    elsif c.allies.present?
-      ally = Organization.where(id: c.allies).select(&:designation).first
-      if ally
-        { status: "designated", source: "ally", name: ally.name, date: ally.designation_date&.strftime("%Y-%m-%d"), relation: "aliada a" }
-      else
-        { status: "Organización sin vínculos de alianza o subordinación a cárteles designados como terroristas." }
-      end
+    d = MembersOutcomeData.designation(@m)
+    case d[:status]
+    when "no_cartel"
+      { status: "no_cartel" }
+    when "designated"
+      payload = { status: "designated", source: d[:source], name: d[:name], date: d[:date]&.strftime("%Y-%m-%d") }
+      payload[:relation] = (d[:relation] == "subordinate_to" ? "subordinada a" : "aliada a") if d[:relation]
+      payload
     else
       { status: "Organización sin vínculos de alianza o subordinación a cárteles designados como terroristas." }
     end

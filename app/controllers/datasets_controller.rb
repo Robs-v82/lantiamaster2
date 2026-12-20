@@ -801,319 +801,45 @@ class DatasetsController < ApplicationController
       pdf.move_down 4
     end
 
-    # Relaciones (consulta previa para posible ramificación)
-		relaciones = MemberRelationship
-		               .includes(
-		                 member_a: [:role, :organization, :criminal_link],
-		                 member_b: [:role, :organization, :criminal_link]
-		               )
-		               .where("member_a_id = :id OR member_b_id = :id", id: member.id)
-		               .where(<<~SQL)
-		                 EXISTS (
-		                   SELECT 1
-		                   FROM hits_members hm
-		                   WHERE hm.member_id = member_relationships.member_a_id
-		                 )
-		                 AND EXISTS (
-		                   SELECT 1
-		                   FROM hits_members hm
-		                   WHERE hm.member_id = member_relationships.member_b_id
-		                 )
-		               SQL
-
-    if member.involved == false
-      # === Rama Persona expuesta (vista: "Rol o vínculo con el crimen organizado")
-      rol_text = +""
-      rol_text << (cr || "Sin definir")
-
-      if cr == "Servicios lícitos"
-        role_name = member.role&.name.to_s.strip
-        extra_parts = []
-        extra_parts << role_name if role_name.present? && role_name != "Servicios lícitos"
-
-        if member.organization_id.present? && member.criminal_link_id.present? && member.organization_id != member.criminal_link_id
-          org_name = member.organization&.name.to_s.strip
-          extra_parts << org_name if org_name.present?
-        end
-
-        rol_text << "\n#{extra_parts.join(', ')}" if extra_parts.any?
-      end
-
-      if cr == "Autoridad expuesta" && member.appointments.empty? && member.role&.name.to_s.strip == "Regidor"
-        rol_text << "\nRegidor/funcionario municipal"
-
-        if member.organization_id.present? && member.criminal_link_id.present? && member.organization_id != member.criminal_link_id
-          muni = member.organization&.county&.name.to_s.strip
-          st   = member.organization&.county&.state&.shortname.to_s.strip
-          rol_text << " en #{muni}, #{st}" if muni.present? && st.present?
-        end
-      end
-
-      if cr == "Autoridad expuesta" && member.appointments.empty?
-        role_name = member.role&.name.to_s.strip
-
-        if role_name.present? && role_name != "Regidor" && role_name != cr
-          line2_parts = [role_name]
-
-          if member.organization_id.present? && member.criminal_link_id.present? && member.organization_id != member.criminal_link_id
-            org_name = member.organization&.name.to_s.strip
-            line2_parts << org_name if org_name.present?
-          end
-
-          rol_text << "\n#{line2_parts.join(', ')}"
-        end
-      end
-
-      pdf.table([["Rol o vínculo con el crimen organizado:", rol_text.strip]],
-                cell_style: { size: 10, padding: [4, 6, 4, 6] },
-                column_widths: [170, 330]) do
+    # === Reglas compartidas con la vista y la API (MembersOutcomeData) ===
+    relaciones = MembersOutcomeData.relationships(member)
+    cr = member.criminal_role.to_s.strip.presence
+    rol_crimen = MembersOutcomeData.role_in_crime(member)
+    rol_org = MembersOutcomeData.role_in_org(member)
+    designacion = MembersOutcomeData.state_designation(member)
+    vinculos = MembersOutcomeData.probable_links(member)
+    fila = ->(etiqueta, valor) do
+      pdf.table([[etiqueta, valor]], cell_style: { size: 10, padding: [4, 6, 4, 6] }, column_widths: [170, 330]) do
         row(0).columns(0).font_style = :bold
       end
-
-      # Probables vínculos (si existen), si no, la vista muestra Organización/Designación
-      if relaciones.any?
-				vinculos = relaciones.map do |rel|
-				  if rel.member_a_id == member.id
-				    otro = rel.member_b
-				    rel_label = rel.role_a_gender
-				  else
-				    otro = rel.member_a
-				    rel_label = rel.role_b_gender
-				  end
-
-				  otro_group = otro.criminal_role.to_s.strip.presence
-				  otro_org_name =
-				    if otro.criminal_link.present?
-				      otro.criminal_link.name.to_s.strip
-				    else
-				      otro.organization&.name.to_s.strip
-				    end
-
-				  otro_org_name = "organización por definir" if otro_org_name == "Por definir"
-
-				  parts = []
-				  parts << otro_group if otro_group.present?
-				  parts << otro_org_name if otro_org_name.present?
-
-				  "-#{rel_label} de #{[otro.firstname, otro.lastname1, otro.lastname2].map(&:to_s).map(&:strip).reject(&:empty?).join(' ')}, " \
-				  "#{parts.join(', ')}"
-				end.join("\n")
-      else
-        # Bloque Organización + Designación (como en el else de la vista)
-        org_name = cartel&.name || "Sin definir"
-        pdf.table([["Organización:", org_name]],
-                  cell_style: { size: 10, padding: [4, 6, 4, 6] },
-                  column_widths: [170, 330]) { row(0).columns(0).font_style = :bold }
-
-        cartel_designado = nil
-        cartel_fuente = nil
-        cartel_fuente_tipo = nil
-
-        if cartel&.designation
-          cartel_designado = cartel
-				elsif (ancestro_designado = designated_ancestor_for(cartel)).present?
-				  cartel_designado = ancestro_designado
-				  cartel_fuente = cartel_designado.name
-				  cartel_fuente_tipo = "subordinada a"
-        elsif cartel&.allies.present?
-          aliadas_designadas = Organization.where(id: cartel.allies).select(&:designation)
-          if aliadas_designadas.any?
-            cartel_designado = aliadas_designadas.first
-            cartel_fuente = cartel_designado.name
-            cartel_fuente_tipo = "aliada a"
-          end
-        end
-
-        designacion_text =
-          if cartel_designado.present? && cartel_fuente.nil?
-            "Cártel designado como terrorista.\n" \
-            "#{cartel_designado.designation_date.strftime('%d/%m/%Y')}"
-          elsif cartel_designado.present? && cartel_fuente_tipo.present?
-            "Organización #{cartel_fuente_tipo} #{cartel_fuente}\n" \
-            "Cártel designado como terrorista.\n" \
-            "#{cartel_designado.designation_date.strftime('%d/%m/%Y')}"
-          else
-            "Organización sin vínculos de alianza o subordinación a cárteles designados como terroristas."
-          end
-
-        pdf.table([["Designación del Departamento de Estado:", designacion_text]],
-                  cell_style: { size: 10, padding: [4, 6, 4, 6] },
-                  column_widths: [170, 330]) { row(0).columns(0).font_style = :bold }
-      end
-    else
-      # === Rama Persona señalada
-      org_name = cartel&.name || "Sin definir"
-      pdf.table([["Organización:", org_name]],
-                cell_style: { size: 10, padding: [4, 6, 4, 6] },
-                column_widths: [170, 330]) { row(0).columns(0).font_style = :bold }
-
-      cartel_designado = nil
-      cartel_fuente = nil
-      cartel_fuente_tipo = nil
-
-      if cartel&.designation
-        cartel_designado = cartel
-			elsif (ancestro_designado = designated_ancestor_for(cartel)).present?
-			  cartel_designado = ancestro_designado
-			  cartel_fuente = cartel_designado.name
-			  cartel_fuente_tipo = "subordinada a"
-      elsif cartel&.allies.present?
-        aliadas_designadas = Organization.where(id: cartel.allies).select(&:designation)
-        if aliadas_designadas.any?
-          cartel_designado = aliadas_designadas.first
-          cartel_fuente = cartel_designado.name
-          cartel_fuente_tipo = "aliada a"
-        end
-      end
-
-      designacion_text =
-        if cartel_designado.present? && cartel_fuente.nil?
-          "Cártel designado como terrorista.\n" \
-          "#{cartel_designado.designation_date.strftime('%d/%m/%Y')}"
-        elsif cartel_designado.present? && cartel_fuente_tipo.present?
-          "Organización #{cartel_fuente_tipo} #{cartel_fuente}\n" \
-          "Cártel designado como terrorista.\n" \
-          "#{cartel_designado.designation_date.strftime('%d/%m/%Y')}"
-        else
-          "Organización sin vínculos de alianza o subordinación a cárteles designados como terroristas."
-        end
-
-      pdf.table([["Designación del Departamento de Estado:", designacion_text]],
-                cell_style: { size: 10, padding: [4, 6, 4, 6] },
-                column_widths: [170, 330]) { row(0).columns(0).font_style = :bold }
-
-      # Rol o vínculo con la organización (mismas ramas que la vista)
-      rol_org_text = +""
-      rol_org_text << (cr || "Sin definir")
-
-      if cr == "Autoridad vinculada" && member.appointments.empty? && member.role&.name.to_s.strip == "Regidor"
-        rol_org_text << "\nRegidor/funcionario municipal"
-
-        if member.organization_id.present? && member.criminal_link_id.present? && member.organization_id != member.criminal_link_id
-          muni = member.organization&.county&.name.to_s.strip
-          st   = member.organization&.county&.state&.shortname.to_s.strip
-          rol_org_text << " en #{muni}, #{st}" if muni.present? && st.present?
-        end
-      end
-
-      if cr == "Autoridad vinculada" && member.appointments.empty?
-        role_name = member.role&.name.to_s.strip
-
-        if role_name.present? && role_name != "Regidor" && !["Autoridad vinculada", "Autoridad cooptada"].include?(role_name)
-          line2_parts = [role_name]
-
-          if member.organization_id.present? && member.criminal_link_id.present? && member.organization_id != member.criminal_link_id
-            org_name = member.organization&.name.to_s.strip
-            line2_parts << org_name if org_name.present?
-          end
-
-          rol_org_text << "\n#{line2_parts.join(', ')}"
-        end
-      end
-
-      if cr == "Socio" && member.organization_id.present? && member.criminal_link_id.present? && member.organization_id != member.criminal_link_id
-        org_name = member.organization&.name.to_s.strip
-        rol_org_text << "\n#{org_name}" if org_name.present?
-      end
-
-      pdf.table([["Rol o vínculo con la organización:", rol_org_text]],
-                cell_style: { size: 10, padding: [4, 6, 4, 6] },
-                column_widths: [170, 330]) { row(0).columns(0).font_style = :bold }
+    end
+    texto_rol = ->(datos) do
+      texto = +datos[:label].to_s
+      datos[:lines].each { |linea| texto << "\n#{linea}" }
+      texto
     end
 
-		# === Relaciones (independiente de involved) ===
-		if member.involved == false && relaciones.any?
-		  vinculos = relaciones.map do |rel|
-		    if rel.member_a_id == member.id
-		      otro = rel.member_b
-		      rel_label = rel.role_a_gender
-		    else
-		      otro = rel.member_a
-		      rel_label = rel.role_b_gender
-		    end
+    if member.involved == false
+      fila.call(I18n.t("members_outcome.role_in_crime"), texto_rol.call(rol_crimen))
 
-		    otro_group = otro.criminal_role.to_s.strip.presence
+      if vinculos.any?
+        texto = vinculos.map do |v|
+          "-#{v[:relation]} #{I18n.t('members_outcome.of')} #{v[:name]}, #{[v[:group], v[:organization]].compact.join(', ')}"
+        end.join("\n")
+        fila.call(I18n.t("members_outcome.probable_links", name: member.firstname), texto)
+      else
+        fila.call(I18n.t("members_outcome.org_label"), cartel&.name || I18n.t("members_outcome.labels.undefined"))
+      end
 
-		    otro_org_name =
-		      if otro.criminal_link.present?
-		        otro.criminal_link.name.to_s.strip
-		      else
-		        otro.organization&.name.to_s.strip
-		      end
+      if designacion.present?
+        fila.call(I18n.t("members_outcome.state_designation"), MembersOutcomeData.designation_text(designacion))
+      end
+    else
+      fila.call(I18n.t("members_outcome.org_label"), cartel&.name || I18n.t("members_outcome.labels.undefined"))
+      fila.call(I18n.t("members_outcome.state_designation"), MembersOutcomeData.designation_text(designacion))
+      fila.call(I18n.t("members_outcome.role_in_org"), texto_rol.call(rol_org))
+    end
 
-		    otro_org_name = "organización por definir" if otro_org_name == "Por definir"
-
-		    parts = []
-		    parts << otro_group if otro_group.present?
-		    parts << otro_org_name if otro_org_name.present?
-
-		    "-#{rel_label} de #{[otro.firstname, otro.lastname1, otro.lastname2].map(&:to_s).map(&:strip).reject(&:empty?).join(' ')}, " \
-		    "#{parts.join(', ')}"
-		  end.join("\n")
-
-		  pdf.table([["Probables vínculos de #{member.firstname}:", vinculos]],
-		            cell_style: { size: 10, padding: [4, 6, 4, 6] },
-		            column_widths: [170, 330]) do
-		    row(0).columns(0).font_style = :bold
-		  end
-
-			relacion_orgs = relaciones.map do |rel|
-			  otro = rel.member_a_id == member.id ? rel.member_b : rel.member_a
-
-			  if otro.criminal_link.present?
-			    otro.criminal_link.name.to_s.strip
-			  else
-			    otro.organization&.name.to_s.strip
-			  end
-			end.reject(&:blank?).uniq
-
-			relacion_unica_nombre = relacion_orgs.size == 1 ? relacion_orgs.first : nil
-			relacion_unica_nombre = nil if relacion_unica_nombre == "Por definir"
-
-			relacion_cartel = nil
-			relacion_cartel_designado = nil
-			relacion_fuente = nil
-			relacion_fuente_tipo = nil
-
-			if relacion_unica_nombre.present?
-			  relacion_cartel = Organization.find_by(name: relacion_unica_nombre)
-
-			  if relacion_cartel&.designation
-			    relacion_cartel_designado = relacion_cartel
-			  elsif (ancestro_designado = designated_ancestor_for(relacion_cartel)).present?
-			    relacion_cartel_designado = ancestro_designado
-			    relacion_fuente = relacion_cartel_designado.name
-			    relacion_fuente_tipo = "subordinada a"
-			  elsif relacion_cartel&.allies.present?
-			    aliadas_designadas = Organization.where(id: relacion_cartel.allies).select(&:designation)
-			    if aliadas_designadas.any?
-			      relacion_cartel_designado = aliadas_designadas.first
-			      relacion_fuente = relacion_cartel_designado.name
-			      relacion_fuente_tipo = "aliada a"
-			    end
-			  end
-			end
-
-			if relacion_unica_nombre.present?
-			  designacion_texto =
-			    if relacion_cartel_designado.present? && relacion_fuente.nil?
-			      "Cártel designado como terrorista.\n#{relacion_cartel_designado.designation_date.strftime('%d/%m/%Y')}"
-			    elsif relacion_cartel_designado.present? && relacion_fuente_tipo.present?
-			      "Organización #{relacion_fuente_tipo} #{relacion_fuente}\n" \
-			      "Cártel designado como terrorista.\n" \
-			      "#{relacion_cartel_designado.designation_date.strftime('%d/%m/%Y')}"
-			    else
-			      "Organización sin vínculos de alianza o subordinación a cárteles designados como terroristas."
-			    end
-
-			  pdf.table([["Designación del Departamento de Estado:", designacion_texto]],
-			            cell_style: { size: 10, padding: [4, 6, 4, 6] },
-			            column_widths: [170, 330]) do
-			    row(0).columns(0).font_style = :bold
-			  end
-			end
-
-		end
 
     # Notas
     if member.notes.any?
@@ -1144,29 +870,10 @@ class DatasetsController < ApplicationController
                 column_widths: [170, 330]) { row(0).columns(0).font_style = :bold }
     end
 
-		# Actividad/menciones (replica HTML: base hits + related hits cuando expuesta y con relaciones)
-		show_related_hits = (member.involved == false && relaciones.any?)
-
+		# Actividad/menciones (mismas reglas que la vista: hits propios y, si es expuesta, hits relacionados)
 		base_hits = member.hits.order(date: :desc).to_a
+		related_hits = MembersOutcomeData.related_hits(member).map(&:first)
 
-		related_hits =
-		  if show_related_hits
-		    seen_links = base_hits.map(&:link).compact
-
-		    others = relaciones.map { |rel| rel.member_a_id == member.id ? rel.member_b : rel.member_a }.compact.uniq
-		    rel_hits = others.flat_map { |m| m.hits.to_a }
-
-		    # solo hits con link y que no existan ya en el member
-		    rel_hits = rel_hits.select { |h| h.link.present? && !seen_links.include?(h.link) }
-
-		    # dedup por link y ordenar desc
-		    rel_hits
-		      .uniq { |h| h.link }
-		      .sort_by { |h| h.date || Date.new(1,1,1) }
-		      .reverse
-		  else
-		    []
-		  end
 
 		fmt_hit = lambda do |hit|
 		  parts = ["#{hit.date.strftime('%d/%m/%y')} —"]

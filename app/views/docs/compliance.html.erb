@@ -749,6 +749,26 @@
             <td>Fecha exacta o aproximada (cuando es aproximada se muestra como “circa”).</td>
           </tr>
           <tr>
+            <td>Género</td>
+            <td>Sí</td>
+            <td>Masculino o Femenino. Cuando no existe un dato confiable se muestra como “Sin especificar”.</td>
+          </tr>
+          <tr>
+            <td>Nombre consultado</td>
+            <td>Sí</td>
+            <td>Nombre con el que se realizó la consulta, para comparar contra el registro mostrado.</td>
+          </tr>
+          <tr>
+            <td>Entidad de nacimiento</td>
+            <td>No</td>
+            <td>Entidad federativa de nacimiento, cuando existe información disponible.</td>
+          </tr>
+          <tr>
+            <td>Nacionalidad</td>
+            <td>No</td>
+            <td>Nacionalidad reportada para el registro, cuando existe información disponible.</td>
+          </tr>
+          <tr>
             <td>Identidades falsas/alternativas</td>
             <td>No</td>
             <td>Nombres alternativos asociados al mismo registro, cuando existen. Este campo se utiliza también para capturar las distintas variantes cuando las fuentes escriben de forma inconsistente el nombre de una misma persona.</td>
@@ -764,14 +784,24 @@
             <td>Listado de cédulas (número/tipo/profesión/institución/año), cuando existe información disponible.</td>
           </tr>
           <tr>
+            <td>CURP</td>
+            <td>No</td>
+            <td>CURP del registro, cuando existe. Se muestra desplegable en pantalla y completa en el PDF. Incluye, cuando hay información, el documento probatorio, el año de registro, el número de acta, la entidad y el municipio de registro.</td>
+          </tr>
+          <tr>
             <td>Clasificación primaria</td>
             <td>Sí</td>
             <td>Clasificación del registro: “Persona señalada” o “Persona expuesta”.</td>
           </tr>
           <tr>
-            <td>Vínculo con la organización</td>
+            <td>Rol o vínculo con la organización</td>
             <td>Sí</td>
-            <td>Categoría del perfil (por ejemplo: Líder, Socio, Autoridad vinculada, Servicios lícitos, Familiar/allegado, etc.)</td>
+            <td>Categoría del perfil dentro de la organización (por ejemplo: Líder, Socio, Autoridad vinculada, Servicios lícitos, Familiar/allegado, etc.).</td>
+          </tr>
+          <tr>
+            <td>Rol o vínculo con el crimen organizado</td>
+            <td>Para personas expuestas</td>
+            <td>Descripción del vínculo de la persona expuesta con el crimen organizado, tal como se reporta en las fuentes.</td>
           </tr>
           <tr>
             <td>Nombramientos / cargos</td>
@@ -779,7 +809,7 @@
             <td>Cargos o nombramientos relevantes que se muestran para el registro; pueden incluir un periodo o etiqueta de vigencia.</td>
           </tr>
           <tr>
-            <td>Organización asociada</td>
+            <td>Organización</td>
             <td>Para personas señaladas</td>
             <td>Nombre de la organización mostrada para el registro, cuando aplica. En ciertos casos puede tratarse de la organización con la que se estima hay una mayor probabilidad de asociación, o de la organización más relevante cuando en las fuentes se reporta asociación con múltiples organizaciones criminales. Excepcionalmente puede mostrarse como "por definir".</td>
           </tr>
@@ -791,9 +821,15 @@
           </tr>
 
           <tr>
+            <td>Designación del Departamento de Estado</td>
+            <td>Para personas señaladas</td>
+            <td>Designación reportada por el Departamento de Estado de Estados Unidos para la organización asociada, cuando existe.</td>
+          </tr>
+
+          <tr>
             <td>Probables vínculos</td>
             <td>No</td>
-            <td>Vínculos mostrados en el panel (si aplica).</td>
+            <td>Se muestra para personas expuestas. Incluye las personas y organizaciones con las que se estima hay un vínculo probable, cuando existen.</td>
           </tr>
           <tr>
             <td>Actividad/menciones</td>
@@ -1072,9 +1108,15 @@
         </tr>
 
         <tr>
-          <td>request.homo_score</td>
+          <td>request.name_score</td>
           <td>Entero<br>Ej: 7</td>
           <td>Estimación del número de coincidencias en el total de la población mexicana para los parámetros de la consulta.</td>
+        </tr>
+
+        <tr>
+          <td>request.namesake_likelihood</td>
+          <td>Cadena (low, medium, high, very_high)<br>Ej: "high"</td>
+          <td>Probabilidad de homónimos, derivada de name_score.</td>
         </tr>
 
         <tr>
@@ -1168,15 +1210,33 @@
         </tr>
 
         <tr>
-          <td>results.members[].birthday.year</td>
-          <td>Cadena (YYYY)<br>Ej: "1982"</td>
-          <td>Año aproximado (solo cuando approx=true).</td>
+          <td>results.members[].birthday.years</td>
+          <td>Lista de enteros<br>Ej: [1982, 1983]</td>
+          <td>Años posibles de nacimiento (solo cuando approx=true). Si es un solo año, la lista tiene un elemento.</td>
+        </tr>
+
+        <tr>
+          <td>results.members[].gender</td>
+          <td>Cadena (Masculino, Femenino, Sin especificar)<br>Ej: "Masculino"</td>
+          <td>Género del registro, como se muestra en la ficha.</td>
         </tr>
 
         <tr>
           <td>results.members[].fake_identities</td>
           <td>Lista de objetos<br>Ej: [{"firstname":"...","lastname1":"...","lastname2":"..."}]</td>
           <td>Identidades falsas/alternativas.</td>
+        </tr>
+
+        <tr>
+          <td>results.members[].curp</td>
+          <td>Objeto o null</td>
+          <td>CURP del registro, cuando existe. Incluye los campos de la ficha: number, nationality, birth_state, proof_document, registry_year, act_number, registry_state y registry_municipality.</td>
+        </tr>
+
+        <tr>
+          <td>results.members[].ofac</td>
+          <td>Objeto o null<br>Ej: {"listed":true,"folio":"..."}</td>
+          <td>Designación OFAC. listed indica si la persona está en el listado; si es false, es un registro relacionado. folio es el folio OFAC, cuando existe.</td>
         </tr>
 
         <tr>
@@ -1230,13 +1290,43 @@
         <tr>
           <td>results.members[].rolegroup</td>
           <td>Cadena<br>Ej: "Autoridad expuesta"</td>
-          <td>Vínculo con la organización.</td>
+          <td>Categoría del perfil (vínculo con la organización).</td>
+        </tr>
+
+        <tr>
+          <td>results.members[].role_in_org</td>
+          <td>Objeto o null (solo personas señaladas)<br>Ej: {"label":"Socio","lines":["..."]}</td>
+          <td>Rol o vínculo con la organización, con las líneas adicionales que muestra la ficha (label y lines).</td>
+        </tr>
+
+        <tr>
+          <td>results.members[].role_in_crime</td>
+          <td>Objeto o null (solo personas expuestas)<br>Ej: {"label":"Autoridad expuesta","lines":["..."]}</td>
+          <td>Rol o vínculo con el crimen organizado, con las líneas adicionales que muestra la ficha (label y lines).</td>
+        </tr>
+
+        <tr>
+          <td>results.members[].probable_links</td>
+          <td>Lista de objetos (solo personas expuestas)</td>
+          <td>Vínculos probables. Cada objeto tiene relation, name, group y organization.</td>
         </tr>
 
         <tr>
           <td>results.members[].cartel</td>
           <td>Objeto<br>Ej: {"id":1,"name":"..."}</td>
-          <td>Organización asociada (si se muestra).</td>
+          <td>Organización (criminal link, o la organización del registro si no tiene).</td>
+        </tr>
+
+        <tr>
+          <td>results.members[].state_designation</td>
+          <td>Objeto o null<br>Ej: {"organization":"...","status":"designated","source":"self","name":"...","date":"2025-02-20"}</td>
+          <td>Designación del Departamento de Estado que muestra la ficha: para personas señaladas, la de su organización; para personas expuestas, la de la organización relacionada (si hay una sola) o la de su organización.</td>
+        </tr>
+
+        <tr>
+          <td>results.members[].related_hits</td>
+          <td>Lista de objetos (solo personas expuestas)</td>
+          <td>Menciones de personas relacionadas que la ficha muestra bajo "De personas vinculadas". Cada objeto tiene member, date, link, county y state_shortname.</td>
         </tr>
 
         <tr>

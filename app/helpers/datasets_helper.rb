@@ -113,6 +113,25 @@ module DatasetsHelper
 		"Amigo" => "friend", "Amiga" => "friend",
 	}.freeze
 
+	# Texto de la fila "Designación del Departamento de Estado" (datos de MembersOutcomeData.state_designation)
+	def state_designation_html(d)
+		return t('members_outcome.not_linked_designated') unless d[:status] == "designated"
+
+		date = d[:date]&.strftime("%d/%m/%Y")
+		terrorist = content_tag(:span, t('members_outcome.designated_terrorist'), class: "marked-text")
+
+		if d[:source] == "self"
+			safe_join([terrorist, tag.br, date])
+		else
+			tipo = d[:relation] == "subordinate_to" ? t('members_outcome.relation.subordinate_to') : t('members_outcome.relation.allied_to')
+			safe_join([
+				t('members_outcome.linked_org', type: tipo, name: d[:name]), tag.br,
+				terrorist, tag.br,
+				content_tag(:span, date, style: "padding: 2px 4px !important;")
+			])
+		end
+	end
+
 	def link_label(text)
 		key = LINK_TYPE_KEYS[text.to_s.strip]
 		return text unless key && I18n.locale == :en
