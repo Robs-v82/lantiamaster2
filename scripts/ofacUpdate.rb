@@ -151,7 +151,7 @@ end
 
 members = Member
   .joins(:hits).distinct
-  .select(:id,:firstname,:lastname1,:lastname2,:birthday)
+  .select(:id,:firstname,:lastname1,:lastname2,:birthday,:activity,:situation)
   .preload(:fake_identities)
   .to_a
 
