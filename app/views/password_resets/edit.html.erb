@@ -40,6 +40,9 @@
                     minlength: 7,
                     class: "input-padding white",
                     id: "password-field" %>
+              <i class="material-icons grey-text text-darken-2"
+                 id="toggle-pass"
+                 style="margin-left: -40px; cursor: pointer;">visibility</i>
             </div>
              <div class="label-row">
                 <div class="col s8">
@@ -55,6 +58,9 @@
                     minlength: 7,
                     class: "input-padding white",
                     id: "password-confirmation-field" %>
+              <i class="material-icons grey-text text-darken-2"
+                 id="toggle-pass-confirmation"
+                 style="margin-left: -40px; cursor: pointer;">visibility</i>
             </div>
              <div class="label-row">
                 <div class="col s8">
@@ -125,6 +131,24 @@
   // Inicializa mensajes si el navegador autocompleta
   validatePassword();
   validateConfirmation();
+
+  // Mostrar/ocultar contraseña (mismo comportamiento que organizations/password)
+  function togglePasswordVisibility(e) {
+    var icon = e && (e.currentTarget || e.target);
+    var field = document.getElementById(icon.getAttribute('data-target'));
+    if (!field || !icon) return;
+    if (field.type === 'password') {
+      field.type = 'text';
+      icon.textContent = 'visibility_off';
+    } else {
+      field.type = 'password';
+      icon.textContent = 'visibility';
+    }
+  }
+  var eyeNueva = document.getElementById('toggle-pass');
+  var eyeConf = document.getElementById('toggle-pass-confirmation');
+  if (eyeNueva) { eyeNueva.setAttribute('data-target', 'password-field'); eyeNueva.addEventListener('click', togglePasswordVisibility); }
+  if (eyeConf) { eyeConf.setAttribute('data-target', 'password-confirmation-field'); eyeConf.addEventListener('click', togglePasswordVisibility); }
   });
 </script>
 
