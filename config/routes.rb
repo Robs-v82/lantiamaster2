@@ -180,6 +180,12 @@ Rails.application.routes.draw do
     namespace :api, defaults: { format: :json } do
       namespace :v1 do
         post "members/search",            to: "members#search"
+        post "internal/hits",                       to: "internal#create_hit"
+        post "internal/hits/:hit_id/pdf_snapshot",  to: "internal#upload_hit_pdf_snapshot"
+        post "internal/hits/:hit_id/members",       to: "internal#add_members_to_hit"
+        post "internal/members",                    to: "internal#create_member"
+        post "internal/member_links",               to: "internal#add_member_link"
+        post "internal/members/:member_id/fake_identities", to: "internal#create_fake_identity"
         get  "organizations/criminal",    to: "organizations#criminal"
       end
     end
