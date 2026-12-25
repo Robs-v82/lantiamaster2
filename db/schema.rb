@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_12_15_100000) do
+ActiveRecord::Schema.define(version: 2026_12_23_100000) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
@@ -856,6 +856,17 @@ ActiveRecord::Schema.define(version: 2026_12_15_100000) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.integer "member_id"
+    t.integer "fetch_status"
+    t.datetime "fetched_at"
+    t.text "final_url"
+    t.text "raw_html"
+    t.text "plain_text"
+    t.text "fetch_error"
+    t.string "backup_status"
+    t.string "backup_source"
+    t.integer "backup_version", default: 0
+    t.datetime "backup_checked_at"
+    t.string "content_sha256"
     t.index ["member_id"], name: "index_sources_on_member_id"
   end
 

@@ -48,7 +48,6 @@ Rails.application.routes.draw do
     post 'organizations/login' => 'organizations#login'
     get 'organizations/profile' => 'organizations#profile'
     get 'intro' => 'users#intro'
-    get 'organizations/main' => 'organizations#main'
     post 'counties/getCounties' => 'counties#getCounties'
     post 'towns/getTowns' => 'towns#getTowns'
     get 'sources/twitter'=>'sources#twitter'

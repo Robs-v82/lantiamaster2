@@ -806,68 +806,6 @@ end
       }
     end
 
-    def main
-      @myYears = helpers.get_years  
-      @states = State.all.sort
-      @cities = City.all.sort_by{|city|city.name}
-      @county_search_input = "query[county_id]"
-      session[:page] = nil
-      session[:params] = nil
-
-      @myQueries = [
-        {caption:I18n.t("organizations.columns.events"), box_id:"killing_query_box", name:"for_killing"},
-      {caption:I18n.t("organizations.columns.victims"), box_id:"victim_query_box", name:"for_victim"},
-      # {caption:"Fuentes", box_id:"source_query_box", name:"for_source"},
-      ]
-
-      @victim_checkboxes = [
-        {caption: I18n.t("organizations.columns.name"), name: "query[victim_name]"},
-        {caption: I18n.t("organizations.columns.alias"), name: "query[victim_alias]"},
-        {caption: I18n.t("organizations.columns.sex"), name: "query[victim_gender]"},
-        {caption: I18n.t("organizations.columns.age"), name: "query[victim_age]"},
-        {caption: I18n.t("organizations.columns.features"), name: "query[victim_boolean]"},
-      ]
-
-      @state_checkboxes = [
-        {caption: I18n.t("organizations.columns.name"), name: "query[state_name]"},
-        {caption: I18n.t("organizations.columns.acronym"), name: "query[state_acronym]"},
-        {caption: I18n.t("organizations.columns.code"), name: "query[state_code]"},
-        {caption: I18n.t("organizations.columns.population"), name: "query[state_population]"},
-      ]
-
-      @county_checkboxes = [
-        {caption: I18n.t("organizations.columns.name"), name: "query[county_name]"},
-        {caption: I18n.t("organizations.columns.code"), name: "query[county_full_code]"},
-        {caption: I18n.t("organizations.columns.population"), name: "query[county_population]"},
-        {caption: I18n.t("organizations.columns.metro_zone"), name: "query[city_name]"},
-      ]
-
-      @event_checkboxes = [
-        {caption: I18n.t("organizations.columns.date"), name: "query[event_date]"},
-        {caption: I18n.t("organizations.columns.sources"), name: "query[event_sources]"},
-        {caption: I18n.t("organizations.columns.victims_count"), name: "query[killed_count]"},
-        {caption: I18n.t("organizations.columns.aggressors_count"), name: "query[aggresor_count]"},
-        {caption: I18n.t("organizations.columns.place_type"), name: "query[type_of_place]"},
-        {caption: I18n.t("organizations.columns.weapons"), name: "query[weapons]"},
-        {caption: I18n.t("organizations.columns.vehicles_count"), name: "query[killer_vehicle_count]"},
-        {caption: I18n.t("organizations.columns.features"), name: "query[killing_boolean]"},
-
-      ]
-
-      @source_checkboxes = [
-        {caption: I18n.t("organizations.columns.date"), name: "query[source_publication]"},
-        {caption: I18n.t("organizations.columns.medium_link"), name: "query[source_organization]"},
-        {caption: I18n.t("organizations.columns.author"), name: "query[source_member]"},
-        {caption: I18n.t("organizations.columns.incidents"), name: "query[event_description]"},
-      ]
-
-      @events = Event.all
-      @killings = Killing.all
-      @victims = Victim.all
-      @sources = Source.all
-      # @papers = Division.where(:scian3=>510).last.organizations
-    end
-
   def new
     @county_search_input = "query"
     @organization_header = form_header("account_balance",I18n.t("organizations.new.title"))
