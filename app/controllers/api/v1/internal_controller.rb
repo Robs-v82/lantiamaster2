@@ -579,6 +579,29 @@ module Api
         render json: { ok: false, errors: ["No se encontró el member."] }, status: :not_found
       end
 
+      # Copia de DatasetsController#merge_members (transferir hits y borrar el duplicado).
+      # Omitido el bloque "Alcalde": en el original `nueva_role_id` está comentado y lanzaría NameError.
+      def merge_members
+        keep = Member.find(params[:keep_id])
+        remove = Member.find(params[:remove_id])
+
+        if keep.id == remove.id
+          return render json: { ok: false, errors: ["keep_id y remove_id son el mismo member."] }, status: :unprocessable_entity
+        end
+
+        # Transferir hits
+        remove.hits.each do |hit|
+          keep.hits << hit unless keep.hits.include?(hit)
+        end
+
+        removed_id = remove.id
+        remove.destroy
+
+        render json: { ok: true, message: "Members fusionados", kept: member_json(keep.reload), removed_id: removed_id }
+      rescue ActiveRecord::RecordNotFound
+        render json: { ok: false, errors: ["No se encontró el member."] }, status: :not_found
+      end
+
       private
 
       # NUEVO: solo usuarios administradores (misma lista que require_admin!)

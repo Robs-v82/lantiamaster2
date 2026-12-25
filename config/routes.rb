@@ -186,6 +186,7 @@ Rails.application.routes.draw do
         post "internal/members",                    to: "internal#create_member"
         post "internal/member_links",               to: "internal#add_member_link"
         post "internal/members/:member_id/fake_identities", to: "internal#create_fake_identity"
+        post "internal/members/merge",              to: "internal#merge_members"
         get  "organizations/criminal",    to: "organizations#criminal"
       end
     end
